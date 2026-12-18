@@ -1,0 +1,149 @@
+{
+  "format_version": 1,
+  "checks": [
+    {
+      "key": "checks/vehicle-published",
+      "title": "vehicle blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/vehicle"
+      }
+    },
+    {
+      "key": "checks/vehicle-navigation",
+      "title": "vehicle appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/vehicle"
+      }
+    },
+    {
+      "key": "checks/model-published",
+      "title": "model blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/model"
+      }
+    },
+    {
+      "key": "checks/model-navigation",
+      "title": "model appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/model"
+      }
+    },
+    {
+      "key": "checks/brand-published",
+      "title": "brand blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/brand"
+      }
+    },
+    {
+      "key": "checks/brand-navigation",
+      "title": "brand appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/brand"
+      }
+    },
+    {
+      "key": "checks/body_type-published",
+      "title": "body type blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/body_type"
+      }
+    },
+    {
+      "key": "checks/body_type-navigation",
+      "title": "body type appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/body_type"
+      }
+    },
+    {
+      "key": "checks/fuel_type-published",
+      "title": "fuel type blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/fuel_type"
+      }
+    },
+    {
+      "key": "checks/fuel_type-navigation",
+      "title": "fuel type appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/fuel_type"
+      }
+    },
+    {
+      "key": "checks/paint_colour-published",
+      "title": "paint colour blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/paint_colour"
+      }
+    },
+    {
+      "key": "checks/paint_colour-navigation",
+      "title": "paint colour appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/paint_colour"
+      }
+    },
+    {
+      "key": "checks/equipment-published",
+      "title": "equipment blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/equipment"
+      }
+    },
+    {
+      "key": "checks/equipment-navigation",
+      "title": "equipment appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/equipment"
+      }
+    },
+    {
+      "key": "checks/showroom-published",
+      "title": "showroom blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/showroom"
+      }
+    },
+    {
+      "key": "checks/showroom-navigation",
+      "title": "showroom appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/showroom"
+      }
+    },
+    {
+      "key": "checks/automotive_group-published",
+      "title": "automotive group blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/automotive_group"
+      }
+    },
+    {
+      "key": "checks/automotive_group-navigation",
+      "title": "automotive group appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/automotive_group"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+format_version: 1
+code: model-has-description
+name: Models have a description
+blueprint: blueprints/model
+enabled: true
+severity: info
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: required
+  attribute_code: description

@@ -1,0 +1,25 @@
+format_version: 1
+code: web_en-variant-drinkware
+name: "Web US: Variant has required drinkware technical fields"
+blueprint: blueprints/variant
+context: contexts/web_en
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: attribute_profile
+      op: ne
+      value: drinkware
+    - type: all_of
+      predicates:
+        - type: required
+          attribute_code: capacity_ml

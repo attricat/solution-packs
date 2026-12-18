@@ -1,0 +1,144 @@
+format_version: 2
+code: review-selected-evidence
+name: Re-review directly selected material evidence
+enabled: true
+
+triggers:
+  - event_type: record.updated.v1
+    attributes:
+      - name
+      - revision_label
+      - composition_mode
+      - composition_basis
+      - reference_quantity
+      - reference_unit
+      - material
+      - supplier
+      - specification
+      - review_state
+      - issuer
+      - methodology
+      - methodology_version
+      - system_boundary
+      - boundary_description
+      - geography
+      - period_from
+      - period_until
+      - declared_quantity
+      - declared_unit
+      - valid_from
+      - valid_until
+      - source_reference
+      - source_url
+      - provenance
+      - assumptions
+      - uncertainty
+
+  - event_type: attribute_value.changed.v1
+    attributes:
+      - name
+      - revision_label
+      - composition_mode
+      - composition_basis
+      - reference_quantity
+      - reference_unit
+      - material
+      - supplier
+      - specification
+      - review_state
+      - issuer
+      - methodology
+      - methodology_version
+      - system_boundary
+      - boundary_description
+      - geography
+      - period_from
+      - period_until
+      - declared_quantity
+      - declared_unit
+      - valid_from
+      - valid_until
+      - source_reference
+      - source_url
+      - provenance
+      - assumptions
+      - uncertainty
+
+  - event_type: attribute_value.restored.v1
+    attributes:
+      - name
+      - revision_label
+      - composition_mode
+      - composition_basis
+      - reference_quantity
+      - reference_unit
+      - material
+      - supplier
+      - specification
+      - review_state
+      - issuer
+      - methodology
+      - methodology_version
+      - system_boundary
+      - boundary_description
+      - geography
+      - period_from
+      - period_until
+      - declared_quantity
+      - declared_unit
+      - valid_from
+      - valid_until
+      - source_reference
+      - source_url
+      - provenance
+      - assumptions
+      - uncertainty
+
+  - event_type: relationship.changed.v1
+    attributes:
+      - name
+      - revision_label
+      - composition_mode
+      - composition_basis
+      - reference_quantity
+      - reference_unit
+      - material
+      - supplier
+      - specification
+      - review_state
+      - issuer
+      - methodology
+      - methodology_version
+      - system_boundary
+      - boundary_description
+      - geography
+      - period_from
+      - period_until
+      - declared_quantity
+      - declared_unit
+      - valid_from
+      - valid_until
+      - source_reference
+      - source_url
+      - provenance
+      - assumptions
+      - uncertainty
+
+  - event_type: record.migrated.v1
+
+actions:
+  - type: referencing_records_update
+    relationship_attribute: sustainability_specification
+    max_targets: 100
+    actions:
+      - type: attribute_write
+        attribute_code: sustainability_review_required
+        fixed: true
+
+  - type: referencing_records_update
+    relationship_attribute: sustainability_declarations
+    max_targets: 100
+    actions:
+      - type: attribute_write
+        attribute_code: sustainability_review_required
+        fixed: true

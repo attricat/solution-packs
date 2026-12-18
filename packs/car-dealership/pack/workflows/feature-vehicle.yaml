@@ -1,0 +1,15 @@
+format_version: 2
+code: feature-vehicle
+name: Feature a vehicle on the home page
+enabled: true
+
+triggers:
+  - type: manual
+
+actions:
+  - type: attribute_write
+    attribute_code: featured
+    fixed: true
+
+  - type: system_tags_add
+    tags: [featured]

@@ -1,0 +1,18 @@
+format_version: 1
+code: substitute-reviewed
+name: Replacement review remains current
+blueprint: blueprints/substitute
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: compare
+  attribute_code: compatibility_review_required
+  op: eq
+  value: false

@@ -1,0 +1,25 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Validated directional replacements",
+  "state": {
+    "blueprint": "blueprints/substitute",
+    "attributeFilters": [
+      {
+        "field": "qualification_state",
+        "operator": "eq",
+        "value": "validated"
+      },
+      {
+        "field": "relation_kind",
+        "operator": "eq",
+        "value": "substitution"
+      },
+      {
+        "field": "compatibility_review_required",
+        "operator": "eq",
+        "value": false
+      }
+    ]
+  }
+}

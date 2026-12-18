@@ -1,0 +1,13 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Latest goods issues",
+  "description": "Goods issues, newest document first",
+  "state": {
+    "blueprint": "blueprints/goods_issue",
+    "sort": {
+      "field": "number",
+      "direction": "desc"
+    }
+  }
+}

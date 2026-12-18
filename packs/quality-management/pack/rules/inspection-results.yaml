@@ -1,0 +1,36 @@
+format_version: 1
+code: inspection-results
+name: Completed inspection no longer has a complete recorded-result set.
+blueprint: blueprints/inspection
+enabled: true
+severity: warning
+
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: inspection_state
+      op: ne
+      value: completed
+    - type: all_of
+      predicates:
+        - type: referenced_by
+          blueprint_code: test-result
+          relationship_code: inspection
+          min: 1
+        - type: referenced_by
+          blueprint_code: test-result
+          relationship_code: inspection
+          max: 0
+          predicate:
+            type: compare
+            attribute_code: result_state
+            op: ne
+            value: recorded
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

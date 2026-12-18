@@ -1,0 +1,36 @@
+format_version: 1
+code: catalog_fr-product-apparel-variants
+name: "Catalogue France: All apparel variants have required channel content"
+blueprint: blueprints/product_information
+context: contexts/catalog_fr
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: referenced_by
+  blueprint_code: variant
+  relationship_code: product
+  max: 0
+  predicate:
+    type: all_of
+    predicates:
+      - type: compare
+        attribute_code: attribute_profile
+        op: eq
+        value: apparel
+      - type: any_of
+        predicates:
+          - type: compare
+            attribute_code: color_name
+            op: eq
+            value: __pim_missing__
+          - type: compare
+            attribute_code: size
+            op: eq
+            value: __pim_missing__

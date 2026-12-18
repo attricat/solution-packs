@@ -1,0 +1,492 @@
+{
+  "format_version": 1,
+  "kind": "lexicon",
+  "languages": [
+    {
+      "language": "en",
+      "entries": [
+        {
+          "key": "Product Code",
+          "text": "Product Code"
+        },
+        {
+          "key": "Name",
+          "text": "Name"
+        },
+        {
+          "key": "Description",
+          "text": "Description"
+        },
+        {
+          "key": "Revision Code",
+          "text": "Revision Code"
+        },
+        {
+          "key": "Revision State",
+          "text": "Revision State"
+        },
+        {
+          "key": "Draft",
+          "context": "status",
+          "text": "Draft"
+        },
+        {
+          "key": "Review",
+          "context": "status",
+          "text": "Review"
+        },
+        {
+          "key": "Released",
+          "context": "status",
+          "text": "Released"
+        },
+        {
+          "key": "Superseded",
+          "context": "status",
+          "text": "Superseded"
+        },
+        {
+          "key": "Target Cost",
+          "text": "Target Cost"
+        },
+        {
+          "key": "Assessed Cost",
+          "text": "Assessed Cost"
+        },
+        {
+          "key": "Currency",
+          "text": "Currency"
+        },
+        {
+          "key": "Change Summary",
+          "text": "Change Summary"
+        },
+        {
+          "key": "Reviewer",
+          "text": "Reviewer"
+        },
+        {
+          "key": "Bills of materials",
+          "text": "Bills of materials"
+        },
+        {
+          "key": "Bom Code",
+          "text": "Bom Code"
+        },
+        {
+          "key": "Bom State",
+          "text": "Bom State"
+        },
+        {
+          "key": "BOM lines",
+          "text": "BOM lines"
+        },
+        {
+          "key": "Bom",
+          "text": "Bom"
+        },
+        {
+          "key": "Line Number",
+          "text": "Line Number"
+        },
+        {
+          "key": "Quantity",
+          "text": "Quantity"
+        },
+        {
+          "key": "Unit",
+          "text": "Unit"
+        },
+        {
+          "key": "Waste Percentage",
+          "text": "Waste Percentage"
+        },
+        {
+          "key": "Unit Cost",
+          "text": "Unit Cost"
+        },
+        {
+          "key": "Material Code Snapshot",
+          "text": "Material Code Snapshot"
+        },
+        {
+          "key": "Material Name Snapshot",
+          "text": "Material Name Snapshot"
+        },
+        {
+          "key": "Supplier Code Snapshot",
+          "text": "Supplier Code Snapshot"
+        },
+        {
+          "key": "Supplier Name Snapshot",
+          "text": "Supplier Name Snapshot"
+        },
+        {
+          "key": "Line State",
+          "text": "Line State"
+        },
+        {
+          "key": "Material Code",
+          "text": "Material Code"
+        },
+        {
+          "key": "Supplier Code",
+          "text": "Supplier Code"
+        },
+        {
+          "key": "Operational Status",
+          "text": "Operational Status"
+        },
+        {
+          "key": "Active",
+          "context": "status",
+          "text": "Active"
+        },
+        {
+          "key": "Inactive",
+          "context": "status",
+          "text": "Inactive"
+        },
+        {
+          "key": "Specification Code",
+          "text": "Specification Code"
+        },
+        {
+          "key": "Revision Label",
+          "text": "Revision Label"
+        },
+        {
+          "key": "Title",
+          "text": "Title"
+        },
+        {
+          "key": "Method",
+          "text": "Method"
+        },
+        {
+          "key": "Lower Limit",
+          "text": "Lower Limit"
+        },
+        {
+          "key": "Upper Limit",
+          "text": "Upper Limit"
+        },
+        {
+          "key": "Specification State",
+          "text": "Specification State"
+        },
+        {
+          "key": "Quality inspections",
+          "text": "Quality inspections"
+        },
+        {
+          "key": "Test results",
+          "text": "Test results"
+        },
+        {
+          "key": "Inspection Code",
+          "text": "Inspection Code"
+        },
+        {
+          "key": "Lot Reference",
+          "text": "Lot Reference"
+        },
+        {
+          "key": "Specification",
+          "text": "Specification"
+        },
+        {
+          "key": "Inspection Date",
+          "text": "Inspection Date"
+        },
+        {
+          "key": "Inspector",
+          "text": "Inspector"
+        },
+        {
+          "key": "Completed On",
+          "text": "Completed On"
+        },
+        {
+          "key": "Review Notes",
+          "text": "Review Notes"
+        },
+        {
+          "key": "Inspection State",
+          "text": "Inspection State"
+        },
+        {
+          "key": "Planned",
+          "context": "status",
+          "text": "Planned"
+        },
+        {
+          "key": "In Progress",
+          "context": "status",
+          "text": "In Progress"
+        },
+        {
+          "key": "Completed",
+          "context": "status",
+          "text": "Completed"
+        },
+        {
+          "key": "Nonconformances",
+          "text": "Nonconformances"
+        },
+        {
+          "key": "Result Code",
+          "text": "Result Code"
+        },
+        {
+          "key": "Inspection",
+          "text": "Inspection"
+        },
+        {
+          "key": "Measurement",
+          "text": "Measurement"
+        },
+        {
+          "key": "Outcome",
+          "text": "Outcome"
+        },
+        {
+          "key": "Inconclusive Reason",
+          "text": "Inconclusive Reason"
+        },
+        {
+          "key": "Evidence",
+          "text": "Evidence"
+        },
+        {
+          "key": "Snapshot Code",
+          "text": "Snapshot Code"
+        },
+        {
+          "key": "Snapshot Revision",
+          "text": "Snapshot Revision"
+        },
+        {
+          "key": "Snapshot Method",
+          "text": "Snapshot Method"
+        },
+        {
+          "key": "Snapshot Unit",
+          "text": "Snapshot Unit"
+        },
+        {
+          "key": "Snapshot Lower",
+          "text": "Snapshot Lower"
+        },
+        {
+          "key": "Snapshot Upper",
+          "text": "Snapshot Upper"
+        },
+        {
+          "key": "Result State",
+          "text": "Result State"
+        },
+        {
+          "key": "Recorded",
+          "context": "status",
+          "text": "Recorded"
+        },
+        {
+          "key": "Nonconformance Code",
+          "text": "Nonconformance Code"
+        },
+        {
+          "key": "Failed Results",
+          "text": "Failed Results"
+        },
+        {
+          "key": "Severity",
+          "text": "Severity"
+        },
+        {
+          "key": "Disposition",
+          "text": "Disposition"
+        },
+        {
+          "key": "Nonconformance State",
+          "text": "Nonconformance State"
+        },
+        {
+          "key": "Open",
+          "context": "status",
+          "text": "Open"
+        },
+        {
+          "key": "Under Review",
+          "context": "status",
+          "text": "Under Review"
+        },
+        {
+          "key": "Resolved",
+          "context": "status",
+          "text": "Resolved"
+        },
+        {
+          "key": "Corrective actions",
+          "text": "Corrective actions"
+        },
+        {
+          "key": "Action Code",
+          "text": "Action Code"
+        },
+        {
+          "key": "Responsible",
+          "text": "Responsible"
+        },
+        {
+          "key": "Opened On",
+          "text": "Opened On"
+        },
+        {
+          "key": "Due Date",
+          "text": "Due Date"
+        },
+        {
+          "key": "Root Cause",
+          "text": "Root Cause"
+        },
+        {
+          "key": "Action Taken",
+          "text": "Action Taken"
+        },
+        {
+          "key": "Closure Evidence",
+          "text": "Closure Evidence"
+        },
+        {
+          "key": "Closed On",
+          "text": "Closed On"
+        },
+        {
+          "key": "Action State",
+          "text": "Action State"
+        },
+        {
+          "key": "Ready For Review",
+          "context": "status",
+          "text": "Ready For Review"
+        },
+        {
+          "key": "Closed",
+          "context": "status",
+          "text": "Closed"
+        },
+        {
+          "key": "Product",
+          "plural_category": "one",
+          "text": "Product"
+        },
+        {
+          "key": "Product",
+          "plural_category": "other",
+          "text": "Products"
+        },
+        {
+          "key": "Product Revision",
+          "plural_category": "one",
+          "text": "Product Revision"
+        },
+        {
+          "key": "Product Revision",
+          "plural_category": "other",
+          "text": "Product Revisions"
+        },
+        {
+          "key": "BOM",
+          "plural_category": "one",
+          "text": "BOM"
+        },
+        {
+          "key": "BOM",
+          "plural_category": "other",
+          "text": "BOMs"
+        },
+        {
+          "key": "BOM Item",
+          "plural_category": "one",
+          "text": "BOM Item"
+        },
+        {
+          "key": "BOM Item",
+          "plural_category": "other",
+          "text": "BOM Items"
+        },
+        {
+          "key": "Material",
+          "plural_category": "one",
+          "text": "Material"
+        },
+        {
+          "key": "Material",
+          "plural_category": "other",
+          "text": "Materials"
+        },
+        {
+          "key": "Supplier",
+          "plural_category": "one",
+          "text": "Supplier"
+        },
+        {
+          "key": "Supplier",
+          "plural_category": "other",
+          "text": "Suppliers"
+        },
+        {
+          "key": "Quality specification",
+          "plural_category": "one",
+          "text": "Quality specification"
+        },
+        {
+          "key": "Quality specification",
+          "plural_category": "other",
+          "text": "Quality specifications"
+        },
+        {
+          "key": "Quality inspection",
+          "plural_category": "one",
+          "text": "Quality inspection"
+        },
+        {
+          "key": "Quality inspection",
+          "plural_category": "other",
+          "text": "Quality inspections"
+        },
+        {
+          "key": "Test result",
+          "plural_category": "one",
+          "text": "Test result"
+        },
+        {
+          "key": "Test result",
+          "plural_category": "other",
+          "text": "Test results"
+        },
+        {
+          "key": "Nonconformance",
+          "plural_category": "one",
+          "text": "Nonconformance"
+        },
+        {
+          "key": "Nonconformance",
+          "plural_category": "other",
+          "text": "Nonconformances"
+        },
+        {
+          "key": "Corrective action",
+          "plural_category": "one",
+          "text": "Corrective action"
+        },
+        {
+          "key": "Corrective action",
+          "plural_category": "other",
+          "text": "Corrective actions"
+        }
+      ]
+    }
+  ]
+}

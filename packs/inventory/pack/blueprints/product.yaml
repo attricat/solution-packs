@@ -1,0 +1,47 @@
+format_version: 1
+code: product
+name: "{{Product}}"
+description: "{{An item kept in stock, counted in its base unit.}}"
+kind: record
+record_schema: '{"type": "object", "required": ["name", "sku", "base_unit"]}'
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name, sku]
+  table:
+    type: table
+    columns:
+      - {field: name}
+      - {field: sku}
+      - {field: base_unit.code}
+
+unique_keys:
+  - code: sku
+    attributes: [sku]
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    tags: [searchable, "search:fuzzy"]
+
+  - code: sku
+    name: "{{SKU}}"
+    description: "{{The stock keeping unit code, unique per product.}}"
+    value_type: string
+    context_editable: default
+    tags: [searchable]
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 40}'
+
+  - code: base_unit
+    name: "{{Base unit}}"
+    description: "{{Stock levels of the product are kept in this unit.}}"
+    value_type: relationship
+    target_blueprint: blueprints/unit
+    cardinality: one
+    context_editable: default
+
+  - code: description
+    name: "{{Description}}"
+    value_type: string

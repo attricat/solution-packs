@@ -1,0 +1,26 @@
+format_version: 1
+code: material_grade
+name: Gatunek materiału
+kind: record
+record_schema: '{"type": "object", "required": ["code", "density"]}'
+views:
+  dropdown_option: {type: dropdown_option, fields: [code]}
+  table:
+    type: table
+    columns: [{field: code}, {field: family}, {field: density}]
+unique_keys:
+  - {code: code, attributes: [code]}
+attributes:
+  - code: code
+    name: Oznaczenie
+    value_type: string
+  - code: family
+    name: Rodzina
+    value_type: string
+    value_schema: |-
+      {"type": "string", "enum": ["carbon_steel", "stainless_steel", "aluminium", "other"],
+       "x-attricat-enum-labels": {"carbon_steel": "Stal węglowa", "stainless_steel": "Stal nierdzewna", "aluminium": "Aluminium", "other": "Inne"}}
+  - code: density
+    name: Gęstość [kg/dm³]
+    value_type: number
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'

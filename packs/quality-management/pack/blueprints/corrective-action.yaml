@@ -1,0 +1,290 @@
+format_version: 1
+code: corrective-action
+name: "{{Corrective action}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["action_code", "title", "nonconformance", "opened_on", "due_date", "action_state"],
+    "properties": {"nonconformance": {"type": "array", "minItems": 1}},
+    "allOf": [
+      {
+        "if": {
+          "properties": {"action_state": {"enum": ["in_progress", "ready_for_review", "closed"]}},
+          "required": ["action_state"]
+        },
+        "then": {"required": ["responsible"]}
+      },
+      {
+        "if": {
+          "properties": {"action_state": {"enum": ["ready_for_review", "closed"]}},
+          "required": ["action_state"]
+        },
+        "then": {"required": ["root_cause", "action_taken", "closure_evidence", "reviewer"]}
+      },
+      {
+        "if": {"properties": {"action_state": {"enum": ["closed"]}}, "required": ["action_state"]},
+        "then": {"required": ["closed_on"]}
+      }
+    ],
+    "x-attricat-checks": [
+      {
+        "code": "due-order",
+        "predicate": {
+          "type": "compare",
+          "attribute_code": "due_date",
+          "op": "gte",
+          "other_attribute_code": "opened_on"
+        },
+        "message": "Due date must not precede opening."
+      },
+      {
+        "code": "closure-order",
+        "predicate": {
+          "type": "compare",
+          "attribute_code": "closed_on",
+          "op": "gte",
+          "other_attribute_code": "opened_on"
+        },
+        "message": "Closure must not precede opening."
+      },
+      {
+        "code": "nonconformance-open",
+        "predicate": {
+          "type": "any_of",
+          "predicates": [
+            {"type": "compare", "attribute_code": "action_state", "op": "eq", "value": "closed"},
+            {
+              "type": "linked",
+              "relationship_code": "nonconformance",
+              "predicate": {
+                "type": "one_of",
+                "attribute_code": "nc_state",
+                "values": ["open", "under_review"]
+              }
+            }
+          ]
+        },
+        "message": "Reopen the resolved nonconformance before adding, changing or reopening an unfinished action."
+      }
+    ]
+  }
+
+attributes:
+  - code: action_code
+    name: "{{Action Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: title
+    name: "{{Title}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: nonconformance
+    name: "{{Nonconformance}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/nonconformance
+
+  - code: responsible
+    name: "{{Responsible}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "x-attricat-principal": {"version": 1, "kinds": ["user", "team"]}
+      }
+
+  - code: reviewer
+    name: "{{Reviewer}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "x-attricat-principal": {"version": 1, "kinds": ["user", "team"]}
+      }
+
+  - code: opened_on
+    name: "{{Opened On}}"
+    value_type: date
+    context_editable: default
+
+  - code: due_date
+    name: "{{Due Date}}"
+    value_type: date
+    context_editable: default
+
+  - code: root_cause
+    name: "{{Root Cause}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: action_taken
+    name: "{{Action Taken}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: closure_evidence
+    name: "{{Closure Evidence}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: closed_on
+    name: "{{Closed On}}"
+    value_type: date
+    context_editable: default
+
+  - code: action_state
+    name: "{{Action State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["open", "in_progress", "ready_for_review", "closed"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "open", "label": "{{Open|status}}", "tone": "default"},
+            {"code": "in_progress", "label": "{{In Progress|status}}", "tone": "info"},
+            {"code": "ready_for_review", "label": "{{Ready For Review|status}}", "tone": "warning"},
+            {"code": "closed", "label": "{{Closed|status}}", "tone": "success", "lock": "all"}
+          ],
+          "transitions": [
+            {"from": null, "to": "open"},
+            {
+              "from": "open",
+              "to": "in_progress",
+              "code": "start",
+              "conditions": [
+                {
+                  "code": "required-responsible",
+                  "predicate": {"type": "required", "attribute_code": "responsible"},
+                  "message": "Record responsible before this transition."
+                }
+              ]
+            },
+            {
+              "from": "in_progress",
+              "to": "ready_for_review",
+              "code": "submit-review",
+              "conditions": [
+                {
+                  "code": "required-root_cause",
+                  "predicate": {"type": "required", "attribute_code": "root_cause"},
+                  "message": "Record root cause before this transition."
+                },
+                {
+                  "code": "required-action_taken",
+                  "predicate": {"type": "required", "attribute_code": "action_taken"},
+                  "message": "Record action taken before this transition."
+                },
+                {
+                  "code": "required-closure_evidence",
+                  "predicate": {"type": "required", "attribute_code": "closure_evidence"},
+                  "message": "Record closure evidence before this transition."
+                },
+                {
+                  "code": "required-reviewer",
+                  "predicate": {"type": "required", "attribute_code": "reviewer"},
+                  "message": "Record reviewer before this transition."
+                }
+              ]
+            },
+            {
+              "from": "ready_for_review",
+              "to": "in_progress",
+              "code": "return",
+              "permission": "records.publish"
+            },
+            {
+              "from": "ready_for_review",
+              "to": "closed",
+              "code": "close",
+              "conditions": [
+                {
+                  "code": "required-closed_on",
+                  "predicate": {"type": "required", "attribute_code": "closed_on"},
+                  "message": "Record closed on before this transition."
+                },
+                {
+                  "code": "closure-not-future",
+                  "predicate": {
+                    "type": "relative_date",
+                    "attribute_code": "closed_on",
+                    "op": "lte",
+                    "offset_days": 0
+                  }
+                }
+              ],
+              "permission": "records.publish"
+            },
+            {"from": "closed", "to": "in_progress", "code": "correct", "permission": "records.publish"}
+          ]
+        }
+      }
+    default_value: open
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [action_code, title]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: action_code
+      - type: field
+        field: title
+      - type: relationship_list
+        field: nonconformance
+      - type: field
+        field: responsible
+      - type: field
+        field: reviewer
+      - type: field
+        field: opened_on
+      - type: field
+        field: due_date
+      - type: field
+        field: root_cause
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: action_taken
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: closure_evidence
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: closed_on
+      - type: field
+        field: action_state
+  table:
+    type: table
+    columns:
+      - field: action_code
+      - field: title
+      - field: responsible
+      - field: reviewer
+      - field: due_date
+      - field: action_state
+      - field: closed_on
+
+unique_keys:
+  - code: action-code
+    attributes: [action_code]

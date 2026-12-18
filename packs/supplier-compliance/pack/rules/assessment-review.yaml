@@ -1,0 +1,18 @@
+format_version: 1
+code: assessment-review
+name: Assessment evidence review remains current
+blueprint: blueprints/assessment
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: compare
+  attribute_code: compliance_review_required
+  op: eq
+  value: false

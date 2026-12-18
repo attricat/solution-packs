@@ -1,0 +1,208 @@
+format_version: 1
+code: software-service
+name: "{{Software service}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["name", "catalog_id", "lifecycle", "ownership_status", "license_review"],
+    "properties": {},
+    "allOf": [
+      {
+        "if": {
+          "properties": {"ownership_status": {"const": "assigned"}},
+          "required": ["ownership_status"]
+        },
+        "then": {"properties": {"owner": {"minItems": 1}}, "required": ["owner"]}
+      },
+      {
+        "if": {
+          "properties": {"ownership_status": {"const": "unassigned"}},
+          "required": ["ownership_status"]
+        },
+        "then": {"properties": {"owner": {"maxItems": 0}}}
+      },
+      {
+        "if": {
+          "properties": {"license_review": {"const": "recorded"}},
+          "required": ["license_review"]
+        },
+        "then": {"properties": {"licenses": {"minItems": 1}}, "required": ["licenses"]}
+      },
+      {
+        "if": {
+          "properties": {"license_review": {"const": "not_applicable"}},
+          "required": ["license_review"]
+        },
+        "then": {"required": ["not_applicable_reason"]}
+      }
+    ]
+  }
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: catalog_id
+    name: "{{Catalog Id}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: description
+    name: "{{Description}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+  - code: lifecycle
+    name: "{{Lifecycle}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["proposed", "active", "deprecated", "retired"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "proposed", "label": "{{Proposed|status}}", "tone": "info"},
+            {"code": "active", "label": "{{Active|status}}", "tone": "success"},
+            {"code": "deprecated", "label": "{{Deprecated|status}}", "tone": "warning"},
+            {"code": "retired", "label": "{{Retired|status}}", "tone": "default"}
+          ]
+        }
+      }
+    default_value: proposed
+
+  - code: ownership_status
+    name: "{{Ownership Status}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["unassigned", "assigned"]}'
+
+  - code: owner
+    name: "{{Owner}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/owning-team
+
+  - code: repository_url
+    name: "{{Repository Url}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "maxLength": 2000, "pattern": "^https?://[^\\s/$.?#][^\\s]*$"}'
+
+  - code: documentation_url
+    name: "{{Documentation Url}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "maxLength": 2000, "pattern": "^https?://[^\\s/$.?#][^\\s]*$"}'
+
+  - code: license_review
+    name: "{{License Review}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["unknown", "recorded", "not_applicable"]}'
+
+  - code: licenses
+    name: "{{Licenses}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: many
+    target_blueprint: blueprints/license
+
+  - code: not_applicable_reason
+    name: "{{Not Applicable Reason}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+  - code: application
+    name: "{{Application}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/software-application
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [catalog_id, name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: name
+      - type: field
+        field: catalog_id
+      - type: field
+        field: description
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: lifecycle
+      - type: field
+        field: ownership_status
+      - type: relationship_list
+        field: owner
+      - type: field
+        field: repository_url
+        component:
+          id: attricat.url_display
+          version: 1
+      - type: field
+        field: documentation_url
+        component:
+          id: attricat.url_display
+          version: 1
+      - type: field
+        field: license_review
+      - type: relationship_list
+        field: licenses
+      - type: field
+        field: not_applicable_reason
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: relationship_list
+        field: application
+      - type: incoming_relationship_list
+        label: "{{Dependents (incoming dependencies)}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/dependency
+            field: target
+      - type: incoming_relationship_list
+        label: "{{Dependencies (outgoing)}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/dependency
+            field: source
+      - type: incoming_relationship_list
+        label: "{{Provided APIs}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/api
+            field: provider
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: catalog_id
+      - field: lifecycle
+      - field: ownership_status
+      - field: owner.name
+        label: "{{Owner}}"
+      - field: license_review
+      - field: application.name
+        label: "{{Application}}"
+
+unique_keys:
+  - code: catalog-id
+    attributes: [catalog_id]

@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Assessments awaiting review",
+  "state": {
+    "blueprint": "blueprints/assessment",
+    "attributeFilters": [
+      {
+        "field": "review_state",
+        "operator": "eq",
+        "value": "in_review"
+      }
+    ]
+  }
+}

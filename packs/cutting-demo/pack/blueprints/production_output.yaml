@@ -1,0 +1,53 @@
+format_version: 1
+code: production_output
+name: Wynik zlecenia
+kind: record
+record_schema: '{"type": "object", "required": ["production_order", "kind", "item", "quantity"]}'
+views:
+  dropdown_option: {type: dropdown_option, fields: [kind]}
+  table:
+    type: table
+    columns: [{field: production_order.number}, {field: kind}, {field: item}, {field: quantity}]
+attributes:
+  - code: production_order
+    name: Zlecenie produkcyjne
+    value_type: relationship
+    context_editable: default
+    target_blueprint: blueprints/production_order
+    cardinality: one
+  - code: kind
+    name: Rodzaj
+    value_type: string
+    value_schema: |-
+      {"type": "string", "enum": ["product", "remnant", "scrap"],
+       "x-attricat-enum-labels": {"product": "Wyrób", "remnant": "Pozostałość", "scrap": "Złom"}}
+  - code: item
+    name: Pozycja
+    value_type: relationship
+    context_editable: default
+    target_blueprints: [blueprints/profile, blueprints/sheet, blueprints/product, blueprints/cut_element, blueprints/remnant, blueprints/scrap]
+    cardinality: one
+  - code: quantity
+    name: Ilość
+    description: Sztuki dla wyrobów i pozostałości, kilogramy dla złomu.
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'
+  - code: stock_item
+    name: Stan magazynowy
+    value_type: relationship
+    context_editable: default
+    target_blueprint: blueprints/stock_item
+    cardinality: one
+movements:
+  - code: produce
+    direction: in
+    quantity: quantity
+    target:
+      relationship: stock_item
+      blueprint: blueprints/stock_item
+      balance: quantity
+      key: item
+      values: {item: item}
+      create_missing: true
+    apply_on: [{relationship: production_order, attribute: status, to: completed}]

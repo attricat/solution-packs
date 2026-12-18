@@ -1,0 +1,151 @@
+{
+  "manifest_version": 1,
+  "id": "attricat.engineering-document-control",
+  "name": "Engineering Document Control",
+  "version": "0.1.0",
+  "description": "Documents, controlled business revisions, change requests, review records and transmittals of exact released revisions.",
+  "attricat": {
+    "host_api": ">=1.0.0, <2.0.0"
+  },
+  "documentation": {
+    "readme": {
+      "path": "README.md"
+    },
+    "release_notes": {
+      "path": "RELEASE_NOTES.md"
+    },
+    "setup_checklist": {
+      "path": "setup/checklist.json"
+    }
+  },
+  "checks": {
+    "path": "checks/checks.json"
+  },
+  "resources": {
+    "blueprints": [
+      {
+        "key": "blueprints/document",
+        "path": "blueprints/document.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/document-revision",
+        "path": "blueprints/document-revision.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/change-request",
+        "path": "blueprints/change-request.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/approval",
+        "path": "blueprints/approval.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/transmittal",
+        "path": "blueprints/transmittal.yaml",
+        "required": true
+      }
+    ],
+    "workspace_settings": [
+      {
+        "key": "workspace/explore-navigation",
+        "path": "workspace/explore-navigation.json",
+        "required": true
+      },
+      {
+        "key": "workspace/lexicon",
+        "path": "workspace/lexicon.json",
+        "required": true
+      }
+    ],
+    "rules": [
+      {
+        "key": "rules/superseded-transmittals",
+        "path": "rules/superseded-transmittals.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/unreleased-drafts",
+        "path": "rules/unreleased-drafts.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/orphaned-reviews",
+        "path": "rules/orphaned-reviews.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/stalled-reviews",
+        "path": "rules/stalled-reviews.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/accepted-changes",
+        "path": "rules/accepted-changes.yaml",
+        "required": true
+      }
+    ],
+    "saved_searches": [
+      {
+        "key": "saved-searches/revisions-in-review",
+        "path": "saved-searches/revisions-in-review.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/revisions-approved",
+        "path": "saved-searches/revisions-approved.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/revisions-released",
+        "path": "saved-searches/revisions-released.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/revisions-superseded",
+        "path": "saved-searches/revisions-superseded.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/my-reviews",
+        "path": "saved-searches/my-reviews.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/unassigned-reviews",
+        "path": "saved-searches/unassigned-reviews.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/open-change-requests",
+        "path": "saved-searches/open-change-requests.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/change-requests-review",
+        "path": "saved-searches/change-requests-review.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/draft-transmittals",
+        "path": "saved-searches/draft-transmittals.json",
+        "required": true
+      }
+    ],
+    "sample_data": {
+      "key": "sample-data/default",
+      "path": "sample-data/sample-data.json",
+      "files": [
+        {
+          "path": "sample-data/files/sample-guard-a.pdf"
+        },
+        {
+          "path": "sample-data/files/sample-guard-b.pdf"
+        }
+      ]
+    }
+  }
+}

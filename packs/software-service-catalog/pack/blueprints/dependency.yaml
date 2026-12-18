@@ -1,0 +1,145 @@
+format_version: 1
+code: dependency
+name: "{{Dependency}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["name", "dependency_type", "environment", "source", "target", "verification"],
+    "properties": {
+      "source": {"type": "array", "minItems": 1},
+      "target": {"type": "array", "minItems": 1}
+    },
+    "allOf": [
+      {
+        "if": {"properties": {"verification": {"const": "verified"}}, "required": ["verification"]},
+        "then": {"required": ["evidence", "verified_on"]}
+      }
+    ],
+    "x-attricat-checks": [
+      {
+        "code": "not-self",
+        "predicate": {
+          "type": "compare",
+          "attribute_code": "source",
+          "op": "ne",
+          "other_attribute_code": "target"
+        },
+        "message": "A record cannot depend on itself."
+      },
+      {
+        "code": "verified-not-future",
+        "predicate": {
+          "type": "relative_date",
+          "attribute_code": "verified_on",
+          "op": "lte",
+          "offset_days": 0
+        },
+        "message": "The verification date cannot be in the future."
+      }
+    ]
+  }
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: dependency_type
+    name: "{{Dependency Type}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["calls", "consumes", "requires"]}'
+
+  - code: environment
+    name: "{{Environment}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["production", "staging", "development", "all"]}'
+
+  - code: source
+    name: "{{Source}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprints:
+      - blueprints/software-application
+      - blueprints/software-service
+      - blueprints/api
+
+  - code: target
+    name: "{{Target}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprints:
+      - blueprints/software-application
+      - blueprints/software-service
+      - blueprints/api
+
+  - code: evidence_source
+    name: "{{Evidence Source}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: evidence
+    name: "{{Evidence}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+  - code: verification
+    name: "{{Verification}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["unverified", "verified"]}'
+
+  - code: verified_on
+    name: "{{Verified On}}"
+    value_type: date
+    context_editable: default
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name, dependency_type]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: name
+      - type: field
+        field: dependency_type
+      - type: field
+        field: environment
+      - type: relationship_list
+        field: source
+      - type: relationship_list
+        field: target
+      - type: field
+        field: evidence_source
+      - type: field
+        field: evidence
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: verification
+      - type: field
+        field: verified_on
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: dependency_type
+      - field: environment
+      - field: evidence_source
+      - field: verification
+      - field: verified_on
+
+unique_keys:
+  - code: dependency-edge
+    attributes: [source, target, dependency_type, environment]

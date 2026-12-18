@@ -1,0 +1,8 @@
+{
+  "format_version": 1,
+  "items": [
+    { "key": "checklist/item", "title": "Verify the Item blueprint", "markdown": "Confirm the Item blueprint is published before creating records.", "check": "checks/item-published" },
+    { "key": "checklist/category", "title": "Verify the Category blueprint", "markdown": "Confirm the Category blueprint is published before assigning categories.", "check": "checks/category-published" },
+    { "key": "checklist/explore", "title": "Open Items in Explore", "markdown": "Review the item list and create an item linked to a category.", "check": "checks/item-navigation" }
+  ]
+}

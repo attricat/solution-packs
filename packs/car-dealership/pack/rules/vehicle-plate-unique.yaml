@@ -1,0 +1,16 @@
+format_version: 1
+code: vehicle-plate-unique
+name: Registration plates are unique
+blueprint: blueprints/vehicle
+enabled: true
+severity: error
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: attribute_value.changed.v1
+
+predicate:
+  type: unique
+  attribute_codes: [registration_plate]

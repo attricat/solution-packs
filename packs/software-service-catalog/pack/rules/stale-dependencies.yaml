@@ -1,0 +1,25 @@
+format_version: 1
+code: stale-dependencies
+name: A dependency is unverified or was last verified more than 180 days ago.
+blueprint: blueprints/dependency
+enabled: true
+severity: warning
+
+predicate:
+  type: all_of
+  predicates:
+    - type: compare
+      attribute_code: verification
+      op: eq
+      value: verified
+    - type: relative_date
+      attribute_code: verified_on
+      op: gte
+      offset_days: -180
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

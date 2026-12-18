@@ -1,0 +1,42 @@
+format_version: 1
+code: sheet
+name: Arkusz
+description: Blacha w arkuszach danego gatunku, grubości i formatu.
+kind: record
+record_schema: '{"type": "object", "required": ["name", "code", "grade", "thickness_mm", "width_mm", "length_mm"]}'
+views:
+  dropdown_option: {type: dropdown_option, fields: [name, code]}
+  table:
+    type: table
+    columns: [{field: name}, {field: code}, {field: grade.code}, {field: thickness_mm}, {field: width_mm}, {field: length_mm}, {field: unit_weight_kg}]
+unique_keys:
+  - {code: code, attributes: [code]}
+attributes:
+  - code: name
+    name: Nazwa
+    value_type: string
+  - code: code
+    name: Kod
+    value_type: string
+  - code: grade
+    name: Gatunek
+    value_type: relationship
+    target_blueprint: blueprints/material_grade
+    cardinality: one
+  - code: thickness_mm
+    name: Grubość [mm]
+    value_type: number
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'
+  - code: width_mm
+    name: Szerokość [mm]
+    value_type: number
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'
+  - code: length_mm
+    name: Długość [mm]
+    value_type: number
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'
+  - code: unit_weight_kg
+    name: Masa arkusza [kg]
+    description: Gdy jej brak, planer liczy ją z wymiarów i gęstości gatunku.
+    value_type: number
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'

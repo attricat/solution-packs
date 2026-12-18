@@ -1,0 +1,28 @@
+format_version: 1
+code: evidence-current
+name: Declaration is within its validity window
+blueprint: blueprints/environmental-declaration
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC
+
+predicate:
+  type: all_of
+  predicates:
+    - type: relative_date
+      attribute_code: valid_from
+      op: lte
+      offset_days: 0
+    - type: relative_date
+      attribute_code: valid_until
+      op: gte
+      offset_days: 0

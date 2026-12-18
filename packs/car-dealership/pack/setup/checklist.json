@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "items": [
+    { "key": "checklist/blueprints", "title": "Check the Vehicle blueprint", "markdown": "Confirm the Vehicle blueprint and its reference blueprints are published.", "check": "checks/vehicle-published" },
+    { "key": "checklist/explore", "title": "Open Vehicles in Explore", "markdown": "Vehicles, Models and Brands appear in the Explore sidebar. Browse vehicles by body style in the left rail.", "check": "checks/vehicle-navigation" },
+    { "key": "checklist/teams", "title": "Create showroom sales teams", "markdown": "Create a team per showroom under Workspace management, then set each showroom's sales team and manager." },
+    { "key": "checklist/channels", "title": "Review the web listing channels", "markdown": "The Poland and Germany web listing contexts are publication channels. A vehicle can be published only with a main photo, an approved listing and a sale status of Available or Reserved." },
+    { "key": "checklist/data", "title": "Load reference data and stock", "markdown": "Create brands, models, body styles, fuel types, paint colours, equipment and showrooms before adding vehicles. Use the fixture generator from the pack repository for a ready-made demonstration catalogue." }
+  ]
+}

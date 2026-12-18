@@ -1,0 +1,213 @@
+{
+  "format_version": 1,
+  "kind": "lexicon",
+  "languages": [
+    {
+      "language": "en",
+      "entries": [
+        {
+          "key": "Product Code",
+          "text": "Product Code"
+        },
+        {
+          "key": "Name",
+          "text": "Name"
+        },
+        {
+          "key": "Description",
+          "text": "Description"
+        },
+        {
+          "key": "Material Code",
+          "text": "Material Code"
+        },
+        {
+          "key": "Supplier Code",
+          "text": "Supplier Code"
+        },
+        {
+          "key": "Operational Status",
+          "text": "Operational Status"
+        },
+        {
+          "key": "Active",
+          "context": "status",
+          "text": "Active"
+        },
+        {
+          "key": "Inactive",
+          "context": "status",
+          "text": "Inactive"
+        },
+        {
+          "key": "Revision Code",
+          "text": "Revision Code"
+        },
+        {
+          "key": "Revision State",
+          "text": "Revision State"
+        },
+        {
+          "key": "Draft",
+          "context": "status",
+          "text": "Draft"
+        },
+        {
+          "key": "Review",
+          "context": "status",
+          "text": "Review"
+        },
+        {
+          "key": "Released",
+          "context": "status",
+          "text": "Released"
+        },
+        {
+          "key": "Superseded",
+          "context": "status",
+          "text": "Superseded"
+        },
+        {
+          "key": "Target Cost",
+          "text": "Target Cost"
+        },
+        {
+          "key": "Assessed Cost",
+          "text": "Assessed Cost"
+        },
+        {
+          "key": "Currency",
+          "text": "Currency"
+        },
+        {
+          "key": "Change Summary",
+          "text": "Change Summary"
+        },
+        {
+          "key": "Reviewer",
+          "text": "Reviewer"
+        },
+        {
+          "key": "Bills of materials",
+          "text": "Bills of materials"
+        },
+        {
+          "key": "Bom Code",
+          "text": "Bom Code"
+        },
+        {
+          "key": "Bom State",
+          "text": "Bom State"
+        },
+        {
+          "key": "BOM lines",
+          "text": "BOM lines"
+        },
+        {
+          "key": "Bom",
+          "text": "Bom"
+        },
+        {
+          "key": "Line Number",
+          "text": "Line Number"
+        },
+        {
+          "key": "Quantity",
+          "text": "Quantity"
+        },
+        {
+          "key": "Unit",
+          "text": "Unit"
+        },
+        {
+          "key": "Waste Percentage",
+          "text": "Waste Percentage"
+        },
+        {
+          "key": "Unit Cost",
+          "text": "Unit Cost"
+        },
+        {
+          "key": "Material Code Snapshot",
+          "text": "Material Code Snapshot"
+        },
+        {
+          "key": "Material Name Snapshot",
+          "text": "Material Name Snapshot"
+        },
+        {
+          "key": "Supplier Code Snapshot",
+          "text": "Supplier Code Snapshot"
+        },
+        {
+          "key": "Supplier Name Snapshot",
+          "text": "Supplier Name Snapshot"
+        },
+        {
+          "key": "Line State",
+          "text": "Line State"
+        },
+        {
+          "key": "Product",
+          "plural_category": "one",
+          "text": "Product"
+        },
+        {
+          "key": "Product",
+          "plural_category": "other",
+          "text": "Products"
+        },
+        {
+          "key": "Material",
+          "plural_category": "one",
+          "text": "Material"
+        },
+        {
+          "key": "Material",
+          "plural_category": "other",
+          "text": "Materials"
+        },
+        {
+          "key": "Supplier",
+          "plural_category": "one",
+          "text": "Supplier"
+        },
+        {
+          "key": "Supplier",
+          "plural_category": "other",
+          "text": "Suppliers"
+        },
+        {
+          "key": "Product Revision",
+          "plural_category": "one",
+          "text": "Product Revision"
+        },
+        {
+          "key": "Product Revision",
+          "plural_category": "other",
+          "text": "Product Revisions"
+        },
+        {
+          "key": "BOM",
+          "plural_category": "one",
+          "text": "BOM"
+        },
+        {
+          "key": "BOM",
+          "plural_category": "other",
+          "text": "BOMs"
+        },
+        {
+          "key": "BOM Item",
+          "plural_category": "one",
+          "text": "BOM Item"
+        },
+        {
+          "key": "BOM Item",
+          "plural_category": "other",
+          "text": "BOM Items"
+        }
+      ]
+    }
+  ]
+}

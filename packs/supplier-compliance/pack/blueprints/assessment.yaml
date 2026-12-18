@@ -1,0 +1,685 @@
+format_version: 1
+code: assessment
+name: "{{Compliance Assessment}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": [
+      "assessment_code", "name", "compliance_requirement", "supplier", "scope_kind",
+      "scope_description", "evidence_kind", "evidence_finding", "outcome", "review_state",
+      "compliance_review_required"
+    ],
+    "properties": {
+      "compliance_requirement": {"type": "array", "minItems": 1},
+      "supplier": {"type": "array", "minItems": 1}
+    },
+    "x-attricat-checks": [
+      {
+        "code": "facility-supplier",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "facility",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "supplier",
+            "op": "eq",
+            "subject_attribute_code": "supplier"
+          }
+        }
+      },
+      {
+        "code": "requirement-scope",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "compliance_requirement",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "scope_kind",
+            "op": "eq",
+            "subject_attribute_code": "scope_kind"
+          }
+        }
+      },
+      {
+        "code": "requirement-evidence-kind",
+        "predicate": {
+          "type": "any_of",
+          "predicates": [
+            {"type": "compare", "attribute_code": "evidence_kind", "op": "eq", "value": "none"},
+            {
+              "type": "linked",
+              "relationship_code": "compliance_requirement",
+              "predicate": {
+                "type": "any_of",
+                "predicates": [
+                  {
+                    "type": "compare",
+                    "attribute_code": "expected_evidence_kind",
+                    "op": "eq",
+                    "value": "either"
+                  },
+                  {
+                    "type": "compare",
+                    "attribute_code": "expected_evidence_kind",
+                    "op": "eq",
+                    "subject_attribute_code": "evidence_kind"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "code": "compliance_certificates-scope",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "compliance_certificates",
+          "predicate": {
+            "type": "all_of",
+            "predicates": [
+              {
+                "type": "compare",
+                "attribute_code": "supplier",
+                "op": "eq",
+                "subject_attribute_code": "supplier"
+              },
+              {
+                "type": "compare",
+                "attribute_code": "scope_kind",
+                "op": "eq",
+                "subject_attribute_code": "scope_kind"
+              },
+              {
+                "type": "compare",
+                "attribute_code": "facility",
+                "op": "eq",
+                "subject_attribute_code": "facility"
+              },
+              {
+                "type": "compare",
+                "attribute_code": "subject",
+                "op": "eq",
+                "subject_attribute_code": "subject"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "code": "compliance_declarations-scope",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "compliance_declarations",
+          "predicate": {
+            "type": "all_of",
+            "predicates": [
+              {
+                "type": "compare",
+                "attribute_code": "supplier",
+                "op": "eq",
+                "subject_attribute_code": "supplier"
+              },
+              {
+                "type": "compare",
+                "attribute_code": "scope_kind",
+                "op": "eq",
+                "subject_attribute_code": "scope_kind"
+              },
+              {
+                "type": "compare",
+                "attribute_code": "facility",
+                "op": "eq",
+                "subject_attribute_code": "facility"
+              },
+              {
+                "type": "compare",
+                "attribute_code": "subject",
+                "op": "eq",
+                "subject_attribute_code": "subject"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "code": "compliance_certificates-requirement",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "compliance_certificates",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "requirements",
+            "op": "eq",
+            "subject_attribute_code": "compliance_requirement"
+          }
+        }
+      },
+      {
+        "code": "compliance_declarations-requirement",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "compliance_declarations",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "requirements",
+            "op": "eq",
+            "subject_attribute_code": "compliance_requirement"
+          }
+        }
+      }
+    ],
+    "allOf": [
+      {
+        "if": {"properties": {"scope_kind": {"const": "facility"}}, "required": ["scope_kind"]},
+        "then": {
+          "required": ["facility"],
+          "properties": {"facility": {"minItems": 1}, "subject": {"maxItems": 0}}
+        }
+      },
+      {
+        "if": {"properties": {"scope_kind": {"const": "subject"}}, "required": ["scope_kind"]},
+        "then": {
+          "required": ["subject"],
+          "properties": {"subject": {"minItems": 1}, "facility": {"maxItems": 0}}
+        }
+      },
+      {
+        "if": {"properties": {"scope_kind": {"const": "supplier"}}, "required": ["scope_kind"]},
+        "then": {"properties": {"facility": {"maxItems": 0}, "subject": {"maxItems": 0}}}
+      },
+      {
+        "if": {"properties": {"evidence_kind": {"const": "certificate"}}},
+        "then": {
+          "required": ["compliance_certificates"],
+          "properties": {
+            "compliance_certificates": {"minItems": 1},
+            "compliance_declarations": {"maxItems": 0}
+          }
+        }
+      },
+      {
+        "if": {"properties": {"evidence_kind": {"const": "declaration"}}},
+        "then": {
+          "required": ["compliance_declarations"],
+          "properties": {
+            "compliance_declarations": {"minItems": 1},
+            "compliance_certificates": {"maxItems": 0}
+          }
+        }
+      },
+      {
+        "if": {"properties": {"evidence_kind": {"const": "none"}}},
+        "then": {
+          "properties": {
+            "compliance_certificates": {"maxItems": 0},
+            "compliance_declarations": {"maxItems": 0}
+          }
+        }
+      },
+      {
+        "if": {"properties": {"evidence_finding": {"const": "missing"}}},
+        "then": {"properties": {"evidence_kind": {"const": "none"}}}
+      },
+      {
+        "if": {"properties": {"evidence_finding": {"enum": ["current", "expired", "not_yet_valid"]}}},
+        "then": {"properties": {"evidence_kind": {"enum": ["certificate", "declaration"]}}}
+      },
+      {
+        "if": {"properties": {"outcome": {"const": "compliant"}}},
+        "then": {"properties": {"evidence_finding": {"const": "current"}}}
+      }
+    ]
+  }
+
+attributes:
+  - code: assessment_code
+    name: "{{Assessment Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: compliance_requirement
+    name: "{{Requirement}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/requirement
+
+  - code: supplier
+    name: "{{Supplier}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/supplier
+
+  - code: scope_kind
+    name: "{{Scope Kind}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["supplier", "facility", "subject"]}'
+
+  - code: scope_description
+    name: "{{Scope Description}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: facility
+    name: "{{Facility}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/facility
+
+  - code: subject
+    name: "{{Subject}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprints:
+      - blueprints/product
+      - blueprints/product_revision
+      - blueprints/material
+      - blueprints/part
+
+  - code: compliance_certificates
+    name: "{{Certificates}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: many
+    target_blueprint: blueprints/certificate
+
+  - code: compliance_declarations
+    name: "{{Declarations}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: many
+    target_blueprint: blueprints/declaration
+
+  - code: evidence_kind
+    name: "{{Evidence Kind}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["none", "certificate", "declaration"]}'
+    default_value: none
+
+  - code: evidence_finding
+    name: "{{Evidence Finding}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["unchecked", "current", "missing", "expired", "not_yet_valid"]
+      }
+    default_value: unchecked
+
+  - code: outcome
+    name: "{{Outcome}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["pending", "compliant", "noncompliant", "not_applicable"]
+      }
+    default_value: pending
+
+  - code: assessment_date
+    name: "{{Assessment Date}}"
+    value_type: date
+    context_editable: default
+
+  - code: rationale
+    name: "{{Rationale}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: reviewer
+    name: "{{Reviewer}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "x-attricat-principal": {"version": 1, "kinds": ["user", "team"]}
+      }
+
+  - code: compliance_review_required
+    name: "{{Review required}}"
+    value_type: boolean
+    context_editable: default
+    default_value: false
+
+  - code: review_state
+    name: "{{Review State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["draft", "in_review", "finalized"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "draft", "label": "{{Draft|status}}", "tone": "default"},
+            {"code": "in_review", "label": "{{In Review|status}}", "tone": "info"},
+            {
+              "code": "finalized",
+              "label": "{{Finalized|status}}",
+              "tone": "success",
+              "lock": [
+                "assessment_code", "name", "compliance_requirement", "supplier", "scope_kind",
+                "scope_description", "facility", "subject", "compliance_certificates",
+                "compliance_declarations", "evidence_kind", "evidence_finding", "outcome",
+                "assessment_date", "rationale", "reviewer"
+              ],
+              "approval": {"covers": "all", "void_to": "draft"}
+            }
+          ],
+          "transitions": [
+            {"from": null, "to": "draft"},
+            {"from": "draft", "to": "in_review", "code": "submit"},
+            {"from": "in_review", "to": "draft"},
+            {
+              "from": "in_review",
+              "to": "finalized",
+              "code": "finalize",
+              "permission": "records.publish",
+              "separate_from": ["submit"],
+              "conditions": [
+                {
+                  "code": "review-complete",
+                  "predicate": {
+                    "type": "all_of",
+                    "predicates": [
+                      {"type": "required", "attribute_code": "assessment_date"},
+                      {"type": "required", "attribute_code": "rationale"},
+                      {"type": "required", "attribute_code": "reviewer"},
+                      {"type": "required", "attribute_code": "scope_description"}
+                    ]
+                  }
+                },
+                {
+                  "code": "review-acknowledged",
+                  "predicate": {
+                    "type": "compare",
+                    "attribute_code": "compliance_review_required",
+                    "op": "eq",
+                    "value": false
+                  }
+                },
+                {
+                  "code": "recorded-outcome",
+                  "predicate": {
+                    "type": "one_of",
+                    "attribute_code": "outcome",
+                    "values": ["compliant", "noncompliant", "not_applicable"]
+                  }
+                },
+                {
+                  "code": "recorded-finding",
+                  "predicate": {
+                    "type": "one_of",
+                    "attribute_code": "evidence_finding",
+                    "values": ["current", "missing", "expired", "not_yet_valid"]
+                  }
+                },
+                {
+                  "code": "compliance_certificates-current",
+                  "predicate": {
+                    "type": "any_of",
+                    "predicates": [
+                      {
+                        "type": "compare",
+                        "attribute_code": "evidence_finding",
+                        "op": "ne",
+                        "value": "current"
+                      },
+                      {
+                        "type": "linked",
+                        "relationship_code": "compliance_certificates",
+                        "predicate": {
+                          "type": "all_of",
+                          "predicates": [
+                            {
+                              "type": "compare",
+                              "attribute_code": "record_state",
+                              "op": "eq",
+                              "value": "active"
+                            },
+                            {"type": "required", "attribute_code": "supporting_files"},
+                            {
+                              "type": "compare",
+                              "attribute_code": "valid_from",
+                              "op": "lte",
+                              "subject_attribute_code": "assessment_date"
+                            },
+                            {
+                              "type": "compare",
+                              "attribute_code": "valid_until",
+                              "op": "gte",
+                              "subject_attribute_code": "assessment_date"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "code": "compliance_declarations-current",
+                  "predicate": {
+                    "type": "any_of",
+                    "predicates": [
+                      {
+                        "type": "compare",
+                        "attribute_code": "evidence_finding",
+                        "op": "ne",
+                        "value": "current"
+                      },
+                      {
+                        "type": "linked",
+                        "relationship_code": "compliance_declarations",
+                        "predicate": {
+                          "type": "all_of",
+                          "predicates": [
+                            {
+                              "type": "compare",
+                              "attribute_code": "record_state",
+                              "op": "eq",
+                              "value": "active"
+                            },
+                            {"type": "required", "attribute_code": "supporting_files"},
+                            {
+                              "type": "compare",
+                              "attribute_code": "valid_from",
+                              "op": "lte",
+                              "subject_attribute_code": "assessment_date"
+                            },
+                            {
+                              "type": "compare",
+                              "attribute_code": "valid_until",
+                              "op": "gte",
+                              "subject_attribute_code": "assessment_date"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "code": "expired-as-of-review",
+                  "predicate": {
+                    "type": "any_of",
+                    "predicates": [
+                      {
+                        "type": "compare",
+                        "attribute_code": "evidence_finding",
+                        "op": "ne",
+                        "value": "expired"
+                      },
+                      {
+                        "type": "any_of",
+                        "predicates": [
+                          {
+                            "type": "linked",
+                            "relationship_code": "compliance_certificates",
+                            "predicate": {
+                              "type": "compare",
+                              "attribute_code": "valid_until",
+                              "op": "lt",
+                              "subject_attribute_code": "assessment_date"
+                            },
+                            "quantifier": "any"
+                          },
+                          {
+                            "type": "linked",
+                            "relationship_code": "compliance_declarations",
+                            "predicate": {
+                              "type": "compare",
+                              "attribute_code": "valid_until",
+                              "op": "lt",
+                              "subject_attribute_code": "assessment_date"
+                            },
+                            "quantifier": "any"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "code": "not-yet-valid-as-of-review",
+                  "predicate": {
+                    "type": "any_of",
+                    "predicates": [
+                      {
+                        "type": "compare",
+                        "attribute_code": "evidence_finding",
+                        "op": "ne",
+                        "value": "not_yet_valid"
+                      },
+                      {
+                        "type": "any_of",
+                        "predicates": [
+                          {
+                            "type": "linked",
+                            "relationship_code": "compliance_certificates",
+                            "predicate": {
+                              "type": "compare",
+                              "attribute_code": "valid_from",
+                              "op": "gt",
+                              "subject_attribute_code": "assessment_date"
+                            },
+                            "quantifier": "any"
+                          },
+                          {
+                            "type": "linked",
+                            "relationship_code": "compliance_declarations",
+                            "predicate": {
+                              "type": "compare",
+                              "attribute_code": "valid_from",
+                              "op": "gt",
+                              "subject_attribute_code": "assessment_date"
+                            },
+                            "quantifier": "any"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "code": "requirement-active",
+                  "predicate": {
+                    "type": "linked",
+                    "relationship_code": "compliance_requirement",
+                    "predicate": {
+                      "type": "compare",
+                      "attribute_code": "requirement_state",
+                      "op": "eq",
+                      "value": "active"
+                    }
+                  }
+                }
+              ]
+            },
+            {"from": "finalized", "to": "draft", "code": "correct", "permission": "records.publish"}
+          ]
+        }
+      }
+    default_value: draft
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: assessment_code
+      - type: field
+        field: name
+      - type: relationship_list
+        field: compliance_requirement
+      - type: relationship_list
+        field: supplier
+      - type: field
+        field: scope_kind
+      - type: field
+        field: scope_description
+      - type: relationship_list
+        field: facility
+      - type: relationship_list
+        field: subject
+      - type: relationship_list
+        field: compliance_certificates
+      - type: relationship_list
+        field: compliance_declarations
+      - type: field
+        field: evidence_kind
+      - type: field
+        field: evidence_finding
+      - type: field
+        field: outcome
+      - type: field
+        field: assessment_date
+      - type: field
+        field: rationale
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: reviewer
+      - type: field
+        field: compliance_review_required
+      - type: field
+        field: review_state
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: supplier.name
+      - field: compliance_requirement.name
+      - field: scope_kind
+      - field: evidence_finding
+      - field: outcome
+      - field: review_state
+      - field: compliance_review_required
+      - field: assessment_date
+
+unique_keys:
+  - code: assessment-code
+    attributes: [assessment_code]

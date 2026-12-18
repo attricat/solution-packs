@@ -1,0 +1,42 @@
+format_version: 1
+code: dimensions
+name: "{{Dimensions}}"
+description: "{{Exterior dimensions, luggage capacity and weight of a car body.}}"
+kind: mixin
+
+attributes:
+  - code: length_mm
+    name: "{{Length (mm)}}"
+    value_type: integer
+    context_editable: default
+    value_schema: '{"type": "integer", "minimum": 2000, "maximum": 7000}'
+
+  - code: width_mm
+    name: "{{Width (mm)}}"
+    value_type: integer
+    context_editable: default
+    value_schema: '{"type": "integer", "minimum": 1000, "maximum": 2600}'
+
+  - code: height_mm
+    name: "{{Height (mm)}}"
+    value_type: integer
+    context_editable: default
+    value_schema: '{"type": "integer", "minimum": 1000, "maximum": 3000}'
+
+  - code: wheelbase_mm
+    name: "{{Wheelbase (mm)}}"
+    value_type: integer
+    context_editable: default
+    value_schema: '{"type": "integer", "minimum": 1500, "maximum": 4500}'
+
+  - code: boot_capacity_l
+    name: "{{Boot capacity (l)}}"
+    value_type: integer
+    context_editable: default
+    value_schema: '{"type": "integer", "minimum": 0, "maximum": 3000}'
+
+  - code: kerb_weight_kg
+    name: "{{Kerb weight (kg)}}"
+    value_type: integer
+    context_editable: default
+    value_schema: '{"type": "integer", "minimum": 400, "maximum": 4000}'

@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "items": [
+    {
+      "key": "checklist/published",
+      "title": "Confirm published blueprints",
+      "markdown": "Review the installed blueprints and Explore navigation.",
+      "check": "checks/owning-team-published"
+    },
+    {
+      "key": "checklist/owners",
+      "title": "Assign owning teams",
+      "markdown": "Review the applications and services without an owner queue. Assigning a team records accountability only; it grants no access and notifies nobody."
+    },
+    {
+      "key": "checklist/dependencies",
+      "title": "Review dependency evidence",
+      "markdown": "Record where each dependency was observed and verify it with evidence and a date. Impact analysis follows incoming dependencies one step at a time."
+    },
+    {
+      "key": "checklist/licenses",
+      "title": "Review licenses",
+      "markdown": "License records are descriptive. A recorded review is not a legal or compliance conclusion."
+    }
+  ]
+}

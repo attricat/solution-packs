@@ -1,0 +1,22 @@
+format_version: 1
+code: part-usage-unit
+name: Recorded part usage unit still agrees with part reference
+blueprint: blueprints/part-usage
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC
+
+predicate:
+  type: linked
+  relationship_code: spare_part
+  predicate:
+    type: compare
+    attribute_code: unit
+    op: eq
+    subject_attribute_code: unit

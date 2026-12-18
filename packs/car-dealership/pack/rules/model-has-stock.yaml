@@ -1,0 +1,36 @@
+format_version: 1
+code: model-has-stock
+name: Models have at least one vehicle in stock
+blueprint: blueprints/model
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  # Event triggers re-run the rule for a model when one of its vehicles changes.
+  - type: event
+    event_type: record.created.v1
+
+  - type: event
+    event_type: record.updated.v1
+
+  - type: event
+    event_type: attribute_value.changed.v1
+
+# Discontinued models are expected to run out of stock.
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: discontinued
+      op: eq
+      value: true
+    - type: referenced_by
+      blueprint_code: vehicle
+      relationship_code: model
+      min: 1
+      predicate:
+        type: one_of
+        attribute_code: sale_status
+        values: [incoming, preparation, available, reserved]

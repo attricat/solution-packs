@@ -1,0 +1,50 @@
+{
+  "format_version": 1,
+  "kind": "explore_navigation",
+  "entries": [
+    {
+      "blueprint": "blueprints/product",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/product_revision",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/bom",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/bom_item",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/material",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/supplier",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/specification",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/inspection",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/test-result",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/nonconformance",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/corrective-action",
+      "visible_to_role_codes": []
+    }
+  ]
+}

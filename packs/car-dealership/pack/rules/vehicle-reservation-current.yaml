@@ -1,0 +1,25 @@
+format_version: 1
+code: vehicle-reservation-current
+name: Reservations have not expired
+blueprint: blueprints/vehicle
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 15 5 * * *
+    timezone: UTC
+
+# The reserve edge requires a date; this reports reservations whose date has passed.
+predicate:
+  type: any_of
+  predicates:
+    - type: one_of
+      attribute_code: sale_status
+      values: [incoming, preparation, available, sold, archived]
+    - type: relative_date
+      attribute_code: reserved_until
+      op: gte
+      offset_days: 0

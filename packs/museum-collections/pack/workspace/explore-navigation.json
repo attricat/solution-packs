@@ -1,0 +1,54 @@
+{
+  "format_version": 1,
+  "kind": "explore_navigation",
+  "entries": [
+    {
+      "blueprint": "blueprints/party",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/collection-location",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/classification",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/creator",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/accession",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/collection-object",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/attribution",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/provenance-event",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/exhibition",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/loan",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/movement",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/condition-report",
+      "visible_to_role_codes": []
+    }
+  ]
+}

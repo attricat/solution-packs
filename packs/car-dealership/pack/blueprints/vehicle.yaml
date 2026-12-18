@@ -1,0 +1,577 @@
+format_version: 1
+code: vehicle
+name: "{{Vehicle}}"
+description: "{{Individual car in the dealership's stock, identified by its VIN, with its condition, pricing, sale status and web listing.}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["title", "vin", "stock_number", "model", "body_type", "fuel_type", "condition", "model_year", "price", "currency", "sale_status", "showroom"],
+    "allOf": [
+      {"if": {"properties": {"condition": {"enum": ["demo", "used", "certified"]}}, "required": ["condition"]},
+       "then": {"required": ["mileage_km", "first_registration"]}},
+      {"if": {"properties": {"on_sale": {"const": true}}, "required": ["on_sale"]},
+       "then": {"required": ["sale_price"]}}
+    ],
+    "x-attricat-checks": [
+      {"code": "sale-price-below-list", "message": "The sale price must be lower than the list price",
+       "predicate": {"type": "compare", "attribute_code": "sale_price", "op": "lt", "other_attribute_code": "price"}},
+      {"code": "registered-in-past", "message": "The first registration cannot be in the future",
+       "predicate": {"type": "relative_date", "attribute_code": "first_registration", "op": "lte", "offset_days": 0}},
+      {"code": "body-offered-by-model", "message": "The model is not offered with this body style",
+       "predicate": {"type": "linked", "relationship_code": "model", "quantifier": "none",
+         "predicate": {"type": "compare", "attribute_code": "body_types", "op": "disjoint", "subject_attribute_code": "body_type"}}},
+      {"code": "fuel-offered-by-model", "message": "The model is not offered with this fuel type",
+       "predicate": {"type": "linked", "relationship_code": "model", "quantifier": "none",
+         "predicate": {"type": "compare", "attribute_code": "fuel_types", "op": "disjoint", "subject_attribute_code": "fuel_type"}}},
+      {"code": "electric-has-battery", "message": "Electric vehicles need a battery capacity",
+       "predicate": {"type": "any_of", "predicates": [
+         {"type": "required", "attribute_code": "battery_kwh"},
+         {"type": "linked", "relationship_code": "fuel_type", "quantifier": "none",
+          "predicate": {"type": "compare", "attribute_code": "code", "op": "eq", "value": "electric"}}]}}
+    ]
+  }
+
+includes:
+  - alias: seo
+    key: blueprints/seo
+
+attributes:
+  
+  # Identification
+  - code: title
+    name: "{{Listing title}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 160}'
+
+  - code: vin
+    name: "{{VIN}}"
+    description: "{{17-character vehicle identification number.}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "pattern": "^[A-HJ-NPR-Z0-9]{17}$",
+        "x-attricat-pattern-hint": "{{17 letters and digits, without I, O or Q}}"
+      }
+
+  - code: stock_number
+    name: "{{Stock number}}"
+    value_type: string
+    context_editable: default
+    readonly: true
+    value_schema: |-
+      {
+        "type": "string",
+        "pattern": "^EM-[A-Z]{3}-[0-9]{5}$",
+        "x-attricat-pattern-hint": "{{EM, the showroom code and five digits, such as EM-WAW-00042}}"
+      }
+
+  - code: registration_plate
+    name: "{{Registration plate}}"
+    value_type: string
+    context_editable: default
+
+  # Classification
+  - code: model
+    name: "{{Model}}"
+    value_type: relationship
+    target_blueprint: blueprints/model
+    cardinality: one
+    context_editable: default
+
+  - code: body_type
+    name: "{{Body style}}"
+    value_type: relationship
+    target_blueprint: blueprints/body_type
+    cardinality: one
+    context_editable: default
+
+  - code: fuel_type
+    name: "{{Fuel type}}"
+    value_type: relationship
+    target_blueprint: blueprints/fuel_type
+    cardinality: one
+    context_editable: default
+
+  - code: exterior_colour
+    name: "{{Exterior colour}}"
+    value_type: relationship
+    target_blueprint: blueprints/paint_colour
+    cardinality: one
+    context_editable: default
+
+  - code: interior
+    name: "{{Interior}}"
+    value_type: string
+
+  - code: equipment
+    name: "{{Equipment}}"
+    value_type: relationship
+    target_blueprint: blueprints/equipment
+    context_editable: default
+
+  - code: showroom
+    name: "{{Showroom}}"
+    value_type: relationship
+    target_blueprint: blueprints/showroom
+    cardinality: one
+    context_editable: default
+
+  # Condition and history
+  - code: condition
+    name: "{{Condition}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {"type":"string","enum":["new","demo","used","certified"],
+        "x-attricat-enum-labels":{"new":"{{New}}","demo":"{{Demonstrator}}","used":"{{Used}}","certified":"{{Certified pre-owned}}"}}
+
+  - code: model_year
+    name: "{{Model year}}"
+    value_type: integer
+    context_editable: default
+    value_schema: '{"type": "integer", "minimum": 1990, "maximum": 2100}'
+
+  - code: first_registration
+    name: "{{First registration}}"
+    value_type: date
+    context_editable: default
+
+  - code: mileage_km
+    name: "{{Mileage (km)}}"
+    value_type: integer
+    context_editable: default
+    value_schema: '{"type": "integer", "minimum": 0, "maximum": 1500000}'
+
+  - code: previous_owners
+    name: "{{Previous owners}}"
+    value_type: integer
+    context_editable: default
+    value_schema: '{"type": "integer", "minimum": 0, "maximum": 20}'
+
+  - code: accident_free
+    name: "{{Accident-free}}"
+    value_type: boolean
+    context_editable: default
+    default_value: true
+
+  - code: next_inspection_due
+    name: "{{Next inspection due}}"
+    value_type: date
+    context_editable: default
+
+  - code: arrived_at
+    name: "{{Arrived at}}"
+    description: "{{When the vehicle was delivered to the showroom.}}"
+    value_type: datetime
+    context_editable: default
+    readonly: true
+
+  # Technical data
+  - code: engine
+    name: "{{Engine}}"
+    value_type: string
+    context_editable: default
+
+  - code: power_kw
+    name: "{{Power (kW)}}"
+    value_type: integer
+    context_editable: default
+    value_schema: '{"type": "integer", "minimum": 20, "maximum": 1000}'
+
+  - code: displacement_cc
+    name: "{{Displacement (cm³)}}"
+    value_type: integer
+    context_editable: default
+    value_schema: '{"type": "integer", "minimum": 500, "maximum": 8000}'
+
+  - code: battery_kwh
+    name: "{{Battery capacity (kWh)}}"
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "exclusiveMinimum": 0, "maximum": 250}'
+
+  - code: electric_range_km
+    name: "{{Electric range (km, WLTP)}}"
+    value_type: integer
+    context_editable: default
+    value_schema: '{"type": "integer", "minimum": 0, "maximum": 1200}'
+
+  - code: co2_g_km
+    name: "{{CO₂ emissions (g/km)}}"
+    value_type: integer
+    context_editable: default
+    value_schema: '{"type": "integer", "minimum": 0, "maximum": 500}'
+
+  - code: transmission
+    name: "{{Transmission}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type":"string","enum":["manual","automatic"],"x-attricat-enum-labels":{"manual":"{{Manual}}","automatic":"{{Automatic}}"}}'
+
+  - code: drivetrain
+    name: "{{Drivetrain}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type":"string","enum":["fwd","rwd","awd"],"x-attricat-enum-labels":{"fwd":"{{Front-wheel drive}}","rwd":"{{Rear-wheel drive}}","awd":"{{All-wheel drive}}"}}'
+
+  - code: doors
+    name: "{{Doors}}"
+    value_type: integer
+    context_editable: default
+    value_schema: '{"type": "integer", "minimum": 2, "maximum": 5}'
+
+  - code: seats
+    name: "{{Seats}}"
+    value_type: integer
+    context_editable: default
+    value_schema: '{"type": "integer", "minimum": 2, "maximum": 9}'
+
+  # Pricing and sale
+  - code: price
+    name: "{{List price}}"
+    description: "{{Asking price in the market's currency; markets override the default EUR price.}}"
+    value_type: number
+    value_schema: '{"type": "number", "minimum": 0}'
+
+  - code: currency
+    name: "{{Currency}}"
+    value_type: string
+    default_value: EUR
+    value_schema: '{"type":"string","enum":["EUR","PLN"],"x-attricat-enum-labels":{"EUR":"{{Euro (EUR)}}","PLN":"{{Polish złoty (PLN)}}"}}'
+
+  - code: on_sale
+    name: "{{On sale}}"
+    value_type: boolean
+    default_value: false
+
+  - code: sale_price
+    name: "{{Sale price}}"
+    value_type: number
+    value_schema: '{"type": "number", "minimum": 0}'
+
+  - code: web_headline
+    name: "{{Web headline}}"
+    description: "{{Promotion shown only in the channel it is written in.}}"
+    value_type: string
+    context_fallback: none
+    value_schema: '{"type": "string", "maxLength": 80}'
+
+  - code: featured
+    name: "{{Featured}}"
+    value_type: boolean
+    context_editable: default
+    default_value: false
+
+  - code: sale_status
+    name: "{{Sale status}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["incoming", "preparation", "available", "reserved", "sold", "archived"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "incoming", "label": "{{Incoming|sale status}}", "tone": "info"},
+            {"code": "preparation", "label": "{{In preparation|sale status}}", "tone": "warning"},
+            {"code": "available", "label": "{{Available|sale status}}", "tone": "success"},
+            {"code": "reserved", "label": "{{Reserved|sale status}}", "tone": "warning"},
+            {"code": "sold", "label": "{{Sold|sale status}}", "lock": "all", "retention_days": 3650},
+            {"code": "archived", "label": "{{Archived|sale status}}", "lock": "all"}
+          ],
+          "transitions": [
+            {"from": null, "to": "incoming"},
+            {"from": null, "to": "available",
+             "conditions": [
+               {"code": "has-photo", "message": "Add a main photo before releasing the vehicle for sale",
+                "predicate": {"type": "required", "attribute_code": "main_photo"}},
+               {"code": "has-description", "message": "Write a listing description before releasing the vehicle for sale",
+                "predicate": {"type": "required", "attribute_code": "description"}}]},
+            {"from": null, "to": "reserved",
+             "conditions": [
+               {"code": "has-reservation-date", "message": "Set the date the reservation expires",
+                "predicate": {"type": "required", "attribute_code": "reserved_until"}},
+               {"code": "has-sales-owner", "message": "Assign a salesperson or team",
+                "predicate": {"type": "required", "attribute_code": "sales_owner"}}]},
+            {"from": null, "to": "sold"},
+            {"from": "incoming", "to": "preparation", "code": "receive"},
+            {"from": "preparation", "to": "available", "code": "release",
+             "conditions": [
+               {"code": "has-photo", "message": "Add a main photo before releasing the vehicle for sale",
+                "predicate": {"type": "required", "attribute_code": "main_photo"}},
+               {"code": "has-description", "message": "Write a listing description before releasing the vehicle for sale",
+                "predicate": {"type": "required", "attribute_code": "description"}}]},
+            {"from": "available", "to": "preparation", "code": "back-to-workshop"},
+            {"from": "available", "to": "reserved", "code": "reserve",
+             "conditions": [
+               {"code": "has-reservation-date", "message": "Set the date the reservation expires",
+                "predicate": {"type": "required", "attribute_code": "reserved_until"}},
+               {"code": "has-sales-owner", "message": "Assign a salesperson or team",
+                "predicate": {"type": "required", "attribute_code": "sales_owner"}}]},
+            {"from": "reserved", "to": "available", "code": "cancel-reservation"},
+            {"from": "reserved", "to": "sold", "code": "sell", "permission": "records.publish"},
+            {"from": "sold", "to": "reserved", "code": "correct-sale", "roles": ["owner", "admin"]},
+            {"from": "sold", "to": "archived", "code": "archive"}
+          ]
+        }
+      }
+
+  - code: reserved_until
+    name: "{{Reserved until}}"
+    value_type: date
+    context_editable: default
+
+  - code: sold_on
+    name: "{{Sold on}}"
+    value_type: date
+    context_editable: default
+
+  - code: sales_owner
+    name: "{{Salesperson}}"
+    description: "{{Person or team responsible for selling this vehicle.}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type":"string","x-attricat-principal":{"version":1,"kinds":["user","team"]}}'
+
+  # Web listing
+  - code: listing_status
+    name: "{{Listing review}}"
+    value_type: string
+    context_editable: default
+    default_value: draft
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["draft", "in_review", "approved"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "draft", "label": "{{Draft|listing}}"},
+            {"code": "in_review", "label": "{{In review|listing}}", "tone": "info"},
+            {"code": "approved", "label": "{{Approved|listing}}", "tone": "success",
+             "approval": {"covers": ["title", "description", "price", "on_sale", "sale_price", "main_photo"], "void_to": "draft"}}
+          ],
+          "transitions": [
+            {"from": null, "to": "draft"},
+            {"from": null, "to": "approved", "roles": ["owner", "admin"]},
+            {"from": "draft", "to": "in_review", "code": "submit"},
+            {"from": "in_review", "to": "draft", "code": "reject"},
+            {"from": "in_review", "to": "approved", "code": "approve", "roles": ["owner", "admin"], "separate_from": ["submit"]},
+            {"from": "approved", "to": "draft", "code": "withdraw"}
+          ]
+        }
+      }
+
+  - code: description
+    name: "{{Listing description}}"
+    description: "{{Markdown description of the vehicle, translated per market.}}"
+    value_type: string
+
+  - code: main_photo
+    name: "{{Main photo}}"
+    value_type: file
+    allowed_mime_groups: [image]
+    allowed_extensions: [jpg, jpeg, png, webp]
+    max_bytes: 10485760
+    purposes: [product_image]
+    image_only: true
+
+  - code: documents
+    name: "{{Documents}}"
+    description: "{{Inspection reports, service history and warranty papers.}}"
+    value_type: file
+    cardinality: many
+    allowed_mime_groups: [application]
+    allowed_extensions: [pdf]
+    max_bytes: 5242880
+
+  - code: meta_title
+    from: seo.meta_title
+
+  - code: meta_description
+    from: seo.meta_description
+
+unique_keys:
+  - code: vin
+    attributes: [vin]
+
+  - code: stock-number
+    attributes: [stock_number]
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [stock_number, title]
+    separator: " · "
+  explorer:
+    type: explorer
+    browse_by: body_type
+  detail:
+    type: stack
+    children:
+      - type: stack
+        component:
+          id: attricat.record_heading
+          version: 1
+        children:
+          - type: field
+            field: title
+          - type: field
+            field: stock_number
+          - type: field
+            field: vin
+      - type: tabs
+        tabs:
+          - label: "{{Overview}}"
+            children:
+              - type: grid
+                children:
+                  - type: field
+                    field: sale_status
+                  - type: field
+                    field: condition
+                  - type: field
+                    field: model_year
+                  - type: field
+                    field: mileage_km
+                  - type: field
+                    field: first_registration
+                  - type: field
+                    field: previous_owners
+                  - type: field
+                    field: accident_free
+                  - type: field
+                    field: interior
+              - type: relationship_list
+                field: model
+              - type: relationship_list
+                field: body_type
+              - type: relationship_list
+                field: fuel_type
+              - type: relationship_list
+                field: exterior_colour
+          - label: "{{Pricing and sale}}"
+            children:
+              - type: grid
+                children:
+                  - type: field
+                    field: price
+                  - type: field
+                    field: currency
+                  - type: field
+                    field: on_sale
+                  - type: field
+                    field: sale_price
+                  - type: field
+                    field: reserved_until
+                  - type: field
+                    field: sold_on
+                  - type: field
+                    field: sales_owner
+                  - type: field
+                    field: featured
+              - type: relationship_list
+                field: showroom
+          - label: "{{Technical data}}"
+            children:
+              - type: accordion
+                sections:
+                  - label: "{{Powertrain}}"
+                    children:
+                      - type: grid
+                        children:
+                          - type: field
+                            field: engine
+                          - type: field
+                            field: power_kw
+                          - type: field
+                            field: displacement_cc
+                          - type: field
+                            field: transmission
+                          - type: field
+                            field: drivetrain
+                          - type: field
+                            field: co2_g_km
+                  - label: "{{Battery and range}}"
+                    children:
+                      - type: grid
+                        children:
+                          - type: field
+                            field: battery_kwh
+                          - type: field
+                            field: electric_range_km
+                  - label: "{{Body}}"
+                    children:
+                      - type: grid
+                        children:
+                          - type: field
+                            field: doors
+                          - type: field
+                            field: seats
+          - label: "{{Equipment}}"
+            children:
+              - type: relationship_list
+                field: equipment
+          - label: "{{Web listing}}"
+            children:
+              - type: field
+                field: listing_status
+              - type: field
+                field: web_headline
+              - type: field
+                field: description
+                component:
+                  id: attricat.markdown_display
+                  version: 1
+              - type: field
+                field: main_photo
+              - type: field
+                field: meta_title
+              - type: field
+                field: meta_description
+          - label: "{{Registration and documents}}"
+            children:
+              - type: grid
+                children:
+                  - type: field
+                    field: registration_plate
+                  - type: field
+                    field: next_inspection_due
+                  - type: field
+                    field: arrived_at
+              - type: field
+                field: documents
+  table:
+    type: table
+    columns:
+      - field: main_photo
+        label: "{{Photo}}"
+        renderer:
+          id: attricat.table_image
+          version: 1
+      - field: title
+      - field: stock_number
+      - field: model.brand.name
+        label: "{{Brand}}"
+      - field: model.name
+        label: "{{Model}}"
+      - field: body_type.name
+        label: "{{Body style}}"
+      - field: fuel_type.name
+        label: "{{Fuel type}}"
+      - field: condition
+      - field: model_year
+      - field: mileage_km
+      - field: price
+      - field: currency
+      - field: sale_status
+      - field: listing_status
+      - field: showroom.city
+        label: "{{City}}"
+      - field: model.brand.group.name
+        label: "{{Automotive group}}"

@@ -1,0 +1,49 @@
+format_version: 1
+code: unit_conversion
+name: "{{Unit conversion}}"
+description: "{{How many base units of an item one other unit holds, such as a box of 12 pieces.}}"
+kind: record
+record_schema: '{"type": "object", "required": ["label", "item", "unit", "factor"]}'
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [label]
+  table:
+    type: table
+    columns:
+      - {field: label}
+      - {field: unit.code}
+      - {field: factor}
+
+unique_keys:
+  - code: item_unit
+    attributes: [item, unit]
+
+attributes:
+  - code: label
+    name: "{{Label}}"
+    description: "{{How the conversion is offered on receipts and issues, such as Box (12 pcs).}}"
+    value_type: string
+    tags: [searchable]
+
+  - code: item
+    name: "{{Item}}"
+    value_type: relationship
+    target_blueprints: [blueprints/product, blueprints/material]
+    cardinality: one
+    context_editable: default
+
+  - code: unit
+    name: "{{Unit}}"
+    value_type: relationship
+    target_blueprint: blueprints/unit
+    cardinality: one
+    context_editable: default
+
+  - code: factor
+    name: "{{Base units per unit}}"
+    description: "{{How many of the item's base units one unit holds. Must be greater than zero.}}"
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'

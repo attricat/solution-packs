@@ -1,0 +1,15 @@
+format_version: 1
+code: vehicle-price-changed
+name: Flag vehicles whose price changed
+enabled: true
+
+triggers:
+  - event_type: attribute_value.changed.v1
+    attributes: [price, sale_price, on_sale]
+
+  - event_type: record.updated.v1
+    attributes: [price, sale_price, on_sale]
+
+actions:
+  - type: system_tags_add
+    tags: [price-changed]

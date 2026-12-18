@@ -1,0 +1,257 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_sample_data",
+  "classification": "synthetic",
+  "records": [
+    {
+      "key": "sample-records/bracket",
+      "blueprint": "blueprints/product",
+      "facts": [
+        {
+          "attribute": "blueprints/product/attributes/product_code",
+          "value": "QMS-PROD-100"
+        },
+        {
+          "attribute": "blueprints/product/attributes/name",
+          "value": "Sample Bracket"
+        },
+        {
+          "attribute": "blueprints/product/attributes/description",
+          "value": "Fictional quality demonstration product"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/revision-a",
+      "blueprint": "blueprints/product_revision",
+      "facts": [
+        {
+          "attribute": "blueprints/product_revision/attributes/name",
+          "value": "Sample Bracket Revision A"
+        },
+        {
+          "attribute": "blueprints/product_revision/attributes/revision_code",
+          "value": "A"
+        },
+        {
+          "attribute": "blueprints/product_revision/attributes/currency",
+          "value": "EUR"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/product_revision/attributes/product",
+          "targets": ["sample-records/bracket"]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/supplier",
+      "blueprint": "blueprints/supplier",
+      "facts": [
+        {
+          "attribute": "blueprints/supplier/attributes/supplier_code",
+          "value": "QMS-SUP-100"
+        },
+        {
+          "attribute": "blueprints/supplier/attributes/name",
+          "value": "Sample Fabrication Supplier"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/width",
+      "blueprint": "blueprints/specification",
+      "facts": [
+        {
+          "attribute": "blueprints/specification/attributes/specification_code",
+          "value": "QMS-WIDTH-100"
+        },
+        {
+          "attribute": "blueprints/specification/attributes/revision_label",
+          "value": "A"
+        },
+        {
+          "attribute": "blueprints/specification/attributes/title",
+          "value": "Sample bracket width"
+        },
+        {
+          "attribute": "blueprints/specification/attributes/method",
+          "value": "Sample caliper width observation"
+        },
+        {
+          "attribute": "blueprints/specification/attributes/unit",
+          "value": "mm"
+        },
+        {
+          "attribute": "blueprints/specification/attributes/lower_limit",
+          "value": 9.8
+        },
+        {
+          "attribute": "blueprints/specification/attributes/upper_limit",
+          "value": 10.2
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/specification/attributes/product_revision",
+          "targets": ["sample-records/revision-a"]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/inspection",
+      "blueprint": "blueprints/inspection",
+      "facts": [
+        {
+          "attribute": "blueprints/inspection/attributes/inspection_code",
+          "value": "QMS-INSP-100"
+        },
+        {
+          "attribute": "blueprints/inspection/attributes/lot_reference",
+          "value": "SAMPLE-LOT-A"
+        },
+        {
+          "attribute": "blueprints/inspection/attributes/inspection_date",
+          "value": "2026-10-01"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/inspection/attributes/product_revision",
+          "targets": ["sample-records/revision-a"]
+        },
+        {
+          "attribute": "blueprints/inspection/attributes/supplier",
+          "targets": ["sample-records/supplier"]
+        },
+        {
+          "attribute": "blueprints/inspection/attributes/specification",
+          "targets": ["sample-records/width"]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/failed-result",
+      "blueprint": "blueprints/test-result",
+      "facts": [
+        {
+          "attribute": "blueprints/test-result/attributes/result_code",
+          "value": "QMS-RESULT-100"
+        },
+        {
+          "attribute": "blueprints/test-result/attributes/measurement",
+          "value": 10.6
+        },
+        {
+          "attribute": "blueprints/test-result/attributes/outcome",
+          "value": "fail"
+        },
+        {
+          "attribute": "blueprints/test-result/attributes/evidence",
+          "value": "Sample width observation exceeds the upper limit"
+        },
+        {
+          "attribute": "blueprints/test-result/attributes/snapshot_code",
+          "value": "QMS-WIDTH-100"
+        },
+        {
+          "attribute": "blueprints/test-result/attributes/snapshot_revision",
+          "value": "A"
+        },
+        {
+          "attribute": "blueprints/test-result/attributes/snapshot_method",
+          "value": "Sample caliper width observation"
+        },
+        {
+          "attribute": "blueprints/test-result/attributes/snapshot_unit",
+          "value": "mm"
+        },
+        {
+          "attribute": "blueprints/test-result/attributes/snapshot_lower",
+          "value": 9.8
+        },
+        {
+          "attribute": "blueprints/test-result/attributes/snapshot_upper",
+          "value": 10.2
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/test-result/attributes/inspection",
+          "targets": ["sample-records/inspection"]
+        },
+        {
+          "attribute": "blueprints/test-result/attributes/specification",
+          "targets": ["sample-records/width"]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/nonconformance",
+      "blueprint": "blueprints/nonconformance",
+      "facts": [
+        {
+          "attribute": "blueprints/nonconformance/attributes/nc_code",
+          "value": "QMS-NC-100"
+        },
+        {
+          "attribute": "blueprints/nonconformance/attributes/severity",
+          "value": "major"
+        },
+        {
+          "attribute": "blueprints/nonconformance/attributes/description",
+          "value": "Sample bracket width outside the selected specification"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/nonconformance/attributes/inspection",
+          "targets": ["sample-records/inspection"]
+        },
+        {
+          "attribute": "blueprints/nonconformance/attributes/failed_results",
+          "targets": ["sample-records/failed-result"]
+        },
+        {
+          "attribute": "blueprints/nonconformance/attributes/product_revision",
+          "targets": ["sample-records/revision-a"]
+        },
+        {
+          "attribute": "blueprints/nonconformance/attributes/supplier",
+          "targets": ["sample-records/supplier"]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/action",
+      "blueprint": "blueprints/corrective-action",
+      "facts": [
+        {
+          "attribute": "blueprints/corrective-action/attributes/action_code",
+          "value": "QMS-ACT-100"
+        },
+        {
+          "attribute": "blueprints/corrective-action/attributes/title",
+          "value": "Sample tooling adjustment"
+        },
+        {
+          "attribute": "blueprints/corrective-action/attributes/opened_on",
+          "value": "2026-10-01"
+        },
+        {
+          "attribute": "blueprints/corrective-action/attributes/due_date",
+          "value": "2026-10-15"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/corrective-action/attributes/nonconformance",
+          "targets": ["sample-records/nonconformance"]
+        }
+      ]
+    }
+  ]
+}

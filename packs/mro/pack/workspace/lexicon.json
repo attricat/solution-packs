@@ -1,0 +1,330 @@
+{
+  "format_version": 1,
+  "kind": "lexicon",
+  "languages": [
+    {
+      "language": "en",
+      "entries": [
+        {
+          "key": "Location Code",
+          "text": "Location Code"
+        },
+        {
+          "key": "Name",
+          "text": "Name"
+        },
+        {
+          "key": "Description",
+          "text": "Description"
+        },
+        {
+          "key": "Parent",
+          "text": "Parent"
+        },
+        {
+          "key": "Child locations",
+          "text": "Child locations"
+        },
+        {
+          "key": "Located assets",
+          "text": "Located assets"
+        },
+        {
+          "key": "Asset Code",
+          "text": "Asset Code"
+        },
+        {
+          "key": "Serial Number",
+          "text": "Serial Number"
+        },
+        {
+          "key": "Model Description",
+          "text": "Model Description"
+        },
+        {
+          "key": "Location",
+          "text": "Location"
+        },
+        {
+          "key": "Technical files",
+          "text": "Technical files"
+        },
+        {
+          "key": "Operational State",
+          "text": "Operational State"
+        },
+        {
+          "key": "Active",
+          "context": "status",
+          "text": "Active"
+        },
+        {
+          "key": "Out Of Service",
+          "context": "status",
+          "text": "Out Of Service"
+        },
+        {
+          "key": "Retired",
+          "context": "status",
+          "text": "Retired"
+        },
+        {
+          "key": "Child assets",
+          "text": "Child assets"
+        },
+        {
+          "key": "Maintenance plans",
+          "text": "Maintenance plans"
+        },
+        {
+          "key": "Work orders",
+          "text": "Work orders"
+        },
+        {
+          "key": "Inspections",
+          "text": "Inspections"
+        },
+        {
+          "key": "Plan Code",
+          "text": "Plan Code"
+        },
+        {
+          "key": "Instructions",
+          "text": "Instructions"
+        },
+        {
+          "key": "Responsible",
+          "text": "Responsible"
+        },
+        {
+          "key": "Asset",
+          "text": "Asset"
+        },
+        {
+          "key": "Referenced Parts",
+          "text": "Referenced Parts"
+        },
+        {
+          "key": "Plan State",
+          "text": "Plan State"
+        },
+        {
+          "key": "Draft",
+          "context": "status",
+          "text": "Draft"
+        },
+        {
+          "key": "Order Code",
+          "text": "Order Code"
+        },
+        {
+          "key": "Title",
+          "text": "Title"
+        },
+        {
+          "key": "Assignee",
+          "text": "Assignee"
+        },
+        {
+          "key": "Due Date",
+          "text": "Due Date"
+        },
+        {
+          "key": "Started On",
+          "text": "Started On"
+        },
+        {
+          "key": "Completed On",
+          "text": "Completed On"
+        },
+        {
+          "key": "Priority",
+          "text": "Priority"
+        },
+        {
+          "key": "Maintenance Plan",
+          "text": "Maintenance Plan"
+        },
+        {
+          "key": "Completion Summary",
+          "text": "Completion Summary"
+        },
+        {
+          "key": "Completion files",
+          "text": "Completion files"
+        },
+        {
+          "key": "Cancellation Reason",
+          "text": "Cancellation Reason"
+        },
+        {
+          "key": "Order State",
+          "text": "Order State"
+        },
+        {
+          "key": "Open",
+          "context": "status",
+          "text": "Open"
+        },
+        {
+          "key": "In Progress",
+          "context": "status",
+          "text": "In Progress"
+        },
+        {
+          "key": "Completed",
+          "context": "status",
+          "text": "Completed"
+        },
+        {
+          "key": "Cancelled",
+          "context": "status",
+          "text": "Cancelled"
+        },
+        {
+          "key": "Inspection Code",
+          "text": "Inspection Code"
+        },
+        {
+          "key": "Inspection Date",
+          "text": "Inspection Date"
+        },
+        {
+          "key": "Inspector",
+          "text": "Inspector"
+        },
+        {
+          "key": "Outcome",
+          "text": "Outcome"
+        },
+        {
+          "key": "Inconclusive",
+          "context": "status",
+          "text": "Inconclusive"
+        },
+        {
+          "key": "Pass",
+          "context": "status",
+          "text": "Pass"
+        },
+        {
+          "key": "Fail",
+          "context": "status",
+          "text": "Fail"
+        },
+        {
+          "key": "Findings",
+          "text": "Findings"
+        },
+        {
+          "key": "Evidence files",
+          "text": "Evidence files"
+        },
+        {
+          "key": "Work Order",
+          "text": "Work Order"
+        },
+        {
+          "key": "Part Reference",
+          "text": "Part Reference"
+        },
+        {
+          "key": "Unit",
+          "text": "Unit"
+        },
+        {
+          "key": "Spare Part",
+          "text": "Spare Part"
+        },
+        {
+          "key": "Quantity",
+          "text": "Quantity"
+        },
+        {
+          "key": "Usage Date",
+          "text": "Usage Date"
+        },
+        {
+          "key": "Notes",
+          "text": "Notes"
+        },
+        {
+          "key": "Maintenance plan",
+          "plural_category": "one",
+          "text": "Maintenance plan"
+        },
+        {
+          "key": "Maintenance plan",
+          "plural_category": "other",
+          "text": "Maintenance plans"
+        },
+        {
+          "key": "Work order",
+          "plural_category": "one",
+          "text": "Work order"
+        },
+        {
+          "key": "Work order",
+          "plural_category": "other",
+          "text": "Work orders"
+        },
+        {
+          "key": "Spare part",
+          "plural_category": "one",
+          "text": "Spare part"
+        },
+        {
+          "key": "Spare part",
+          "plural_category": "other",
+          "text": "Spare parts"
+        },
+        {
+          "key": "Part usage",
+          "plural_category": "one",
+          "text": "Part usage"
+        },
+        {
+          "key": "Part usage",
+          "plural_category": "other",
+          "text": "Part usage records"
+        },
+        {
+          "key": "Asset",
+          "context": "mro",
+          "plural_category": "one",
+          "text": "Asset"
+        },
+        {
+          "key": "Asset",
+          "context": "mro",
+          "plural_category": "other",
+          "text": "Assets"
+        },
+        {
+          "key": "Location",
+          "context": "mro",
+          "plural_category": "one",
+          "text": "Location"
+        },
+        {
+          "key": "Location",
+          "context": "mro",
+          "plural_category": "other",
+          "text": "Locations"
+        },
+        {
+          "key": "Inspection",
+          "context": "mro",
+          "plural_category": "one",
+          "text": "Inspection"
+        },
+        {
+          "key": "Inspection",
+          "context": "mro",
+          "plural_category": "other",
+          "text": "Inspections"
+        }
+      ]
+    }
+  ]
+}

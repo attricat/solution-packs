@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Recorded expired evidence",
+  "state": {
+    "blueprint": "blueprints/assessment",
+    "attributeFilters": [
+      {
+        "field": "evidence_finding",
+        "operator": "eq",
+        "value": "expired"
+      }
+    ]
+  }
+}

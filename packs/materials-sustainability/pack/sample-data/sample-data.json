@@ -1,0 +1,924 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_sample_data",
+  "classification": "synthetic",
+  "records": [
+    {
+      "key": "sample-records/supplier",
+      "blueprint": "blueprints/supplier",
+      "facts": [
+        {
+          "attribute": "blueprints/supplier/attributes/supplier_code",
+          "value": "SUS-SUP-200"
+        },
+        {
+          "attribute": "blueprints/supplier/attributes/name",
+          "value": "Sample Alder Materials"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/material",
+      "blueprint": "blueprints/material",
+      "facts": [
+        {
+          "attribute": "blueprints/material/attributes/material_code",
+          "value": "SUS-MAT-200"
+        },
+        {
+          "attribute": "blueprints/material/attributes/name",
+          "value": "Sample Composite Sheet"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/fiber",
+      "blueprint": "blueprints/substance",
+      "facts": [
+        {
+          "attribute": "blueprints/substance/attributes/substance_code",
+          "value": "SUS-FIBER"
+        },
+        {
+          "attribute": "blueprints/substance/attributes/name",
+          "value": "Sample fiber constituent"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/binder",
+      "blueprint": "blueprints/substance",
+      "facts": [
+        {
+          "attribute": "blueprints/substance/attributes/substance_code",
+          "value": "SUS-BINDER"
+        },
+        {
+          "attribute": "blueprints/substance/attributes/name",
+          "value": "Sample binder constituent"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/spec-complete",
+      "blueprint": "blueprints/material-specification",
+      "facts": [
+        {
+          "attribute": "blueprints/material-specification/attributes/specification_code",
+          "value": "SUS-COMPLETE"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/revision_label",
+          "value": "A"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/name",
+          "value": "Sample complete sheet specification"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/composition_mode",
+          "value": "fraction"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/composition_basis",
+          "value": "mass"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/reference_quantity",
+          "value": 1
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/reference_unit",
+          "value": "kg"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/source_reference",
+          "value": "Fictional supplier worksheet"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/provenance",
+          "value": "Synthetic demonstration data"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/review_date",
+          "value": "2026-10-01"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/reviewer_reference",
+          "value": "Sample Materials Reviewer"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/material-specification/attributes/material",
+          "targets": [
+            "sample-records/material"
+          ]
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/supplier",
+          "targets": [
+            "sample-records/supplier"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/spec-incomplete",
+      "blueprint": "blueprints/material-specification",
+      "facts": [
+        {
+          "attribute": "blueprints/material-specification/attributes/specification_code",
+          "value": "SUS-INCOMPLETE"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/revision_label",
+          "value": "A"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/name",
+          "value": "Sample incomplete sheet specification"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/composition_mode",
+          "value": "fraction"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/composition_basis",
+          "value": "mass"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/reference_quantity",
+          "value": 1
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/reference_unit",
+          "value": "kg"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/source_reference",
+          "value": "Fictional supplier worksheet"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/provenance",
+          "value": "Synthetic demonstration data"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/review_date",
+          "value": "2026-10-01"
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/reviewer_reference",
+          "value": "Sample Materials Reviewer"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/material-specification/attributes/material",
+          "targets": [
+            "sample-records/material"
+          ]
+        },
+        {
+          "attribute": "blueprints/material-specification/attributes/supplier",
+          "targets": [
+            "sample-records/supplier"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/declaration-a",
+      "blueprint": "blueprints/environmental-declaration",
+      "facts": [
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/issuer",
+          "value": "Sample Environmental Lab"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/version_label",
+          "value": "A"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/methodology",
+          "value": "Sample Method"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/methodology_version",
+          "value": "1"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/system_boundary",
+          "value": "cradle_to_gate"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/boundary_description",
+          "value": "Fictional cradle-to-gate boundary"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/geography",
+          "value": "Sample North region"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/period_from",
+          "value": "2025-01-01"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/period_until",
+          "value": "2025-12-31"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/declared_quantity",
+          "value": 1
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/declared_unit",
+          "value": "kg"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/valid_from",
+          "value": "2026-01-01"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/valid_until",
+          "value": "2027-12-31"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/source_reference",
+          "value": "Fictional environmental report"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/provenance",
+          "value": "Synthetic demonstration; no actual footprint"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/assumptions",
+          "value": "No scientific representativeness is implied"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/uncertainty",
+          "value": "Not quantified; demonstration only"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/review_date",
+          "value": "2026-10-01"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/reviewer_reference",
+          "value": "Sample Materials Reviewer"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/declaration_code",
+          "value": "SUS-DECL-A"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/name",
+          "value": "Sample mass-basis declaration"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/specification",
+          "targets": [
+            "sample-records/spec-complete"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/declaration-b",
+      "blueprint": "blueprints/environmental-declaration",
+      "facts": [
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/issuer",
+          "value": "Sample Environmental Lab"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/version_label",
+          "value": "A"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/methodology",
+          "value": "Sample Method"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/methodology_version",
+          "value": "1"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/system_boundary",
+          "value": "cradle_to_grave"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/boundary_description",
+          "value": "Fictional cradle-to-grave boundary"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/geography",
+          "value": "Sample North region"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/period_from",
+          "value": "2025-01-01"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/period_until",
+          "value": "2025-12-31"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/declared_quantity",
+          "value": 1
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/declared_unit",
+          "value": "pcs"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/valid_from",
+          "value": "2026-01-01"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/valid_until",
+          "value": "2027-12-31"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/source_reference",
+          "value": "Fictional environmental report"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/provenance",
+          "value": "Synthetic demonstration; no actual footprint"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/assumptions",
+          "value": "No scientific representativeness is implied"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/uncertainty",
+          "value": "Not quantified; demonstration only"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/review_date",
+          "value": "2026-10-01"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/reviewer_reference",
+          "value": "Sample Materials Reviewer"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/declaration_code",
+          "value": "SUS-DECL-B"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/name",
+          "value": "Sample incompatible count declaration"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/specification",
+          "targets": [
+            "sample-records/spec-complete"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/declaration-missing",
+      "blueprint": "blueprints/environmental-declaration",
+      "facts": [
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/issuer",
+          "value": "Sample Environmental Lab"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/version_label",
+          "value": "A"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/methodology",
+          "value": "Sample Method"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/methodology_version",
+          "value": "1"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/system_boundary",
+          "value": "cradle_to_gate"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/boundary_description",
+          "value": "Fictional cradle-to-gate boundary"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/geography",
+          "value": "Sample North region"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/period_from",
+          "value": "2025-01-01"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/period_until",
+          "value": "2025-12-31"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/declared_quantity",
+          "value": 1
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/declared_unit",
+          "value": "kg"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/valid_from",
+          "value": "2026-01-01"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/valid_until",
+          "value": "2027-12-31"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/assumptions",
+          "value": "No scientific representativeness is implied"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/uncertainty",
+          "value": "Not quantified; demonstration only"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/review_date",
+          "value": "2026-10-01"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/reviewer_reference",
+          "value": "Sample Materials Reviewer"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/declaration_code",
+          "value": "SUS-DECL-MISSING"
+        },
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/name",
+          "value": "Sample draft declaration missing source"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/environmental-declaration/attributes/specification",
+          "targets": [
+            "sample-records/spec-incomplete"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/complete-fiber",
+      "blueprint": "blueprints/composition",
+      "facts": [
+        {
+          "attribute": "blueprints/composition/attributes/name",
+          "value": "Sample complete fiber amount"
+        },
+        {
+          "attribute": "blueprints/composition/attributes/amount",
+          "value": 0.7
+        },
+        {
+          "attribute": "blueprints/composition/attributes/amount_mode",
+          "value": "fraction"
+        },
+        {
+          "attribute": "blueprints/composition/attributes/unit",
+          "value": "1"
+        },
+        {
+          "attribute": "blueprints/composition/attributes/measurement_basis",
+          "value": "mass"
+        },
+        {
+          "attribute": "blueprints/composition/attributes/source_reference",
+          "value": "Fictional supplier worksheet"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/composition/attributes/specification",
+          "targets": [
+            "sample-records/spec-complete"
+          ]
+        },
+        {
+          "attribute": "blueprints/composition/attributes/substance",
+          "targets": [
+            "sample-records/fiber"
+          ]
+        },
+        {
+          "attribute": "blueprints/composition/attributes/declaration",
+          "targets": [
+            "sample-records/declaration-a"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/complete-binder",
+      "blueprint": "blueprints/composition",
+      "facts": [
+        {
+          "attribute": "blueprints/composition/attributes/name",
+          "value": "Sample complete binder amount"
+        },
+        {
+          "attribute": "blueprints/composition/attributes/amount",
+          "value": 0.3
+        },
+        {
+          "attribute": "blueprints/composition/attributes/amount_mode",
+          "value": "fraction"
+        },
+        {
+          "attribute": "blueprints/composition/attributes/unit",
+          "value": "1"
+        },
+        {
+          "attribute": "blueprints/composition/attributes/measurement_basis",
+          "value": "mass"
+        },
+        {
+          "attribute": "blueprints/composition/attributes/source_reference",
+          "value": "Fictional supplier worksheet"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/composition/attributes/specification",
+          "targets": [
+            "sample-records/spec-complete"
+          ]
+        },
+        {
+          "attribute": "blueprints/composition/attributes/substance",
+          "targets": [
+            "sample-records/binder"
+          ]
+        },
+        {
+          "attribute": "blueprints/composition/attributes/declaration",
+          "targets": [
+            "sample-records/declaration-a"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/incomplete-fiber",
+      "blueprint": "blueprints/composition",
+      "facts": [
+        {
+          "attribute": "blueprints/composition/attributes/name",
+          "value": "Sample incomplete fiber amount"
+        },
+        {
+          "attribute": "blueprints/composition/attributes/amount",
+          "value": 0.6
+        },
+        {
+          "attribute": "blueprints/composition/attributes/amount_mode",
+          "value": "fraction"
+        },
+        {
+          "attribute": "blueprints/composition/attributes/unit",
+          "value": "1"
+        },
+        {
+          "attribute": "blueprints/composition/attributes/measurement_basis",
+          "value": "mass"
+        },
+        {
+          "attribute": "blueprints/composition/attributes/source_reference",
+          "value": "Fictional supplier worksheet"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/composition/attributes/specification",
+          "targets": [
+            "sample-records/spec-incomplete"
+          ]
+        },
+        {
+          "attribute": "blueprints/composition/attributes/substance",
+          "targets": [
+            "sample-records/fiber"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/incomplete-binder",
+      "blueprint": "blueprints/composition",
+      "facts": [
+        {
+          "attribute": "blueprints/composition/attributes/name",
+          "value": "Sample incomplete binder amount"
+        },
+        {
+          "attribute": "blueprints/composition/attributes/amount",
+          "value": 0.2
+        },
+        {
+          "attribute": "blueprints/composition/attributes/amount_mode",
+          "value": "fraction"
+        },
+        {
+          "attribute": "blueprints/composition/attributes/unit",
+          "value": "1"
+        },
+        {
+          "attribute": "blueprints/composition/attributes/measurement_basis",
+          "value": "mass"
+        },
+        {
+          "attribute": "blueprints/composition/attributes/source_reference",
+          "value": "Fictional supplier worksheet"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/composition/attributes/specification",
+          "targets": [
+            "sample-records/spec-incomplete"
+          ]
+        },
+        {
+          "attribute": "blueprints/composition/attributes/substance",
+          "targets": [
+            "sample-records/binder"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/assessment-complete",
+      "blueprint": "blueprints/material-assessment",
+      "facts": [
+        {
+          "attribute": "blueprints/material-assessment/attributes/composition_mode",
+          "value": "fraction"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/intended_use_reference",
+          "value": "Fictional pre-use material screening"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/assessment_date",
+          "value": "2026-10-01"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/reviewer_reference",
+          "value": "Sample Materials Reviewer"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/composition_review_note",
+          "value": "Operator manually summed the displayed constituent lines"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/comparison_review_note",
+          "value": "Operator reviewed reported scope; no scientific equivalence claim"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/rationale",
+          "value": "Synthetic pre-use record"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/limitations",
+          "value": "No footprint ranking, scientific validation or product-use authorization"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/assessment_code",
+          "value": "SUS-ASSESS-COMPLETE"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/name",
+          "value": "Sample complete material assessment"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/recorded_total",
+          "value": 1
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/composition_finding",
+          "value": "complete"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/evidence_finding",
+          "value": "current"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/comparison_finding",
+          "value": "compatible"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/comparison_methodology",
+          "value": "Sample Method"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/comparison_methodology_version",
+          "value": "1"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/comparison_system_boundary",
+          "value": "cradle_to_gate"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/comparison_geography",
+          "value": "Sample North region"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/comparison_period_from",
+          "value": "2025-01-01"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/comparison_period_until",
+          "value": "2025-12-31"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/comparison_declared_quantity",
+          "value": 1
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/comparison_declared_unit",
+          "value": "kg"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/material-assessment/attributes/sustainability_specification",
+          "targets": [
+            "sample-records/spec-complete"
+          ]
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/sustainability_declarations",
+          "targets": [
+            "sample-records/declaration-a"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/assessment-incomplete",
+      "blueprint": "blueprints/material-assessment",
+      "facts": [
+        {
+          "attribute": "blueprints/material-assessment/attributes/composition_mode",
+          "value": "fraction"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/intended_use_reference",
+          "value": "Fictional pre-use material screening"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/assessment_date",
+          "value": "2026-10-01"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/reviewer_reference",
+          "value": "Sample Materials Reviewer"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/composition_review_note",
+          "value": "Operator manually summed the displayed constituent lines"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/comparison_review_note",
+          "value": "Operator reviewed reported scope; no scientific equivalence claim"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/rationale",
+          "value": "Synthetic pre-use record"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/limitations",
+          "value": "No footprint ranking, scientific validation or product-use authorization"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/assessment_code",
+          "value": "SUS-ASSESS-INCOMPLETE"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/name",
+          "value": "Sample incomplete material assessment"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/recorded_total",
+          "value": 0.8
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/composition_finding",
+          "value": "incomplete"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/evidence_finding",
+          "value": "missing"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/comparison_finding",
+          "value": "not_applicable"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/material-assessment/attributes/sustainability_specification",
+          "targets": [
+            "sample-records/spec-incomplete"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/assessment-incompatible",
+      "blueprint": "blueprints/material-assessment",
+      "facts": [
+        {
+          "attribute": "blueprints/material-assessment/attributes/composition_mode",
+          "value": "fraction"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/intended_use_reference",
+          "value": "Fictional pre-use material screening"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/assessment_date",
+          "value": "2026-10-01"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/reviewer_reference",
+          "value": "Sample Materials Reviewer"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/composition_review_note",
+          "value": "Operator manually summed the displayed constituent lines"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/comparison_review_note",
+          "value": "Operator reviewed reported scope; no scientific equivalence claim"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/rationale",
+          "value": "Synthetic pre-use record"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/limitations",
+          "value": "No footprint ranking, scientific validation or product-use authorization"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/assessment_code",
+          "value": "SUS-ASSESS-INCOMPATIBLE"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/name",
+          "value": "Sample incompatible material assessment"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/recorded_total",
+          "value": 1
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/composition_finding",
+          "value": "complete"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/evidence_finding",
+          "value": "current"
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/comparison_finding",
+          "value": "incompatible"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/material-assessment/attributes/sustainability_specification",
+          "targets": [
+            "sample-records/spec-complete"
+          ]
+        },
+        {
+          "attribute": "blueprints/material-assessment/attributes/sustainability_declarations",
+          "targets": [
+            "sample-records/declaration-a",
+            "sample-records/declaration-b"
+          ]
+        }
+      ]
+    }
+  ]
+}

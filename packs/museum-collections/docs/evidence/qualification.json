@@ -1,0 +1,363 @@
+{
+  "pack": "attricat.museum-collections",
+  "version": "0.1.0",
+  "archive_sha256": "de0201930827c263a96e109f0d33e9ae34b859e39ba319eea25b01f0e8b81540",
+  "plan_id": "7e91e692-8a6d-4ad9-a351-487576c6b0b6",
+  "application_id": "f3041b77-e110-4400-af6d-fd5826a466f2",
+  "prefix": "museumqualified",
+  "steps": {
+    "completed": 45,
+    "total": 45
+  },
+  "runtime": {
+    "api": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+    "web": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+    "cli": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+    "branch": "main"
+  },
+  "contracts": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+  "offline_tests": 22,
+  "business": {
+    "pack": "attricat.museum-collections",
+    "archive_sha256": "de0201930827c263a96e109f0d33e9ae34b859e39ba319eea25b01f0e8b81540",
+    "passed": 14,
+    "tests": [
+      "twelve standalone models install with nineteen initial-state samples",
+      "object, accession, location, term, exhibition, loan and report numbers are normalized and race-safe",
+      "accessions record legal basis, evidence and parties by a publisher, then lock",
+      "only owned objects with a recorded accession are accessioned; borrowed objects carry none",
+      "competing attributions remain separate; firm or disputed assessments need rationale, date and assessor",
+      "provenance keeps explicit uncertainty, ordered ranges and distinct parties; verification locks",
+      "exhibitions schedule with dates, venue and organizer and cannot open before they start",
+      "loans keep ordered periods, distinct parties and an exhibition inside the loan period",
+      "condition reports and movements must concern an object in their loan",
+      "outgoing activation needs a completed report; closure needs return evidence and finished movements",
+      "a movement and the object's current location commit together or not at all",
+      "status changes require optimistic preconditions; stale decisions are rejected atomically",
+      "the full scenario accessions, documents, lends for an exhibition, dispatches and returns an object",
+      "queues and warning findings cover active and overdue loans, accessions, locations and disputes"
+    ]
+  },
+  "additional": {
+    "pack": "attricat.museum-collections",
+    "archive_sha256": "de0201930827c263a96e109f0d33e9ae34b859e39ba319eea25b01f0e8b81540",
+    "passed": 7,
+    "tests": [
+      "a viewer scoped to collection objects cannot read loans, accessions or reports through any surface",
+      "photographs accept images only; evidence files accept PDF, text and images",
+      "locks cover appends, batches, history restoration, files and deletion of recorded and completed records",
+      "identities are revalidated on append and history restoration",
+      "operational facts are default-context only",
+      "a manually created migration fixture must satisfy the loan period constraints",
+      "read-only and no-read tokens cannot mutate or disclose collection records"
+    ]
+  },
+  "installation": [
+    "PASS no-sample install creates twelve models, retries the original plan and preserves navigation",
+    "PASS existing-code collisions block without overwrite",
+    "PASS exact local reuse and preservation of workspace-authored lexicon entries",
+    "PASS incompatible explicit local map blocks",
+    "PASS interrupted-request original-plan recovery",
+    "PASS concurrent application converges without duplicate resources",
+    "PASS stale plan refuses an unreviewed existing target",
+    "PASS all publication/navigation post-apply checks",
+    "PASS the same release and exact mappings cannot reserve duplicate samples in a new plan",
+    "PASS original sample plan retries preserve identities and subsequent business edits",
+    "PASS another seed refreshes a shared pack-origin term but preserves a workspace override"
+  ],
+  "setup_checks": {
+    "passed": 24,
+    "total": 24
+  },
+  "english_lexicon": {
+    "composed_references": 471,
+    "translated": 471,
+    "untranslated": 0,
+    "missing_plural_categories": 0,
+    "orphaned": 0
+  },
+  "sample_walkthrough": {
+    "plan": "7e91e692-8a6d-4ad9-a351-487576c6b0b6",
+    "archive_sha256": "de0201930827c263a96e109f0d33e9ae34b859e39ba319eea25b01f0e8b81540",
+    "note": "Executed in two invocations: a script helper bug crashed after the committed dispatch batch; the resume verified the earlier states before continuing.",
+    "steps": [
+      {
+        "name": "record accession",
+        "key": "accession",
+        "state": "recorded",
+        "run": "first"
+      },
+      {
+        "name": "accession the vase",
+        "key": "vase",
+        "state": "accessioned",
+        "run": "first"
+      },
+      {
+        "name": "verify provenance",
+        "key": "provenance",
+        "state": "verified",
+        "run": "first"
+      },
+      {
+        "name": "dispute one attribution",
+        "key": "attribution-potter",
+        "state": "disputed",
+        "run": "first"
+      },
+      {
+        "name": "complete pre-loan report",
+        "key": "report",
+        "state": "completed",
+        "run": "first"
+      },
+      {
+        "name": "schedule exhibition",
+        "key": "exhibition",
+        "state": "scheduled",
+        "run": "first"
+      },
+      {
+        "name": "activate loan",
+        "key": "loan",
+        "state": "active",
+        "run": "first"
+      },
+      {
+        "name": "dispatch and relocate in one batch",
+        "key": "movement-out",
+        "state": "completed",
+        "run": "first"
+      },
+      {
+        "name": "open exhibition",
+        "key": "exhibition",
+        "state": "open",
+        "run": "resume"
+      },
+      {
+        "name": "close exhibition",
+        "key": "exhibition",
+        "state": "closed",
+        "run": "resume"
+      },
+      {
+        "name": "return and relocate in one batch",
+        "key": "movement-back",
+        "state": "completed",
+        "run": "resume"
+      },
+      {
+        "name": "complete return report",
+        "key": "CND-26-002",
+        "state": "completed",
+        "run": "resume"
+      },
+      {
+        "name": "mark loan returned",
+        "key": "loan",
+        "state": "returned",
+        "run": "resume"
+      },
+      {
+        "name": "close loan",
+        "key": "loan",
+        "state": "closed",
+        "run": "resume"
+      }
+    ]
+  },
+  "saved_queues": [
+    {
+      "key": "active-loans",
+      "count": 3,
+      "filter": {
+        "field": "loan_state",
+        "operator": "eq",
+        "value": "active"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "scheduled-loans",
+      "count": 2,
+      "filter": {
+        "field": "loan_state",
+        "operator": "eq",
+        "value": "scheduled"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "draft-reports",
+      "count": 3,
+      "filter": {
+        "field": "report_state",
+        "operator": "eq",
+        "value": "draft"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "planned-movements",
+      "count": 2,
+      "filter": {
+        "field": "movement_state",
+        "operator": "eq",
+        "value": "planned"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "draft-accessions",
+      "count": 5,
+      "filter": {
+        "field": "accession_state",
+        "operator": "eq",
+        "value": "draft"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "borrowed-objects",
+      "count": 3,
+      "filter": {
+        "field": "custody",
+        "operator": "eq",
+        "value": "borrowed"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "disputed-attributions",
+      "count": 2,
+      "filter": {
+        "field": "assessment",
+        "operator": "eq",
+        "value": "disputed"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    }
+  ],
+  "native_ui": [
+    {
+      "view": "active-loans",
+      "mode": "light",
+      "page_errors": []
+    },
+    {
+      "view": "object",
+      "mode": "light",
+      "page_errors": []
+    },
+    {
+      "view": "loan",
+      "mode": "light",
+      "page_errors": []
+    },
+    {
+      "view": "attribution",
+      "mode": "light",
+      "page_errors": []
+    },
+    {
+      "view": "editor",
+      "mode": "light",
+      "page_errors": []
+    },
+    {
+      "view": "polish-fallback",
+      "mode": "light",
+      "page_errors": []
+    },
+    {
+      "view": "active-loans",
+      "mode": "dark",
+      "page_errors": []
+    },
+    {
+      "view": "object",
+      "mode": "dark",
+      "page_errors": []
+    },
+    {
+      "view": "loan",
+      "mode": "dark",
+      "page_errors": []
+    },
+    {
+      "view": "attribution",
+      "mode": "dark",
+      "page_errors": []
+    },
+    {
+      "view": "editor",
+      "mode": "dark",
+      "page_errors": []
+    },
+    {
+      "view": "polish-fallback",
+      "mode": "dark",
+      "page_errors": []
+    }
+  ],
+  "scheduled_runs": [
+    {
+      "rule": "rules/overdue-loans",
+      "status": "completed",
+      "created_at": "2026-10-06T08:00:00.243788Z",
+      "completed_at": "2026-10-06T08:00:01.327765Z",
+      "candidates_evaluated": 14,
+      "findings_created": 0,
+      "findings_resolved": 0,
+      "truncated": false
+    },
+    {
+      "rule": "rules/owned-without-accession",
+      "status": "completed",
+      "created_at": "2026-10-06T08:00:00.243788Z",
+      "completed_at": "2026-10-06T08:00:01.328432Z",
+      "candidates_evaluated": 27,
+      "findings_created": 20,
+      "findings_resolved": 0,
+      "truncated": false
+    },
+    {
+      "rule": "rules/disputed-attributions",
+      "status": "completed",
+      "created_at": "2026-10-06T08:00:00.243788Z",
+      "completed_at": "2026-10-06T08:00:01.664938Z",
+      "candidates_evaluated": 5,
+      "findings_created": 1,
+      "findings_resolved": 0,
+      "truncated": false
+    },
+    {
+      "rule": "rules/draft-reports",
+      "status": "completed",
+      "created_at": "2026-10-06T08:00:00.243788Z",
+      "completed_at": "2026-10-06T08:00:01.315366Z",
+      "candidates_evaluated": 13,
+      "findings_created": 0,
+      "findings_resolved": 0,
+      "truncated": false
+    },
+    {
+      "rule": "rules/unlocated-objects",
+      "status": "completed",
+      "created_at": "2026-10-06T08:00:00.243788Z",
+      "completed_at": "2026-10-06T08:00:01.577622Z",
+      "candidates_evaluated": 27,
+      "findings_created": 2,
+      "findings_resolved": 0,
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+format_version: 1
+code: stock_item
+name: Stan magazynowy
+description: Stan jednej pozycji. Zmieniają go tylko przyjęcia i zakończone zlecenia produkcyjne.
+kind: record
+record_schema: '{"type": "object", "required": ["item"]}'
+views:
+  dropdown_option: {type: dropdown_option, fields: [quantity]}
+  table:
+    type: table
+    columns: [{field: item}, {field: quantity}]
+unique_keys:
+  - {code: item, attributes: [item]}
+attributes:
+  - code: item
+    name: Pozycja
+    value_type: relationship
+    target_blueprints: [blueprints/profile, blueprints/sheet, blueprints/product, blueprints/cut_element, blueprints/remnant, blueprints/scrap]
+    cardinality: one
+    target_cardinality: one
+  - code: quantity
+    name: Stan
+    description: Sztuki, a dla złomu kilogramy.
+    value_type: number
+    context_editable: default
+    balance:
+      min: 0

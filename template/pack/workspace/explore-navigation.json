@@ -1,0 +1,8 @@
+{
+  "format_version": 1,
+  "kind": "explore_navigation",
+  "entries": [
+    { "blueprint": "blueprints/item" },
+    { "blueprint": "blueprints/category" }
+  ]
+}

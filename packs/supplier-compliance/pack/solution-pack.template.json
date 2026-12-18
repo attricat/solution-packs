@@ -1,0 +1,214 @@
+{
+  "manifest_version": 1,
+  "id": "attricat.supplier-compliance",
+  "name": "Supplier and Compliance",
+  "version": "0.1.0",
+  "description": "Scoped supplier qualification with dated evidence, controlled assessments and explicit shared-master reuse.",
+  "attricat": {
+    "host_api": ">=1.0.0, <2.0.0"
+  },
+  "documentation": {
+    "readme": {
+      "path": "README.md"
+    },
+    "release_notes": {
+      "path": "RELEASE_NOTES.md"
+    },
+    "setup_checklist": {
+      "path": "setup/checklist.json"
+    }
+  },
+  "checks": {
+    "path": "checks/checks.json"
+  },
+  "resources": {
+    "blueprints": [
+      {
+        "key": "blueprints/product",
+        "path": "blueprints/product.yaml",
+        "required": true,
+        "reuse": {
+          "prerequisite": "prerequisites/plm",
+          "blueprint": "blueprints/product"
+        }
+      },
+      {
+        "key": "blueprints/product_revision",
+        "path": "blueprints/product_revision.yaml",
+        "required": true,
+        "reuse": {
+          "prerequisite": "prerequisites/plm",
+          "blueprint": "blueprints/product_revision"
+        }
+      },
+      {
+        "key": "blueprints/material",
+        "path": "blueprints/material.yaml",
+        "required": true,
+        "reuse": {
+          "prerequisite": "prerequisites/plm",
+          "blueprint": "blueprints/material"
+        }
+      },
+      {
+        "key": "blueprints/supplier",
+        "path": "blueprints/supplier.yaml",
+        "required": true,
+        "reuse": {
+          "prerequisite": "prerequisites/plm",
+          "blueprint": "blueprints/supplier"
+        }
+      },
+      {
+        "key": "blueprints/bom",
+        "path": "blueprints/bom.yaml",
+        "required": true,
+        "reuse": {
+          "prerequisite": "prerequisites/plm",
+          "blueprint": "blueprints/bom"
+        }
+      },
+      {
+        "key": "blueprints/bom_item",
+        "path": "blueprints/bom_item.yaml",
+        "required": true,
+        "reuse": {
+          "prerequisite": "prerequisites/plm",
+          "blueprint": "blueprints/bom_item"
+        }
+      },
+      {
+        "key": "blueprints/manufacturer",
+        "path": "blueprints/manufacturer.yaml",
+        "required": true,
+        "reuse": {
+          "prerequisite": "prerequisites/parts",
+          "blueprint": "blueprints/manufacturer"
+        }
+      },
+      {
+        "key": "blueprints/part",
+        "path": "blueprints/part.yaml",
+        "required": true,
+        "reuse": {
+          "prerequisite": "prerequisites/parts",
+          "blueprint": "blueprints/part"
+        }
+      },
+      {
+        "key": "blueprints/facility",
+        "path": "blueprints/facility.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/certificate",
+        "path": "blueprints/certificate.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/declaration",
+        "path": "blueprints/declaration.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/requirement",
+        "path": "blueprints/requirement.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/assessment",
+        "path": "blueprints/assessment.yaml",
+        "required": true
+      }
+    ],
+    "workspace_settings": [
+      {
+        "key": "workspace/explore-navigation",
+        "path": "workspace/explore-navigation.json",
+        "required": true
+      },
+      {
+        "key": "workspace/lexicon",
+        "path": "workspace/lexicon.json",
+        "required": true
+      }
+    ],
+    "rules": [
+      {
+        "key": "rules/assessment-live-evidence",
+        "path": "rules/assessment-live-evidence.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/certificate-current",
+        "path": "rules/certificate-current.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/declaration-current",
+        "path": "rules/declaration-current.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/assessment-review",
+        "path": "rules/assessment-review.yaml",
+        "required": true
+      }
+    ],
+    "saved_searches": [
+      {
+        "key": "saved-searches/re-review",
+        "path": "saved-searches/re-review.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/pending",
+        "path": "saved-searches/pending.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/missing",
+        "path": "saved-searches/missing.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/expired",
+        "path": "saved-searches/expired.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/mine",
+        "path": "saved-searches/mine.json",
+        "required": true
+      }
+    ],
+    "workflows": [
+      {
+        "key": "workflows/review-evidence-changes",
+        "path": "workflows/review-evidence-changes.yaml",
+        "required": true
+      }
+    ],
+    "sample_data": {
+      "key": "sample-data/default",
+      "path": "sample-data/sample-data.json",
+      "files": [
+        {
+          "path": "sample-data/files/evidence.txt"
+        }
+      ]
+    }
+  },
+  "prerequisites": [
+    {
+      "key": "prerequisites/plm",
+      "id": "attricat.plm",
+      "version": ">=0.1.0, <0.2.0"
+    },
+    {
+      "key": "prerequisites/parts",
+      "id": "attricat.parts-compatibility",
+      "version": ">=0.1.0, <0.2.0"
+    }
+  ]
+}

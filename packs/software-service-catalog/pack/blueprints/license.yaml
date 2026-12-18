@@ -1,0 +1,91 @@
+format_version: 1
+code: license
+name: "{{License}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["name", "identifier", "category"],
+    "properties": {}
+  }
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: identifier
+    name: "{{Identifier}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: category
+    name: "{{Category}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["permissive", "copyleft", "weak_copyleft", "proprietary", "public_domain", "other"]
+      }
+
+  - code: reference_url
+    name: "{{Reference Url}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "maxLength": 2000, "pattern": "^https?://[^\\s/$.?#][^\\s]*$"}'
+
+  - code: notes
+    name: "{{Notes}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [identifier, name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: name
+      - type: field
+        field: identifier
+      - type: field
+        field: category
+      - type: field
+        field: reference_url
+        component:
+          id: attricat.url_display
+          version: 1
+      - type: field
+        field: notes
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: incoming_relationship_list
+        label: "{{Applications}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/software-application
+            field: licenses
+      - type: incoming_relationship_list
+        label: "{{Services}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/software-service
+            field: licenses
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: identifier
+      - field: category
+
+unique_keys:
+  - code: license-identifier
+    attributes: [identifier]

@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Catalog: applications with unknown license review",
+  "state": {
+    "blueprint": "blueprints/software-application",
+    "attributeFilters": [
+      {
+        "field": "license_review",
+        "operator": "eq",
+        "value": "unknown"
+      }
+    ]
+  }
+}

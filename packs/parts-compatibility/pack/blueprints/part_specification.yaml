@@ -1,0 +1,110 @@
+format_version: 1
+code: part_specification
+name: "{{Part Specification}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["name", "specification_code", "part", "value_kind", "evidence_reference"],
+    "properties": {"part": {"type": "array", "minItems": 1}},
+    "oneOf": [
+      {
+        "properties": {"value_kind": {"const": "numeric"}},
+        "required": ["numeric_value", "unit"],
+        "not": {"required": ["text_value"]}
+      },
+      {
+        "properties": {"value_kind": {"const": "text"}},
+        "required": ["text_value"],
+        "not": {"anyOf": [{"required": ["numeric_value"]}, {"required": ["unit"]}]}
+      }
+    ]
+  }
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: specification_code
+    name: "{{Specification Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: part
+    name: "{{Part}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/part
+
+  - code: value_kind
+    name: "{{Value Kind}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["numeric", "text"]}'
+
+  - code: numeric_value
+    name: "{{Numeric Value}}"
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number"}'
+
+  - code: text_value
+    name: "{{Text Value}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: unit
+    name: "{{Unit}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: evidence_reference
+    name: "{{Evidence Reference}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: name
+      - type: field
+        field: specification_code
+      - type: relationship_list
+        field: part
+      - type: field
+        field: value_kind
+      - type: field
+        field: numeric_value
+      - type: field
+        field: text_value
+      - type: field
+        field: unit
+      - type: field
+        field: evidence_reference
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: part.part_number
+      - field: specification_code
+      - field: value_kind
+      - field: numeric_value
+      - field: text_value
+      - field: unit
+
+unique_keys:
+  - code: part-specification
+    attributes: [part, specification_code]

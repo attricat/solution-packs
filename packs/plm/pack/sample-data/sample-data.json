@@ -1,0 +1,292 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_sample_data",
+  "classification": "synthetic",
+  "records": [
+    {
+      "key": "sample-records/trail-shoe",
+      "blueprint": "blueprints/product",
+      "facts": [
+        {
+          "attribute": "blueprints/product/attributes/product_code",
+          "value": "SHOE-100"
+        },
+        {
+          "attribute": "blueprints/product/attributes/name",
+          "value": "Sample Trail Shoe"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/rubber",
+      "blueprint": "blueprints/material",
+      "facts": [
+        {
+          "attribute": "blueprints/material/attributes/material_code",
+          "value": "MAT-100"
+        },
+        {
+          "attribute": "blueprints/material/attributes/name",
+          "value": "Sample Rubber"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/fabric",
+      "blueprint": "blueprints/material",
+      "facts": [
+        {
+          "attribute": "blueprints/material/attributes/material_code",
+          "value": "MAT-200"
+        },
+        {
+          "attribute": "blueprints/material/attributes/name",
+          "value": "Sample Fabric"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/alder",
+      "blueprint": "blueprints/supplier",
+      "facts": [
+        {
+          "attribute": "blueprints/supplier/attributes/supplier_code",
+          "value": "SUP-100"
+        },
+        {
+          "attribute": "blueprints/supplier/attributes/name",
+          "value": "Sample Alder Supplier"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/birch",
+      "blueprint": "blueprints/supplier",
+      "facts": [
+        {
+          "attribute": "blueprints/supplier/attributes/supplier_code",
+          "value": "SUP-200"
+        },
+        {
+          "attribute": "blueprints/supplier/attributes/name",
+          "value": "Sample Birch Supplier"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/revision-a",
+      "blueprint": "blueprints/product_revision",
+      "facts": [
+        {
+          "attribute": "blueprints/product_revision/attributes/name",
+          "value": "Sample Trail Shoe Revision A"
+        },
+        {
+          "attribute": "blueprints/product_revision/attributes/revision_code",
+          "value": "A"
+        },
+        {
+          "attribute": "blueprints/product_revision/attributes/currency",
+          "value": "EUR"
+        },
+        {
+          "attribute": "blueprints/product_revision/attributes/target_cost",
+          "value": 50
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/product_revision/attributes/product",
+          "targets": [
+            "sample-records/trail-shoe"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/bom-a",
+      "blueprint": "blueprints/bom",
+      "facts": [
+        {
+          "attribute": "blueprints/bom/attributes/name",
+          "value": "Sample BOM A"
+        },
+        {
+          "attribute": "blueprints/bom/attributes/bom_code",
+          "value": "BOM-A"
+        },
+        {
+          "attribute": "blueprints/bom/attributes/currency",
+          "value": "EUR"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/bom/attributes/product_revision",
+          "targets": [
+            "sample-records/revision-a"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/line-a",
+      "blueprint": "blueprints/bom_item",
+      "facts": [
+        {
+          "attribute": "blueprints/bom_item/attributes/name",
+          "value": "Sample sole A"
+        },
+        {
+          "attribute": "blueprints/bom_item/attributes/line_number",
+          "value": 1
+        },
+        {
+          "attribute": "blueprints/bom_item/attributes/quantity",
+          "value": 1
+        },
+        {
+          "attribute": "blueprints/bom_item/attributes/unit",
+          "value": "each"
+        },
+        {
+          "attribute": "blueprints/bom_item/attributes/unit_cost",
+          "value": 12
+        },
+        {
+          "attribute": "blueprints/bom_item/attributes/material_code_snapshot",
+          "value": "MAT-100"
+        },
+        {
+          "attribute": "blueprints/bom_item/attributes/material_name_snapshot",
+          "value": "Sample Rubber"
+        },
+        {
+          "attribute": "blueprints/bom_item/attributes/supplier_code_snapshot",
+          "value": "SUP-100"
+        },
+        {
+          "attribute": "blueprints/bom_item/attributes/supplier_name_snapshot",
+          "value": "Sample Alder Supplier"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/bom_item/attributes/bom",
+          "targets": [
+            "sample-records/bom-a"
+          ]
+        },
+        {
+          "attribute": "blueprints/bom_item/attributes/material",
+          "targets": [
+            "sample-records/rubber"
+          ]
+        },
+        {
+          "attribute": "blueprints/bom_item/attributes/supplier",
+          "targets": [
+            "sample-records/alder"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/revision-b",
+      "blueprint": "blueprints/product_revision",
+      "facts": [
+        {
+          "attribute": "blueprints/product_revision/attributes/name",
+          "value": "Sample Trail Shoe Revision B"
+        },
+        {
+          "attribute": "blueprints/product_revision/attributes/revision_code",
+          "value": "B"
+        },
+        {
+          "attribute": "blueprints/product_revision/attributes/currency",
+          "value": "EUR"
+        },
+        {
+          "attribute": "blueprints/product_revision/attributes/target_cost",
+          "value": 50
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/product_revision/attributes/product",
+          "targets": [
+            "sample-records/trail-shoe"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/bom-b",
+      "blueprint": "blueprints/bom",
+      "facts": [
+        {
+          "attribute": "blueprints/bom/attributes/name",
+          "value": "Sample BOM B"
+        },
+        {
+          "attribute": "blueprints/bom/attributes/bom_code",
+          "value": "BOM-B"
+        },
+        {
+          "attribute": "blueprints/bom/attributes/currency",
+          "value": "EUR"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/bom/attributes/product_revision",
+          "targets": [
+            "sample-records/revision-b"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/line-b",
+      "blueprint": "blueprints/bom_item",
+      "facts": [
+        {
+          "attribute": "blueprints/bom_item/attributes/name",
+          "value": "Sample sole B"
+        },
+        {
+          "attribute": "blueprints/bom_item/attributes/line_number",
+          "value": 1
+        },
+        {
+          "attribute": "blueprints/bom_item/attributes/quantity",
+          "value": 2
+        },
+        {
+          "attribute": "blueprints/bom_item/attributes/unit",
+          "value": "each"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/bom_item/attributes/bom",
+          "targets": [
+            "sample-records/bom-b"
+          ]
+        },
+        {
+          "attribute": "blueprints/bom_item/attributes/material",
+          "targets": [
+            "sample-records/fabric"
+          ]
+        }
+      ]
+    }
+  ]
+}

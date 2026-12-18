@@ -1,0 +1,14 @@
+{
+  "probe_archive_sha256": "73f36469158f41d292527f126dab27bf071dcd4d11517f1a1b70f44a9a57c853",
+  "application": "7cceea7d-8fa0-4668-acf9-8a34a75643c9",
+  "failed_error": "storage_unavailable",
+  "completed_before": 23,
+  "pending_before": 9,
+  "completed_after": 32,
+  "prior_steps_unchanged": true,
+  "probe_variation": "Only the fictional studio name differs; all domain resources and attachment bytes are identical.",
+  "verified_changed_archive_members": [
+    "sample-data/sample-data.json",
+    "solution-pack.json"
+  ]
+}

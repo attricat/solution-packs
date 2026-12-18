@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "kind": "explore_navigation",
+  "entries": [
+    {
+      "blueprint": "blueprints/vehicle",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/model",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/brand",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/body_type",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/fuel_type",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/paint_colour",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/equipment",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/showroom",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/automotive_group",
+      "visible_to_role_codes": []
+    }
+  ]
+}

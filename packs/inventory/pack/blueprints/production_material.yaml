@@ -1,0 +1,109 @@
+format_version: 1
+code: production_material
+name: "{{Production material}}"
+description: "{{A material a production order uses. The order's approval reserves it, completion takes it out of stock, and cancellation releases the reservation.}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["production_order", "item", "quantity"],
+    "x-attricat-checks": [
+      {
+        "code": "conversion-of-item",
+        "message": "{{The unit conversion must belong to the selected item}}",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "conversion",
+          "predicate": {"type": "compare", "attribute_code": "item", "op": "eq", "subject_attribute_code": "item"}
+        }
+      }
+    ]
+  }
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [quantity]
+  table:
+    type: table
+    columns:
+      - {field: production_order.number}
+      - {field: item}
+      - {field: quantity, suffix: [conversion.unit.code, item.base_unit.code]}
+      - {field: conversion}
+      - {field: base_quantity, suffix: [item.base_unit.code]}
+      - {field: unit_cost}
+      - {field: value}
+
+includes:
+  - alias: line
+    key: blueprints/stock_line
+
+attributes:
+  - code: production_order
+    name: "{{Production order}}"
+    value_type: relationship
+    target_blueprint: blueprints/production_order
+    cardinality: one
+    context_editable: default
+
+  - code: item
+    from: line.item
+
+  - code: quantity
+    from: line.quantity
+
+  - code: conversion
+    from: line.conversion
+
+  - code: base_quantity
+    from: line.base_quantity
+
+  - code: stock_item
+    from: line.stock_item
+
+  - code: unit_cost
+    from: line.unit_cost
+
+  - code: value
+    from: line.value
+
+movements:
+  - code: reserve
+    direction: in
+    quantity: quantity
+    factor: {relationship: conversion, attribute: factor}
+    target:
+      relationship: stock_item
+      blueprint: blueprints/stock_item
+      balance: reserved
+      key: item
+      values: {item: item}
+    apply_on: [{relationship: production_order, attribute: status, to: approved}]
+  - code: release
+    direction: out
+    quantity: quantity
+    factor: {relationship: conversion, attribute: factor}
+    target:
+      relationship: stock_item
+      blueprint: blueprints/stock_item
+      balance: reserved
+      key: item
+      values: {item: item}
+    apply_on:
+      - {relationship: production_order, attribute: status, to: completed}
+      - {relationship: production_order, attribute: status, to: cancelled}
+    requires: [reserve]
+  - code: consume
+    direction: out
+    quantity: quantity
+    factor: {relationship: conversion, attribute: factor}
+    result: base_quantity
+    target:
+      relationship: stock_item
+      blueprint: blueprints/stock_item
+      balance: quantity
+      key: item
+      values: {item: item}
+    apply_on: [{relationship: production_order, attribute: status, to: completed}]
+    requires: [reserve]

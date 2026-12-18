@@ -1,0 +1,228 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_sample_data",
+  "classification": "synthetic",
+  "records": [
+    {
+      "key": "sample-records/pump-guard",
+      "blueprint": "blueprints/document",
+      "facts": [
+        {
+          "attribute": "blueprints/document/attributes/document_number",
+          "value": "DOC-100"
+        },
+        {
+          "attribute": "blueprints/document/attributes/title",
+          "value": "Sample Pump Guard"
+        },
+        {
+          "attribute": "blueprints/document/attributes/document_type",
+          "value": "drawing"
+        },
+        {
+          "attribute": "blueprints/document/attributes/discipline",
+          "value": "mechanical"
+        },
+        {
+          "attribute": "blueprints/document/attributes/description",
+          "value": "Fictional guard drawing used only for training."
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/revision-a",
+      "blueprint": "blueprints/document-revision",
+      "facts": [
+        {
+          "attribute": "blueprints/document-revision/attributes/revision_label",
+          "value": "A"
+        },
+        {
+          "attribute": "blueprints/document-revision/attributes/title",
+          "value": "Sample Pump Guard, first issue"
+        },
+        {
+          "attribute": "blueprints/document-revision/attributes/change_summary",
+          "value": "Fictional initial issue for review."
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/document-revision/attributes/document",
+          "targets": [
+            "sample-records/pump-guard"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "attribute": "blueprints/document-revision/attributes/principal_file",
+          "files": [
+            {
+              "path": "sample-data/files/sample-guard-a.pdf",
+              "filename": "Sample pump guard a.pdf",
+              "media_type": "application/pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/change-100",
+      "blueprint": "blueprints/change-request",
+      "facts": [
+        {
+          "attribute": "blueprints/change-request/attributes/request_number",
+          "value": "CR-100"
+        },
+        {
+          "attribute": "blueprints/change-request/attributes/title",
+          "value": "Sample guard clearance increase"
+        },
+        {
+          "attribute": "blueprints/change-request/attributes/rationale",
+          "value": "Fictional request to increase the inspection clearance shown on revision A."
+        },
+        {
+          "attribute": "blueprints/change-request/attributes/requested_on",
+          "value": "2026-10-01"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/change-request/attributes/document",
+          "targets": [
+            "sample-records/pump-guard"
+          ]
+        },
+        {
+          "attribute": "blueprints/change-request/attributes/affected_revisions",
+          "targets": [
+            "sample-records/revision-a"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/revision-b",
+      "blueprint": "blueprints/document-revision",
+      "facts": [
+        {
+          "attribute": "blueprints/document-revision/attributes/revision_label",
+          "value": "B"
+        },
+        {
+          "attribute": "blueprints/document-revision/attributes/title",
+          "value": "Sample Pump Guard, increased clearance"
+        },
+        {
+          "attribute": "blueprints/document-revision/attributes/change_summary",
+          "value": "Fictional revision implementing CR-100."
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/document-revision/attributes/document",
+          "targets": [
+            "sample-records/pump-guard"
+          ]
+        },
+        {
+          "attribute": "blueprints/document-revision/attributes/predecessor",
+          "targets": [
+            "sample-records/revision-a"
+          ]
+        },
+        {
+          "attribute": "blueprints/document-revision/attributes/change_request",
+          "targets": [
+            "sample-records/change-100"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "attribute": "blueprints/document-revision/attributes/principal_file",
+          "files": [
+            {
+              "path": "sample-data/files/sample-guard-b.pdf",
+              "filename": "Sample pump guard b.pdf",
+              "media_type": "application/pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/review-technical",
+      "blueprint": "blueprints/approval",
+      "facts": [
+        {
+          "attribute": "blueprints/approval/attributes/record_number",
+          "value": "REV-100"
+        },
+        {
+          "attribute": "blueprints/approval/attributes/stage",
+          "value": "technical_review"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/approval/attributes/revision",
+          "targets": [
+            "sample-records/revision-b"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/review-approval",
+      "blueprint": "blueprints/approval",
+      "facts": [
+        {
+          "attribute": "blueprints/approval/attributes/record_number",
+          "value": "REV-101"
+        },
+        {
+          "attribute": "blueprints/approval/attributes/stage",
+          "value": "approval"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/approval/attributes/revision",
+          "targets": [
+            "sample-records/revision-b"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/transmittal-100",
+      "blueprint": "blueprints/transmittal",
+      "facts": [
+        {
+          "attribute": "blueprints/transmittal/attributes/transmittal_number",
+          "value": "TR-100"
+        },
+        {
+          "attribute": "blueprints/transmittal/attributes/purpose",
+          "value": "for_construction"
+        },
+        {
+          "attribute": "blueprints/transmittal/attributes/recipient",
+          "value": "Sample Assembly Team"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/transmittal/attributes/revision",
+          "targets": [
+            "sample-records/revision-b"
+          ]
+        }
+      ]
+    }
+  ]
+}

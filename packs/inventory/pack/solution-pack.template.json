@@ -1,0 +1,178 @@
+{
+  "manifest_version": 1,
+  "id": "attricat.inventory",
+  "name": "Inventory",
+  "version": "0.8.0",
+  "description": "Stock levels per product or material, kept by goods receipts (PZ), goods issues (WZ), internal receipts (PW), internal issues (RW) and their corrections (PZk, WZk), each with several lines posted at once, and production orders that reserve materials on approval, with unit conversions.",
+  "attricat": {
+    "host_api": ">=1.0.0, <2.0.0"
+  },
+  "documentation": {
+    "readme": {
+      "path": "README.md"
+    },
+    "release_notes": {
+      "path": "RELEASE_NOTES.md"
+    },
+    "setup_checklist": {
+      "path": "setup/checklist.json"
+    }
+  },
+  "checks": {
+    "path": "checks/checks.json"
+  },
+  "resources": {
+    "blueprints": [
+      {
+        "key": "blueprints/unit",
+        "path": "blueprints/unit.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/product",
+        "path": "blueprints/product.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/material",
+        "path": "blueprints/material.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/unit_conversion",
+        "path": "blueprints/unit_conversion.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/stock_item",
+        "path": "blueprints/stock_item.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/stock_line",
+        "path": "blueprints/stock_line.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/goods_receipt",
+        "path": "blueprints/goods_receipt.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/goods_receipt_line",
+        "path": "blueprints/goods_receipt_line.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/goods_issue",
+        "path": "blueprints/goods_issue.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/goods_issue_line",
+        "path": "blueprints/goods_issue_line.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/internal_receipt",
+        "path": "blueprints/internal_receipt.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/internal_receipt_line",
+        "path": "blueprints/internal_receipt_line.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/internal_issue",
+        "path": "blueprints/internal_issue.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/internal_issue_line",
+        "path": "blueprints/internal_issue_line.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/goods_receipt_correction",
+        "path": "blueprints/goods_receipt_correction.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/goods_receipt_correction_line",
+        "path": "blueprints/goods_receipt_correction_line.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/goods_issue_correction",
+        "path": "blueprints/goods_issue_correction.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/goods_issue_correction_line",
+        "path": "blueprints/goods_issue_correction_line.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/production_order",
+        "path": "blueprints/production_order.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/production_material",
+        "path": "blueprints/production_material.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/production_output",
+        "path": "blueprints/production_output.yaml",
+        "required": true
+      }
+    ],
+    "workspace_settings": [
+      {
+        "key": "workspace/explore-navigation",
+        "path": "workspace/explore-navigation.json",
+        "required": true
+      },
+      {
+        "key": "workspace/lexicon",
+        "path": "workspace/lexicon.json",
+        "required": true
+      }
+    ],
+    "saved_searches": [
+      {
+        "key": "saved-searches/stock-levels",
+        "path": "saved-searches/stock-levels.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/out-of-stock",
+        "path": "saved-searches/out-of-stock.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/latest-receipts",
+        "path": "saved-searches/latest-receipts.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/latest-issues",
+        "path": "saved-searches/latest-issues.json",
+        "required": true
+      }
+    ]
+  },
+  "extensions": [
+    {
+      "key": "extensions/stock-valuation",
+      "id": "attricat-stock-valuation",
+      "version": ">=0.3.0 <1.0.0",
+      "required": true,
+      "configuration_template": {
+        "path": "extensions/stock-valuation.json"
+      }
+    }
+  ]
+}

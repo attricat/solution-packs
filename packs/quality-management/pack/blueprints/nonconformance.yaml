@@ -1,0 +1,334 @@
+format_version: 1
+code: nonconformance
+name: "{{Nonconformance}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": [
+      "nc_code", "inspection", "product_revision", "supplier", "severity", "description", "nc_state"
+    ],
+    "properties": {
+      "inspection": {"type": "array", "minItems": 1},
+      "product_revision": {"type": "array", "minItems": 1},
+      "supplier": {"type": "array", "minItems": 1},
+      "failed_results": {"type": "array", "maxItems": 200}
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {"nc_state": {"enum": ["under_review", "resolved"]}},
+          "required": ["nc_state"]
+        },
+        "then": {"required": ["reviewer", "failed_results"]}
+      },
+      {
+        "if": {"properties": {"nc_state": {"enum": ["resolved"]}}, "required": ["nc_state"]},
+        "then": {"required": ["disposition", "review_notes"]}
+      },
+      {
+        "if": {
+          "properties": {"nc_state": {"enum": ["under_review", "resolved"]}},
+          "required": ["nc_state"]
+        },
+        "then": {"properties": {"failed_results": {"minItems": 1}}}
+      }
+    ],
+    "x-attricat-checks": [
+      {
+        "code": "inspection-product",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "inspection",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "product_revision",
+            "op": "eq",
+            "subject_attribute_code": "product_revision"
+          }
+        },
+        "message": "Nonconformance and inspection must have the same Product Revision."
+      },
+      {
+        "code": "inspection-supplier",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "inspection",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "supplier",
+            "op": "eq",
+            "subject_attribute_code": "supplier"
+          }
+        },
+        "message": "Nonconformance and inspection must have the same Supplier."
+      },
+      {
+        "code": "failed-result-inspection",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "failed_results",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "inspection",
+            "op": "eq",
+            "subject_attribute_code": "inspection"
+          }
+        },
+        "message": "Every failed result must belong to this inspection."
+      },
+      {
+        "code": "only-failures",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "failed_results",
+          "predicate": {"type": "compare", "attribute_code": "outcome", "op": "eq", "value": "fail"}
+        },
+        "message": "The failed-results list cannot contain Pass or Inconclusive results."
+      },
+      {
+        "code": "reviewed-failures",
+        "predicate": {
+          "type": "any_of",
+          "predicates": [
+            {"type": "compare", "attribute_code": "nc_state", "op": "eq", "value": "open"},
+            {
+              "type": "linked",
+              "relationship_code": "failed_results",
+              "predicate": {
+                "type": "all_of",
+                "predicates": [
+                  {"type": "compare", "attribute_code": "outcome", "op": "eq", "value": "fail"},
+                  {
+                    "type": "compare",
+                    "attribute_code": "result_state",
+                    "op": "eq",
+                    "value": "recorded"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "message": "Reviewed nonconformances require recorded failed results."
+      }
+    ]
+  }
+
+attributes:
+  - code: nc_code
+    name: "{{Nonconformance Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: inspection
+    name: "{{Inspection}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/inspection
+
+  - code: failed_results
+    name: "{{Failed Results}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: many
+    target_blueprint: blueprints/test-result
+
+  - code: product_revision
+    name: "{{Product Revision}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/product_revision
+
+  - code: supplier
+    name: "{{Supplier}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/supplier
+
+  - code: severity
+    name: "{{Severity}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["minor", "major", "critical"]}'
+
+  - code: description
+    name: "{{Description}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: reviewer
+    name: "{{Reviewer}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "x-attricat-principal": {"version": 1, "kinds": ["user", "team"]}
+      }
+
+  - code: disposition
+    name: "{{Disposition}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: review_notes
+    name: "{{Review Notes}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: nc_state
+    name: "{{Nonconformance State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["open", "under_review", "resolved"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "open", "label": "{{Open|status}}", "tone": "error"},
+            {"code": "under_review", "label": "{{Under Review|status}}", "tone": "warning"},
+            {"code": "resolved", "label": "{{Resolved|status}}", "tone": "success", "lock": "all"}
+          ],
+          "transitions": [
+            {"from": null, "to": "open"},
+            {
+              "from": "open",
+              "to": "under_review",
+              "code": "submit-review",
+              "conditions": [
+                {
+                  "code": "required-failed_results",
+                  "predicate": {"type": "required", "attribute_code": "failed_results"},
+                  "message": "Record failed results before this transition."
+                },
+                {
+                  "code": "required-reviewer",
+                  "predicate": {"type": "required", "attribute_code": "reviewer"},
+                  "message": "Record reviewer before this transition."
+                },
+                {
+                  "code": "recorded-failures",
+                  "predicate": {
+                    "type": "linked",
+                    "relationship_code": "failed_results",
+                    "predicate": {
+                      "type": "all_of",
+                      "predicates": [
+                        {"type": "compare", "attribute_code": "outcome", "op": "eq", "value": "fail"},
+                        {
+                          "type": "compare",
+                          "attribute_code": "result_state",
+                          "op": "eq",
+                          "value": "recorded"
+                        }
+                      ]
+                    }
+                  },
+                  "message": "Review requires recorded failed results."
+                }
+              ]
+            },
+            {"from": "under_review", "to": "open", "code": "return", "permission": "records.publish"},
+            {
+              "from": "under_review",
+              "to": "resolved",
+              "code": "resolve",
+              "conditions": [
+                {
+                  "code": "required-disposition",
+                  "predicate": {"type": "required", "attribute_code": "disposition"},
+                  "message": "Record disposition before this transition."
+                },
+                {
+                  "code": "required-review_notes",
+                  "predicate": {"type": "required", "attribute_code": "review_notes"},
+                  "message": "Record review notes before this transition."
+                },
+                {
+                  "code": "all-actions-closed",
+                  "predicate": {
+                    "type": "referenced_by",
+                    "blueprint_code": "corrective-action",
+                    "relationship_code": "nonconformance",
+                    "max": 0,
+                    "predicate": {
+                      "type": "compare",
+                      "attribute_code": "action_state",
+                      "op": "ne",
+                      "value": "closed"
+                    }
+                  },
+                  "message": "Close every corrective action before resolving the nonconformance."
+                }
+              ],
+              "permission": "records.publish"
+            },
+            {"from": "resolved", "to": "open", "code": "correct", "permission": "records.publish"}
+          ]
+        }
+      }
+    default_value: open
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [nc_code]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: nc_code
+      - type: relationship_list
+        field: inspection
+      - type: relationship_list
+        field: failed_results
+      - type: relationship_list
+        field: product_revision
+      - type: relationship_list
+        field: supplier
+      - type: field
+        field: severity
+      - type: field
+        field: description
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: reviewer
+      - type: field
+        field: disposition
+      - type: field
+        field: review_notes
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: nc_state
+      - type: incoming_relationship_list
+        label: "{{Corrective actions}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/corrective-action
+            field: nonconformance
+  table:
+    type: table
+    columns:
+      - field: nc_code
+      - field: severity
+      - field: reviewer
+      - field: nc_state
+      - field: disposition
+
+unique_keys:
+  - code: nonconformance-code
+    attributes: [nc_code]

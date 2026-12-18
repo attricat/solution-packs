@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Quality: unassigned actions",
+  "state": {
+    "blueprint": "blueprints/corrective-action",
+    "attributeFilters": [
+      {
+        "field": "responsible",
+        "operator": "is_set",
+        "value": false
+      }
+    ]
+  }
+}

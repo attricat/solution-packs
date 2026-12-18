@@ -1,0 +1,36 @@
+format_version: 1
+code: profile
+name: Profil
+description: Kształtownik o danym przekroju, gatunku i długości. Sztanga w magazynie albo specyfikacja wyrobu (wtedy długość jest długością detalu).
+kind: record
+record_schema: '{"type": "object", "required": ["name", "code", "section", "grade", "length_mm"]}'
+views:
+  dropdown_option: {type: dropdown_option, fields: [name, code]}
+  table:
+    type: table
+    columns: [{field: name}, {field: code}, {field: section}, {field: grade.code}, {field: length_mm}, {field: unit_weight_kg}]
+unique_keys:
+  - {code: code, attributes: [code]}
+attributes:
+  - code: name
+    name: Nazwa
+    value_type: string
+  - code: code
+    name: Kod
+    value_type: string
+  - code: section
+    name: Przekrój
+    value_type: string
+  - code: grade
+    name: Gatunek
+    value_type: relationship
+    target_blueprint: blueprints/material_grade
+    cardinality: one
+  - code: length_mm
+    name: Długość [mm]
+    value_type: number
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'
+  - code: unit_weight_kg
+    name: Masa sztuki [kg]
+    value_type: number
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'

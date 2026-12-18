@@ -1,0 +1,20 @@
+format_version: 1
+code: line-complete
+name: BOM line needs supplier and cost
+blueprint: blueprints/bom_item
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: all_of
+  predicates:
+    - type: required
+      attribute_code: supplier
+    - type: required
+      attribute_code: unit_cost

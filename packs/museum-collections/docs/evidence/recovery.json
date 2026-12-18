@@ -1,0 +1,24 @@
+{
+  "kind": "object-storage fault during installation",
+  "qualified_archive_sha256": "de0201930827c263a96e109f0d33e9ae34b859e39ba319eea25b01f0e8b81540",
+  "fixture": "Identical qualified archive; no-sample plan with a distinct prefix (samples stay reserved by the qualified plan).",
+  "fault": {
+    "injected": "Every object-storage GET returned 503 through an owned local proxy",
+    "positive_control": {
+      "file_download_with_fault": 500,
+      "file_download_without_fault": 200
+    }
+  },
+  "result": {
+    "application_state": "completed",
+    "completed_steps": 26,
+    "total_steps": 26
+  },
+  "finding": "This pack, whose samples carry no files, does not read object storage during apply, so a storage outage does not interrupt installation. Interrupted-request recovery of the original plan is covered by the installation suite.",
+  "runtime": {
+    "version": "0.1.0",
+    "branch": "main",
+    "commit": "45cb18a306756bcbc666f3b2f6917e6201e67907"
+  },
+  "cleanup": "Fault removed; normal direct-storage API configuration restored; owned proxy stopped; probe rule copies disabled."
+}

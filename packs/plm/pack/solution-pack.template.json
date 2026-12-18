@@ -1,0 +1,108 @@
+{
+  "manifest_version": 1,
+  "id": "attricat.plm",
+  "name": "Product Lifecycle Management",
+  "version": "0.1.0",
+  "description": "Controlled product revisions and structured bills of materials with shared product, material and supplier masters.",
+  "attricat": {
+    "host_api": ">=1.0.0, <2.0.0"
+  },
+  "documentation": {
+    "readme": {
+      "path": "README.md"
+    },
+    "release_notes": {
+      "path": "RELEASE_NOTES.md"
+    },
+    "setup_checklist": {
+      "path": "setup/checklist.json"
+    }
+  },
+  "checks": {
+    "path": "checks/checks.json"
+  },
+  "resources": {
+    "blueprints": [
+      {
+        "key": "blueprints/product",
+        "path": "blueprints/product.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/material",
+        "path": "blueprints/material.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/supplier",
+        "path": "blueprints/supplier.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/product_revision",
+        "path": "blueprints/product_revision.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/bom",
+        "path": "blueprints/bom.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/bom_item",
+        "path": "blueprints/bom_item.yaml",
+        "required": true
+      }
+    ],
+    "workspace_settings": [
+      {
+        "key": "workspace/explore-navigation",
+        "path": "workspace/explore-navigation.json",
+        "required": true
+      },
+      {
+        "key": "workspace/lexicon",
+        "path": "workspace/lexicon.json",
+        "required": true
+      }
+    ],
+    "rules": [
+      {
+        "key": "rules/line-complete",
+        "path": "rules/line-complete.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/target-cost",
+        "path": "rules/target-cost.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/released-bom",
+        "path": "rules/released-bom.yaml",
+        "required": true
+      }
+    ],
+    "saved_searches": [
+      {
+        "key": "saved-searches/draft-revisions",
+        "path": "saved-searches/draft-revisions.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/review-revisions",
+        "path": "saved-searches/review-revisions.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/draft-lines",
+        "path": "saved-searches/draft-lines.json",
+        "required": true
+      }
+    ],
+    "sample_data": {
+      "key": "sample-data/default",
+      "path": "sample-data/sample-data.json"
+    }
+  }
+}

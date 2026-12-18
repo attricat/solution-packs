@@ -1,0 +1,17 @@
+format_version: 1
+code: catalog_fr-variant-color
+name: "Catalogue France: Variant needs a localized color name"
+blueprint: blueprints/variant
+context: contexts/catalog_fr
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: required
+  attribute_code: color_name

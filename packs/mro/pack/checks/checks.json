@@ -1,0 +1,117 @@
+{
+  "format_version": 1,
+  "checks": [
+    {
+      "key": "checks/location-published",
+      "title": "location is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/location"
+      }
+    },
+    {
+      "key": "checks/location-navigation",
+      "title": "location appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/location"
+      }
+    },
+    {
+      "key": "checks/asset-published",
+      "title": "asset is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/asset"
+      }
+    },
+    {
+      "key": "checks/asset-navigation",
+      "title": "asset appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/asset"
+      }
+    },
+    {
+      "key": "checks/maintenance-plan-published",
+      "title": "maintenance-plan is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/maintenance-plan"
+      }
+    },
+    {
+      "key": "checks/maintenance-plan-navigation",
+      "title": "maintenance-plan appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/maintenance-plan"
+      }
+    },
+    {
+      "key": "checks/work-order-published",
+      "title": "work-order is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/work-order"
+      }
+    },
+    {
+      "key": "checks/work-order-navigation",
+      "title": "work-order appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/work-order"
+      }
+    },
+    {
+      "key": "checks/inspection-published",
+      "title": "inspection is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/inspection"
+      }
+    },
+    {
+      "key": "checks/inspection-navigation",
+      "title": "inspection appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/inspection"
+      }
+    },
+    {
+      "key": "checks/spare-part-published",
+      "title": "spare-part is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/spare-part"
+      }
+    },
+    {
+      "key": "checks/spare-part-navigation",
+      "title": "spare-part appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/spare-part"
+      }
+    },
+    {
+      "key": "checks/part-usage-published",
+      "title": "part-usage is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/part-usage"
+      }
+    },
+    {
+      "key": "checks/part-usage-navigation",
+      "title": "part-usage appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/part-usage"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "attricat-solution-pack-quality-management",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Native Quality Management seed with numeric specifications, inspections, test results, nonconformances and corrective actions.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "check": "node scripts/pack.mjs check",
+    "build": "node scripts/pack.mjs build",
+    "test": "node --test",
+    "verify": "pnpm check && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "yaml": "2.9.1",
+    "tar-stream": "3.2.1"
+  }
+}

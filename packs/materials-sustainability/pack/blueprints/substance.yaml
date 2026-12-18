@@ -1,0 +1,51 @@
+format_version: 1
+code: substance
+name: "{{Substance}}"
+kind: record
+record_schema: '{"type": "object", "required": ["substance_code", "name"], "properties": {}}'
+
+attributes:
+  - code: substance_code
+    name: "{{Substance Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: description
+    name: "{{Description}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: substance_code
+      - type: field
+        field: name
+      - type: field
+        field: description
+        component:
+          id: attricat.markdown_display
+          version: 1
+  table:
+    type: table
+    columns:
+      - field: substance_code
+      - field: name
+      - field: description
+
+unique_keys:
+  - code: substance-code
+    attributes: [substance_code]

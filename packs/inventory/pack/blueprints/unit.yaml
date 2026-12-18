@@ -1,0 +1,27 @@
+format_version: 1
+code: unit
+name: "{{Unit}}"
+description: "{{A unit of measure, such as pieces, kilograms or metres.}}"
+kind: record
+record_schema: '{"type": "object", "required": ["code", "name"]}'
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [code]
+
+unique_keys:
+  - code: code
+    attributes: [code]
+
+attributes:
+  - code: code
+    name: "{{Symbol}}"
+    description: "{{The short symbol shown next to quantities, such as pcs or kg.}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 16}'
+
+  - code: name
+    name: "{{Name}}"
+    value_type: string

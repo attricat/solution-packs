@@ -1,0 +1,120 @@
+{
+  "manifest_version": 1,
+  "id": "attricat.parts-compatibility",
+  "name": "Parts and Compatibility",
+  "version": "0.1.0",
+  "description": "Technical part specifications, scoped fitment and directional reviewed replacement assertions.",
+  "attricat": {
+    "host_api": ">=1.0.0, <2.0.0"
+  },
+  "documentation": {
+    "readme": {
+      "path": "README.md"
+    },
+    "release_notes": {
+      "path": "RELEASE_NOTES.md"
+    },
+    "setup_checklist": {
+      "path": "setup/checklist.json"
+    }
+  },
+  "checks": {
+    "path": "checks/checks.json"
+  },
+  "resources": {
+    "blueprints": [
+      {
+        "key": "blueprints/manufacturer",
+        "path": "blueprints/manufacturer.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/part",
+        "path": "blueprints/part.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/part_specification",
+        "path": "blueprints/part_specification.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/equipment_model",
+        "path": "blueprints/equipment_model.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/application",
+        "path": "blueprints/application.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/fitment",
+        "path": "blueprints/fitment.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/substitute",
+        "path": "blueprints/substitute.yaml",
+        "required": true
+      }
+    ],
+    "workspace_settings": [
+      {
+        "key": "workspace/explore-navigation",
+        "path": "workspace/explore-navigation.json",
+        "required": true
+      },
+      {
+        "key": "workspace/lexicon",
+        "path": "workspace/lexicon.json",
+        "required": true
+      }
+    ],
+    "rules": [
+      {
+        "key": "rules/fitment-reviewed",
+        "path": "rules/fitment-reviewed.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/substitute-reviewed",
+        "path": "rules/substitute-reviewed.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/support-current",
+        "path": "rules/support-current.yaml",
+        "required": true
+      }
+    ],
+    "saved_searches": [
+      {
+        "key": "saved-searches/unverified-fitments",
+        "path": "saved-searches/unverified-fitments.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/validated-substitutes",
+        "path": "saved-searches/validated-substitutes.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/cross-references",
+        "path": "saved-searches/cross-references.json",
+        "required": true
+      }
+    ],
+    "workflows": [
+      {
+        "key": "workflows/review-changed-evidence",
+        "path": "workflows/review-changed-evidence.yaml",
+        "required": true
+      }
+    ],
+    "sample_data": {
+      "key": "sample-data/default",
+      "path": "sample-data/sample-data.json"
+    }
+  }
+}

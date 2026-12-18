@@ -1,0 +1,32 @@
+format_version: 1
+code: asset-license-review
+name: Asset linked licenses remain reviewed
+blueprint: blueprints/digital_asset
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC
+
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: approval_state
+      op: ne
+      value: approved
+    - type: linked
+      relationship_code: dam_licenses
+      predicate:
+        type: all_of
+        predicates:
+          - type: compare
+            attribute_code: license_state
+            op: eq
+            value: reviewed
+          - type: required
+            attribute_code: evidence_files

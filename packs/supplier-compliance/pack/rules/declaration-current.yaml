@@ -1,0 +1,19 @@
+format_version: 1
+code: declaration-current
+name: declaration has not expired
+blueprint: blueprints/declaration
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC
+
+predicate:
+  type: relative_date
+  attribute_code: valid_until
+  op: gte
+  offset_days: 0

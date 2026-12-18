@@ -1,0 +1,26 @@
+{
+  "kind": "genuine staged-file storage failure and same-application recovery",
+  "qualified_archive_sha256": "bc2a4530aa9c74f3ccd5858e4b09aff30e3990c69224aa5f36b50233a6e4b052",
+  "fault_fixture_archive_sha256": "8d6975fd1cc969f41d03a599dc4bb05ee7d437514dfc955c78767f257271a3e8",
+  "fixture_difference": "One fictional Location name changed to Sample Alder Recovery Works; all definitions, the file policy and the sample file unchanged.",
+  "fault": {
+    "status": 503,
+    "code": "storage_unavailable",
+    "application_state": "running",
+    "completed_steps": 23,
+    "total_steps": 28
+  },
+  "resumed": {
+    "application_id": "a97e8aef-a6fc-4ccd-8f76-9bd581afa0a0",
+    "state": "completed",
+    "completed_steps": 28,
+    "prior_steps_unchanged": 23,
+    "prior_sample_record_timestamps_unchanged": 3
+  },
+  "runtime": {
+    "version": "0.1.0",
+    "branch": "main",
+    "commit": "45cb18a306756bcbc666f3b2f6917e6201e67907"
+  },
+  "cleanup": "Fault removed; normal direct-storage API configuration restored; owned proxy stopped; probe rule copies disabled."
+}

@@ -1,0 +1,117 @@
+{
+  "format_version": 1,
+  "checks": [
+    {
+      "key": "checks/product-published",
+      "title": "product is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/product"
+      }
+    },
+    {
+      "key": "checks/product-navigation",
+      "title": "product appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/product"
+      }
+    },
+    {
+      "key": "checks/product_information-published",
+      "title": "product_information is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/product_information"
+      }
+    },
+    {
+      "key": "checks/product_information-navigation",
+      "title": "product_information appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/product_information"
+      }
+    },
+    {
+      "key": "checks/variant-published",
+      "title": "variant is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/variant"
+      }
+    },
+    {
+      "key": "checks/variant-navigation",
+      "title": "variant appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/variant"
+      }
+    },
+    {
+      "key": "checks/brand-published",
+      "title": "brand is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/brand"
+      }
+    },
+    {
+      "key": "checks/brand-navigation",
+      "title": "brand appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/brand"
+      }
+    },
+    {
+      "key": "checks/category-published",
+      "title": "category is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/category"
+      }
+    },
+    {
+      "key": "checks/category-navigation",
+      "title": "category appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/category"
+      }
+    },
+    {
+      "key": "checks/channel-published",
+      "title": "channel is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/channel"
+      }
+    },
+    {
+      "key": "checks/channel-navigation",
+      "title": "channel appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/channel"
+      }
+    },
+    {
+      "key": "checks/market-published",
+      "title": "market is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/market"
+      }
+    },
+    {
+      "key": "checks/market-navigation",
+      "title": "market appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/market"
+      }
+    }
+  ]
+}

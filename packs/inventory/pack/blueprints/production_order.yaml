@@ -1,0 +1,110 @@
+format_version: 1
+code: production_order
+name: "{{Production order}}"
+description: "{{Production of finished goods from materials. Approving it reserves the materials of its material lines; completing it takes them out of stock and receives its output lines.}}"
+kind: record
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [number]
+  table:
+    type: table
+    columns:
+      - {field: number}
+      - {field: status}
+      - {field: planned_date}
+      - {field: material_cost}
+      - {field: production_cost}
+      - {field: note}
+  detail:
+    type: stack
+    extensions: [attricat-stock-valuation/recalculate-valuation]
+    children:
+      - type: field
+        field: number
+      - type: field
+        field: status
+      - type: field
+        field: planned_date
+      - type: field
+        field: note
+      - {type: field, field: materials}
+      - {type: field, field: outputs}
+      # Computed by Stock Valuation from the materials and output above.
+      - type: accordion
+        sections:
+          - label: "{{Costs}}"
+            children:
+              - type: field
+                field: material_cost
+              - type: field
+                field: production_cost
+
+unique_keys:
+  - code: number
+    attributes: [number]
+
+attributes:
+  - code: number
+    name: "{{Order number}}"
+    value_type: string
+    generated:
+      format: 'ZP/{yyyy}/{n:05}'
+      reset: yearly
+      time_zone: Europe/Warsaw
+
+  - code: status
+    name: "{{Status}}"
+    description: "{{Approve the order to reserve its materials; complete it to post the materials and the output.}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {"type": "string", "enum": ["draft", "approved", "completed", "cancelled"],
+       "x-attricat-status": {"version": 1,
+        "options": [
+          {"code": "draft", "label": "{{Draft}}"},
+          {"code": "approved", "label": "{{Approved}}", "tone": "info"},
+          {"code": "completed", "label": "{{Completed}}", "tone": "success", "lock": ["number", "planned_date", "note"]},
+          {"code": "cancelled", "label": "{{Cancelled}}", "lock": ["number", "planned_date", "note"]}
+        ],
+        "transitions": [
+          {"from": null, "to": "draft"},
+          {"from": "draft", "to": "approved", "code": "approve"},
+          {"from": "draft", "to": "cancelled", "code": "cancel"},
+          {"from": "approved", "to": "completed", "code": "complete"},
+          {"from": "approved", "to": "cancelled", "code": "cancel_approved"}
+        ]}}
+
+  - code: material_cost
+    name: "{{Material cost}}"
+    description: "{{What the consumed materials cost, set by stock valuation.}}"
+    value_type: number
+    context_editable: default
+    readonly: true
+
+  - code: production_cost
+    name: "{{Production cost}}"
+    description: "{{What the finished products cost: the material cost less scrap and remnants, set by stock valuation.}}"
+    value_type: number
+    context_editable: default
+    readonly: true
+
+  - code: planned_date
+    name: "{{Planned date}}"
+    value_type: date
+    context_editable: default
+
+  - code: note
+    name: "{{Note}}"
+    value_type: string
+  - code: materials
+    name: "{{Materials}}"
+    value_type: owned_records
+    blueprint: blueprints/production_material
+    back_link: production_order
+  - code: outputs
+    name: "{{Output}}"
+    value_type: owned_records
+    blueprint: blueprints/production_output
+    back_link: production_order

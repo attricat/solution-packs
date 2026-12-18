@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "items": [
+    {"key":"checklist/published","title":"Confirm published shared and local blueprints","markdown":"Review exact PLM Material and Supplier mappings, published local blueprints and native Explore navigation.","check":"checks/material-published"},
+    {"key":"checklist/composition","title":"Agree composition basis and manual total review","markdown":"This seed uses zero tolerance and no unit conversion. Operators sum constituent records; recorded complete fractions equal one, percentages one hundred, and quantities the specification reference quantity."},
+    {"key":"checklist/comparison","title":"Review declared comparison scope","markdown":"Matching methodology, version, boundary, geography, reporting period and declared quantity/unit is necessary, not proof of scientific equivalence. Record assumptions, uncertainty and limitations."},
+    {"key":"checklist/review","title":"Understand technical review authority","markdown":"Reviewed records remain editable under ordinary record permissions. A content digest detects local changes; it is not certification, a special approval role, immutable content or a snapshot of linked records."},
+    {"key":"checklist/automation","title":"Assign manual impact-review responsibility","markdown":"Direct declaration/specification changes can flag assessments, bounded to 100 targets per relationship. Composition line changes, files, new or deleted evidence require manual re-review. Inspect workflow target failures."},
+    {"key":"checklist/samples","title":"Keep fictional examples isolated","markdown":"Sixteen records are opt-in and use fixed dates. Normal audit and automation run. Retry the original plan after interruption; a new prefix does not isolate shared master identities."}
+  ]
+}

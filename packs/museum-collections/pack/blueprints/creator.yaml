@@ -1,0 +1,61 @@
+format_version: 1
+code: creator
+name: "{{Creator}}"
+kind: record
+record_schema: '{"type": "object", "required": ["name", "creator_type"], "properties": {}}'
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: creator_type
+    name: "{{Creator Type}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["person", "workshop", "collective", "organization"]}'
+
+  - code: active_dates
+    name: "{{Active Dates}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: biography
+    name: "{{Biography}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name, active_dates]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: name
+      - type: field
+        field: creator_type
+      - type: field
+        field: active_dates
+      - type: field
+        field: biography
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: incoming_relationship_list
+        label: "{{Attributions}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/attribution
+            field: creator
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: creator_type
+      - field: active_dates

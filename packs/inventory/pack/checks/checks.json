@@ -1,0 +1,181 @@
+{
+  "format_version": 1,
+  "checks": [
+    {
+      "key": "checks/stock_item-published",
+      "title": "stock item blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/stock_item"
+      }
+    },
+    {
+      "key": "checks/stock_item-navigation",
+      "title": "stock item appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/stock_item"
+      }
+    },
+    {
+      "key": "checks/goods_receipt-published",
+      "title": "goods receipt blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/goods_receipt"
+      }
+    },
+    {
+      "key": "checks/goods_receipt-navigation",
+      "title": "goods receipt appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/goods_receipt"
+      }
+    },
+    {
+      "key": "checks/goods_issue-published",
+      "title": "goods issue blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/goods_issue"
+      }
+    },
+    {
+      "key": "checks/goods_issue-navigation",
+      "title": "goods issue appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/goods_issue"
+      }
+    },
+    {
+      "key": "checks/internal_receipt-published",
+      "title": "internal receipt blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/internal_receipt"
+      }
+    },
+    {
+      "key": "checks/internal_receipt-navigation",
+      "title": "internal receipt appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/internal_receipt"
+      }
+    },
+    {
+      "key": "checks/internal_issue-published",
+      "title": "internal issue blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/internal_issue"
+      }
+    },
+    {
+      "key": "checks/internal_issue-navigation",
+      "title": "internal issue appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/internal_issue"
+      }
+    },
+    {
+      "key": "checks/goods_receipt_correction-published",
+      "title": "goods receipt correction blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/goods_receipt_correction"
+      }
+    },
+    {
+      "key": "checks/goods_receipt_correction-navigation",
+      "title": "goods receipt correction appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/goods_receipt_correction"
+      }
+    },
+    {
+      "key": "checks/goods_issue_correction-published",
+      "title": "goods issue correction blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/goods_issue_correction"
+      }
+    },
+    {
+      "key": "checks/goods_issue_correction-navigation",
+      "title": "goods issue correction appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/goods_issue_correction"
+      }
+    },
+    {
+      "key": "checks/product-published",
+      "title": "product blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/product"
+      }
+    },
+    {
+      "key": "checks/product-navigation",
+      "title": "product appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/product"
+      }
+    },
+    {
+      "key": "checks/unit_conversion-published",
+      "title": "unit conversion blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/unit_conversion"
+      }
+    },
+    {
+      "key": "checks/unit_conversion-navigation",
+      "title": "unit conversion appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/unit_conversion"
+      }
+    },
+    {
+      "key": "checks/unit-published",
+      "title": "unit blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/unit"
+      }
+    },
+    {
+      "key": "checks/unit-navigation",
+      "title": "unit appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/unit"
+      }
+    },
+    {
+      "key": "checks/material-published",
+      "title": "material blueprint is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/material"
+      }
+    },
+    {
+      "key": "checks/material-navigation",
+      "title": "material appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/material"
+      }
+    }
+  ]
+}

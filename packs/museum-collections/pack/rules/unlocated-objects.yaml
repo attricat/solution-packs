@@ -1,0 +1,23 @@
+format_version: 1
+code: unlocated-objects
+name: A registered or accessioned object has no recorded current location.
+blueprint: blueprints/collection-object
+enabled: true
+severity: warning
+
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: object_state
+      op: eq
+      value: deaccessioned
+    - type: required
+      attribute_code: current_location
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

@@ -1,0 +1,24 @@
+format_version: 1
+code: catalog_fr-product-variant-profiles
+name: "Catalogue France: Every variant matches the product profile"
+blueprint: blueprints/product_information
+context: contexts/catalog_fr
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: referenced_by
+  blueprint_code: variant
+  relationship_code: product
+  max: 0
+  predicate:
+    type: compare
+    attribute_code: attribute_profile
+    op: ne
+    subject_attribute_code: attribute_profile

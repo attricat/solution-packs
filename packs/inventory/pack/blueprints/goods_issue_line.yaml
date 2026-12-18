@@ -1,0 +1,90 @@
+format_version: 1
+code: goods_issue_line
+name: "{{Goods issue line}}"
+description: "{{One item of a goods issue. Posting the issue takes its quantity out of stock.}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["document", "item", "quantity"],
+    "x-attricat-checks": [
+      {
+        "code": "conversion-of-item",
+        "message": "{{The unit conversion must belong to the selected item}}",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "conversion",
+          "predicate": {"type": "compare", "attribute_code": "item", "op": "eq", "subject_attribute_code": "item"}
+        }
+      }
+    ]
+  }
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [document.number, quantity]
+  # Lists Recalculate valuation; no children keeps the default layout.
+  detail:
+    type: stack
+    extensions: [attricat-stock-valuation/recalculate-valuation]
+  table:
+    type: table
+    columns:
+      - {field: document.number}
+      - {field: document.status}
+      - {field: document.document_date}
+      - {field: item}
+      - {field: quantity, suffix: [conversion.unit.code, item.base_unit.code]}
+      - {field: conversion}
+      - {field: base_quantity, suffix: [item.base_unit.code]}
+      - {field: unit_cost}
+      - {field: value}
+
+includes:
+  - alias: line
+    key: blueprints/stock_line
+
+attributes:
+  - code: document
+    name: "{{Document}}"
+    value_type: relationship
+    target_blueprint: blueprints/goods_issue
+    cardinality: one
+    context_editable: default
+
+  - code: item
+    from: line.item
+
+  - code: quantity
+    from: line.quantity
+
+  - code: conversion
+    from: line.conversion
+
+  - code: base_quantity
+    from: line.base_quantity
+
+  - code: stock_item
+    from: line.stock_item
+
+  - code: unit_cost
+    from: line.unit_cost
+
+  - code: value
+    from: line.value
+
+movements:
+  - code: stock
+    direction: out
+    quantity: quantity
+    factor: {relationship: conversion, attribute: factor}
+    result: base_quantity
+    target:
+      relationship: stock_item
+      blueprint: blueprints/stock_item
+      balance: quantity
+      key: item
+      values: {item: item}
+      create_missing: false
+    apply_on: [{relationship: document, attribute: status, to: posted}]

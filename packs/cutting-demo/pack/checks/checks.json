@@ -1,0 +1,29 @@
+{
+  "format_version": 1,
+  "checks": [
+    {
+      "key": "checks/orders-published",
+      "title": "Schemat zamówień klienta jest opublikowany",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/customer_order"
+      }
+    },
+    {
+      "key": "checks/machines-published",
+      "title": "Schemat maszyn jest opublikowany",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/machine"
+      }
+    },
+    {
+      "key": "checks/production-published",
+      "title": "Schemat zleceń produkcyjnych jest opublikowany",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/production_order"
+      }
+    }
+  ]
+}

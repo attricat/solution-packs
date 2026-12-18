@@ -1,0 +1,233 @@
+format_version: 1
+code: product_information
+name: "{{Product Information}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": [
+      "name", "master_product", "brand", "category", "attribute_profile", "editorial_state"
+    ],
+    "properties": {
+      "master_product": {"type": "array", "minItems": 1},
+      "brand": {"type": "array", "minItems": 1},
+      "category": {"type": "array", "minItems": 1}
+    },
+    "x-attricat-checks": [
+      {
+        "code": "category-profile",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "category",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "attribute_profile",
+            "op": "eq",
+            "subject_attribute_code": "attribute_profile"
+          }
+        }
+      }
+    ]
+  }
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: master_product
+    name: "{{Master Product}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/product
+
+  - code: brand
+    name: "{{Brand}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/brand
+
+  - code: category
+    name: "{{Category}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/category
+
+  - code: attribute_profile
+    name: "{{Attribute Profile}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["apparel", "drinkware"]}'
+
+  - code: title
+    name: "{{Title}}"
+    value_type: string
+    context_editable: all
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+    context_fallback: none
+
+  - code: description
+    name: "{{Description}}"
+    value_type: string
+    context_editable: all
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+    context_fallback: none
+
+  - code: editorial_state
+    name: "{{Editorial State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["draft", "enriching", "reviewed", "retired"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "draft", "label": "{{Draft|status}}", "tone": "default"},
+            {"code": "enriching", "label": "{{Enriching|status}}", "tone": "info"},
+            {"code": "reviewed", "label": "{{Reviewed|status}}", "tone": "info"},
+            {"code": "retired", "label": "{{Retired|status}}", "tone": "default"}
+          ],
+          "transitions": [
+            {"from": null, "to": "draft"},
+            {"from": "draft", "to": "enriching"},
+            {
+              "from": "enriching",
+              "to": "reviewed",
+              "code": "review",
+              "conditions": [
+                {
+                  "code": "has-variants",
+                  "predicate": {
+                    "type": "referenced_by",
+                    "blueprint_code": "variant",
+                    "relationship_code": "product",
+                    "min": 1
+                  }
+                },
+                {
+                  "code": "variant-profile-agreement",
+                  "predicate": {
+                    "type": "referenced_by",
+                    "blueprint_code": "variant",
+                    "relationship_code": "product",
+                    "max": 0,
+                    "predicate": {
+                      "type": "compare",
+                      "attribute_code": "attribute_profile",
+                      "op": "ne",
+                      "subject_attribute_code": "attribute_profile"
+                    }
+                  }
+                },
+                {
+                  "code": "apparel-technical-fields",
+                  "predicate": {
+                    "type": "referenced_by",
+                    "blueprint_code": "variant",
+                    "relationship_code": "product",
+                    "max": 0,
+                    "predicate": {
+                      "type": "all_of",
+                      "predicates": [
+                        {
+                          "type": "compare",
+                          "attribute_code": "attribute_profile",
+                          "op": "eq",
+                          "value": "apparel"
+                        },
+                        {
+                          "type": "compare",
+                          "attribute_code": "size",
+                          "op": "eq",
+                          "value": "__pim_missing__"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "code": "drinkware-technical-fields",
+                  "predicate": {
+                    "type": "referenced_by",
+                    "blueprint_code": "variant",
+                    "relationship_code": "product",
+                    "max": 0,
+                    "predicate": {
+                      "type": "all_of",
+                      "predicates": [
+                        {
+                          "type": "compare",
+                          "attribute_code": "attribute_profile",
+                          "op": "eq",
+                          "value": "drinkware"
+                        },
+                        {"type": "compare", "attribute_code": "capacity_ml", "op": "eq", "value": 0}
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {"from": "reviewed", "to": "enriching"},
+            {"from": "draft", "to": "retired"},
+            {"from": "enriching", "to": "retired"},
+            {"from": "reviewed", "to": "retired"},
+            {"from": "retired", "to": "enriching"}
+          ]
+        }
+      }
+    default_value: draft
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: name
+      - type: relationship_list
+        field: master_product
+      - type: relationship_list
+        field: brand
+      - type: relationship_list
+        field: category
+      - type: field
+        field: attribute_profile
+      - type: field
+        field: title
+      - type: field
+        field: description
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: editorial_state
+      - type: incoming_relationship_list
+        label: "{{Variants}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/variant
+            field: product
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: master_product.product_code
+      - field: title
+      - field: attribute_profile
+      - field: editorial_state
+      - field: brand.name
+      - field: category.name
+
+unique_keys:
+  - code: one-information-record-per-master
+    attributes: [master_product]

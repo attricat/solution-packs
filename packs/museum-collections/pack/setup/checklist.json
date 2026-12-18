@@ -1,0 +1,31 @@
+{
+  "format_version": 1,
+  "items": [
+    {
+      "key": "checklist/published",
+      "title": "Confirm published blueprints",
+      "markdown": "Review the installed blueprints and Explore navigation.",
+      "check": "checks/party-published"
+    },
+    {
+      "key": "checklist/access",
+      "title": "Review access before sensitive use",
+      "markdown": "Anyone who can read a record can read all of its attributes, history and files. Restrict whole blueprints with blueprint-family grants; hiding fields or navigation is not a confidentiality control."
+    },
+    {
+      "key": "checklist/permissions",
+      "title": "Decide who holds publication permission",
+      "markdown": "Recording accessions, verifying provenance, activating and closing loans, reopening reports and deaccessioning need record publication permission. Packs cannot create roles or grants."
+    },
+    {
+      "key": "checklist/movements",
+      "title": "Keep movements and locations in step",
+      "markdown": "Complete a movement and update the object current location together in one native batch, or in two saves followed by a check of the unlocated-objects queue."
+    },
+    {
+      "key": "checklist/loans",
+      "title": "Check loan conflicts manually",
+      "markdown": "The pack does not prevent the same object from appearing in overlapping loans. Search the object incoming loans before scheduling."
+    }
+  ]
+}

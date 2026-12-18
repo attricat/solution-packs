@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Quality: my action reviews",
+  "state": {
+    "blueprint": "blueprints/corrective-action",
+    "attributeFilters": [
+      {
+        "field": "reviewer",
+        "operator": "eq",
+        "value": "@me"
+      }
+    ]
+  }
+}

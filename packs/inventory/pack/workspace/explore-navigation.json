@@ -1,0 +1,54 @@
+{
+  "format_version": 1,
+  "kind": "explore_navigation",
+  "entries": [
+    {
+      "blueprint": "blueprints/stock_item",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/goods_receipt",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/goods_issue",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/internal_receipt",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/internal_issue",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/goods_receipt_correction",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/goods_issue_correction",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/production_order",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/product",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/material",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/unit_conversion",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/unit",
+      "visible_to_role_codes": []
+    }
+  ]
+}

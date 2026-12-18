@@ -1,0 +1,14 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Low-mileage used cars",
+  "description": "Used vehicles under 30,000 km",
+  "state": {
+    "blueprint": "blueprints/vehicle",
+    "attributeFilters": [
+      {"field": "condition", "operator": "eq", "value": "used"},
+      {"field": "mileage_km", "operator": "lt", "value": "30000"}
+    ],
+    "sort": {"field": "mileage_km", "direction": "asc"}
+  }
+}

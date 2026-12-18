@@ -1,0 +1,36 @@
+{
+  "format_version": 1,
+  "items": [
+    {
+      "key": "checklist/published",
+      "title": "Confirm published blueprints",
+      "markdown": "Review the installed blueprints and Explore navigation.",
+      "check": "checks/digital_asset-published"
+    },
+    {
+      "key": "checklist/access",
+      "title": "Choose editors and independent reviewers",
+      "markdown": "Asset approval requires publication permission and a different actor from the latest submitter. License review and correction also require publication permission. Assign ordinary workspace or resource permissions explicitly."
+    },
+    {
+      "key": "checklist/files",
+      "title": "Inspect fictional files and real media policy",
+      "markdown": "The optional training text file is not a legal instrument or a rendition generator. Originals accept general media up to 64 MiB. Use ordinary Core file access controls."
+    },
+    {
+      "key": "checklist/rights",
+      "title": "Assess recorded terms for each proposed use",
+      "markdown": "Choose one reviewed, non-revoked license that independently supports channel, inclusive dates, territory, attribution and restrictions. Never combine partial permissions. Missing or inaccessible evidence means undetermined, not permission."
+    },
+    {
+      "key": "checklist/workflow",
+      "title": "Review automation and operational limits",
+      "markdown": "Enabled license-change automation flags at most 100 direct assets per action. An approved asset then returns to pending review through content-approval invalidation. Monitor failures and inspect every affected asset; file-only changes and deletion do not emit supported events. No transitive rendition updates occur."
+    },
+    {
+      "key": "checklist/expiry",
+      "title": "Review expiry findings",
+      "markdown": "Hourly findings are not legal clearance. The dated-license search is a candidate queue, not a moving-date expired-only filter. Inspect live findings and dates before each use."
+    }
+  ]
+}

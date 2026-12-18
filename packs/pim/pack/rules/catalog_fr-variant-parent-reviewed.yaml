@@ -1,0 +1,22 @@
+format_version: 1
+code: catalog_fr-variant-parent-reviewed
+name: "Catalogue France: Variant parent is editorially reviewed"
+blueprint: blueprints/variant
+context: contexts/catalog_fr
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: linked
+  relationship_code: product
+  predicate:
+    type: compare
+    attribute_code: editorial_state
+    op: eq
+    value: reviewed

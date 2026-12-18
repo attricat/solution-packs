@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Quality: failed result candidates",
+  "state": {
+    "blueprint": "blueprints/test-result",
+    "attributeFilters": [
+      {
+        "field": "outcome",
+        "operator": "eq",
+        "value": "fail"
+      }
+    ]
+  }
+}

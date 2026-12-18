@@ -1,0 +1,66 @@
+format_version: 1
+code: result-traceability
+name: Review copied specification values and inspection scope.
+blueprint: blueprints/test-result
+enabled: true
+severity: warning
+
+predicate:
+  type: all_of
+  predicates:
+    - type: linked
+      relationship_code: inspection
+      predicate:
+        type: compare
+        attribute_code: specification
+        op: eq
+        subject_attribute_code: specification
+    - type: linked
+      relationship_code: specification
+      predicate:
+        type: compare
+        attribute_code: specification_code
+        op: eq
+        subject_attribute_code: snapshot_code
+    - type: linked
+      relationship_code: specification
+      predicate:
+        type: compare
+        attribute_code: revision_label
+        op: eq
+        subject_attribute_code: snapshot_revision
+    - type: linked
+      relationship_code: specification
+      predicate:
+        type: compare
+        attribute_code: method
+        op: eq
+        subject_attribute_code: snapshot_method
+    - type: linked
+      relationship_code: specification
+      predicate:
+        type: compare
+        attribute_code: unit
+        op: eq
+        subject_attribute_code: snapshot_unit
+    - type: linked
+      relationship_code: specification
+      predicate:
+        type: compare
+        attribute_code: lower_limit
+        op: eq
+        subject_attribute_code: snapshot_lower
+    - type: linked
+      relationship_code: specification
+      predicate:
+        type: compare
+        attribute_code: upper_limit
+        op: eq
+        subject_attribute_code: snapshot_upper
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

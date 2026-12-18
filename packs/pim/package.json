@@ -1,0 +1,26 @@
+{
+  "name": "attricat-solution-pack-pim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Localized product enrichment, native publication readiness and validated PIM JSON export",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "check": "node scripts/pack.mjs check",
+    "build": "node scripts/pack.mjs build",
+    "test": "node --test",
+    "verify": "pnpm check && pnpm test && pnpm build",
+    "pim": "node scripts/pim.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "yaml": "2.9.1",
+    "tar-stream": "3.2.1"
+  }
+}

@@ -1,0 +1,1055 @@
+{
+  "format_version": 1,
+  "kind": "lexicon",
+  "languages": [
+    {
+      "language": "en",
+      "entries": [
+        {
+          "key": "Vehicle",
+          "plural_category": "one",
+          "text": "Vehicle"
+        },
+        {
+          "key": "Vehicle",
+          "plural_category": "other",
+          "text": "Vehicles"
+        },
+        {
+          "key": "Brand",
+          "plural_category": "one",
+          "text": "Brand"
+        },
+        {
+          "key": "Brand",
+          "plural_category": "other",
+          "text": "Brands"
+        },
+        {
+          "key": "Model",
+          "plural_category": "one",
+          "text": "Model"
+        },
+        {
+          "key": "Model",
+          "plural_category": "other",
+          "text": "Models"
+        },
+        {
+          "key": "Automotive group",
+          "plural_category": "one",
+          "text": "Automotive group"
+        },
+        {
+          "key": "Automotive group",
+          "plural_category": "other",
+          "text": "Automotive groups"
+        },
+        {
+          "key": "Body style",
+          "plural_category": "one",
+          "text": "Body style"
+        },
+        {
+          "key": "Body style",
+          "plural_category": "other",
+          "text": "Body styles"
+        },
+        {
+          "key": "Fuel type",
+          "plural_category": "one",
+          "text": "Fuel type"
+        },
+        {
+          "key": "Fuel type",
+          "plural_category": "other",
+          "text": "Fuel types"
+        },
+        {
+          "key": "Paint colour",
+          "plural_category": "one",
+          "text": "Paint colour"
+        },
+        {
+          "key": "Paint colour",
+          "plural_category": "other",
+          "text": "Paint colours"
+        },
+        {
+          "key": "Equipment",
+          "plural_category": "one",
+          "text": "Equipment"
+        },
+        {
+          "key": "Equipment",
+          "plural_category": "other",
+          "text": "Equipment items"
+        },
+        {
+          "key": "Showroom",
+          "plural_category": "one",
+          "text": "Showroom"
+        },
+        {
+          "key": "Showroom",
+          "plural_category": "other",
+          "text": "Showrooms"
+        },
+        {
+          "key": "Search listing",
+          "plural_category": "one",
+          "text": "Search listing"
+        },
+        {
+          "key": "Search listing",
+          "plural_category": "other",
+          "text": "Search listings"
+        },
+        {
+          "key": "Dimensions",
+          "plural_category": "one",
+          "text": "Dimensions"
+        },
+        {
+          "key": "Dimensions",
+          "plural_category": "other",
+          "text": "Dimensions"
+        }
+      ]
+    },
+    {
+      "language": "pl",
+      "entries": [
+        {
+          "key": "Vehicle",
+          "plural_category": "one",
+          "text": "Pojazd"
+        },
+        {
+          "key": "Vehicle",
+          "plural_category": "few",
+          "text": "Pojazdy"
+        },
+        {
+          "key": "Vehicle",
+          "plural_category": "many",
+          "text": "Pojazdów"
+        },
+        {
+          "key": "Vehicle",
+          "plural_category": "other",
+          "text": "Pojazdu"
+        },
+        {
+          "key": "Brand",
+          "plural_category": "one",
+          "text": "Marka"
+        },
+        {
+          "key": "Brand",
+          "plural_category": "few",
+          "text": "Marki"
+        },
+        {
+          "key": "Brand",
+          "plural_category": "many",
+          "text": "Marek"
+        },
+        {
+          "key": "Brand",
+          "plural_category": "other",
+          "text": "Marki"
+        },
+        {
+          "key": "Model",
+          "plural_category": "one",
+          "text": "Model"
+        },
+        {
+          "key": "Model",
+          "plural_category": "few",
+          "text": "Modele"
+        },
+        {
+          "key": "Model",
+          "plural_category": "many",
+          "text": "Modeli"
+        },
+        {
+          "key": "Model",
+          "plural_category": "other",
+          "text": "Modelu"
+        },
+        {
+          "key": "Automotive group",
+          "plural_category": "one",
+          "text": "Koncern motoryzacyjny"
+        },
+        {
+          "key": "Automotive group",
+          "plural_category": "few",
+          "text": "Koncerny motoryzacyjne"
+        },
+        {
+          "key": "Automotive group",
+          "plural_category": "many",
+          "text": "Koncernów motoryzacyjnych"
+        },
+        {
+          "key": "Automotive group",
+          "plural_category": "other",
+          "text": "Koncernu motoryzacyjnego"
+        },
+        {
+          "key": "Body style",
+          "plural_category": "one",
+          "text": "Typ nadwozia"
+        },
+        {
+          "key": "Body style",
+          "plural_category": "few",
+          "text": "Typy nadwozia"
+        },
+        {
+          "key": "Body style",
+          "plural_category": "many",
+          "text": "Typów nadwozia"
+        },
+        {
+          "key": "Body style",
+          "plural_category": "other",
+          "text": "Typu nadwozia"
+        },
+        {
+          "key": "Fuel type",
+          "plural_category": "one",
+          "text": "Rodzaj paliwa"
+        },
+        {
+          "key": "Fuel type",
+          "plural_category": "few",
+          "text": "Rodzaje paliwa"
+        },
+        {
+          "key": "Fuel type",
+          "plural_category": "many",
+          "text": "Rodzajów paliwa"
+        },
+        {
+          "key": "Fuel type",
+          "plural_category": "other",
+          "text": "Rodzaju paliwa"
+        },
+        {
+          "key": "Paint colour",
+          "plural_category": "one",
+          "text": "Kolor lakieru"
+        },
+        {
+          "key": "Paint colour",
+          "plural_category": "few",
+          "text": "Kolory lakieru"
+        },
+        {
+          "key": "Paint colour",
+          "plural_category": "many",
+          "text": "Kolorów lakieru"
+        },
+        {
+          "key": "Paint colour",
+          "plural_category": "other",
+          "text": "Koloru lakieru"
+        },
+        {
+          "key": "Equipment",
+          "plural_category": "one",
+          "text": "Wyposażenie"
+        },
+        {
+          "key": "Equipment",
+          "plural_category": "few",
+          "text": "Elementy wyposażenia"
+        },
+        {
+          "key": "Equipment",
+          "plural_category": "many",
+          "text": "Elementów wyposażenia"
+        },
+        {
+          "key": "Equipment",
+          "plural_category": "other",
+          "text": "Elementu wyposażenia"
+        },
+        {
+          "key": "Showroom",
+          "plural_category": "one",
+          "text": "Salon"
+        },
+        {
+          "key": "Showroom",
+          "plural_category": "few",
+          "text": "Salony"
+        },
+        {
+          "key": "Showroom",
+          "plural_category": "many",
+          "text": "Salonów"
+        },
+        {
+          "key": "Showroom",
+          "plural_category": "other",
+          "text": "Salonu"
+        },
+        {
+          "key": "Search listing",
+          "plural_category": "one",
+          "text": "Wpis w wyszukiwarce"
+        },
+        {
+          "key": "Search listing",
+          "plural_category": "few",
+          "text": "Wpisy w wyszukiwarce"
+        },
+        {
+          "key": "Search listing",
+          "plural_category": "many",
+          "text": "Wpisów w wyszukiwarce"
+        },
+        {
+          "key": "Search listing",
+          "plural_category": "other",
+          "text": "Wpisu w wyszukiwarce"
+        },
+        {
+          "key": "Dimensions",
+          "plural_category": "one",
+          "text": "Wymiary"
+        },
+        {
+          "key": "Dimensions",
+          "plural_category": "few",
+          "text": "Wymiary"
+        },
+        {
+          "key": "Dimensions",
+          "plural_category": "many",
+          "text": "Wymiarów"
+        },
+        {
+          "key": "Dimensions",
+          "plural_category": "other",
+          "text": "Wymiarów"
+        },
+        {
+          "key": "Accident-free",
+          "text": "Bezwypadkowy"
+        },
+        {
+          "key": "Address",
+          "text": "Adres"
+        },
+        {
+          "key": "Approved",
+          "context": "listing",
+          "text": "Zatwierdzone"
+        },
+        {
+          "key": "Archived",
+          "context": "sale status",
+          "text": "Zarchiwizowany"
+        },
+        {
+          "key": "Arrived at",
+          "text": "Data przyjęcia"
+        },
+        {
+          "key": "Available",
+          "context": "sale status",
+          "text": "Dostępny"
+        },
+        {
+          "key": "Battery and range",
+          "text": "Bateria i zasięg"
+        },
+        {
+          "key": "Battery capacity (kWh)",
+          "text": "Pojemność baterii (kWh)"
+        },
+        {
+          "key": "Body styles",
+          "text": "Typy nadwozia"
+        },
+        {
+          "key": "Body",
+          "text": "Nadwozie"
+        },
+        {
+          "key": "Boot capacity (l)",
+          "text": "Pojemność bagażnika (l)"
+        },
+        {
+          "key": "Brand colour",
+          "text": "Kolor marki"
+        },
+        {
+          "key": "Brand story",
+          "text": "Historia marki"
+        },
+        {
+          "key": "Brands in this group",
+          "text": "Marki w tym koncernie"
+        },
+        {
+          "key": "Brochure",
+          "text": "Broszura"
+        },
+        {
+          "key": "CO₂ emissions (g/km)",
+          "text": "Emisja CO₂ (g/km)"
+        },
+        {
+          "key": "Category",
+          "text": "Kategoria"
+        },
+        {
+          "key": "City",
+          "text": "Miasto"
+        },
+        {
+          "key": "Closes at",
+          "text": "Zamknięcie"
+        },
+        {
+          "key": "Code",
+          "text": "Kod"
+        },
+        {
+          "key": "Condition",
+          "text": "Stan"
+        },
+        {
+          "key": "Country of origin",
+          "text": "Kraj pochodzenia"
+        },
+        {
+          "key": "Country",
+          "text": "Kraj"
+        },
+        {
+          "key": "Currency",
+          "text": "Waluta"
+        },
+        {
+          "key": "Description",
+          "text": "Opis"
+        },
+        {
+          "key": "Discontinued",
+          "text": "Wycofany z produkcji"
+        },
+        {
+          "key": "Displacement (cm³)",
+          "text": "Pojemność skokowa (cm³)"
+        },
+        {
+          "key": "Documents",
+          "text": "Dokumenty"
+        },
+        {
+          "key": "Doors",
+          "text": "Drzwi"
+        },
+        {
+          "key": "Draft",
+          "context": "listing",
+          "text": "Szkic"
+        },
+        {
+          "key": "Drivetrain",
+          "text": "Napęd"
+        },
+        {
+          "key": "Electric range (km, WLTP)",
+          "text": "Zasięg elektryczny (km, WLTP)"
+        },
+        {
+          "key": "Electrified",
+          "text": "Zelektryfikowany"
+        },
+        {
+          "key": "Email",
+          "text": "E-mail"
+        },
+        {
+          "key": "Engine",
+          "text": "Silnik"
+        },
+        {
+          "key": "Exterior colour",
+          "text": "Kolor nadwozia"
+        },
+        {
+          "key": "Featured",
+          "text": "Wyróżniony"
+        },
+        {
+          "key": "Finish",
+          "text": "Wykończenie"
+        },
+        {
+          "key": "First registration",
+          "text": "Pierwsza rejestracja"
+        },
+        {
+          "key": "Founded",
+          "text": "Rok założenia"
+        },
+        {
+          "key": "Fuel types",
+          "text": "Rodzaje paliwa"
+        },
+        {
+          "key": "Generation",
+          "text": "Generacja"
+        },
+        {
+          "key": "Headquarters",
+          "text": "Siedziba"
+        },
+        {
+          "key": "Height (mm)",
+          "text": "Wysokość (mm)"
+        },
+        {
+          "key": "Illustration",
+          "text": "Ilustracja"
+        },
+        {
+          "key": "In preparation",
+          "context": "sale status",
+          "text": "W przygotowaniu"
+        },
+        {
+          "key": "In review",
+          "context": "listing",
+          "text": "W weryfikacji"
+        },
+        {
+          "key": "Incoming",
+          "context": "sale status",
+          "text": "W drodze"
+        },
+        {
+          "key": "Interior",
+          "text": "Wnętrze"
+        },
+        {
+          "key": "Kerb weight (kg)",
+          "text": "Masa własna (kg)"
+        },
+        {
+          "key": "Launch year",
+          "text": "Rok premiery"
+        },
+        {
+          "key": "Length (mm)",
+          "text": "Długość (mm)"
+        },
+        {
+          "key": "List price",
+          "text": "Cena katalogowa"
+        },
+        {
+          "key": "Listing description",
+          "text": "Opis ogłoszenia"
+        },
+        {
+          "key": "Listing review",
+          "text": "Weryfikacja ogłoszenia"
+        },
+        {
+          "key": "Listing title",
+          "text": "Tytuł ogłoszenia"
+        },
+        {
+          "key": "Main photo",
+          "text": "Zdjęcie główne"
+        },
+        {
+          "key": "Marketing",
+          "text": "Marketing"
+        },
+        {
+          "key": "Meta description",
+          "text": "Opis meta"
+        },
+        {
+          "key": "Meta title",
+          "text": "Tytuł meta"
+        },
+        {
+          "key": "Mileage (km)",
+          "text": "Przebieg (km)"
+        },
+        {
+          "key": "Model description",
+          "text": "Opis modelu"
+        },
+        {
+          "key": "Model year",
+          "text": "Rok modelowy"
+        },
+        {
+          "key": "Models of this brand",
+          "text": "Modele tej marki"
+        },
+        {
+          "key": "Name",
+          "text": "Nazwa"
+        },
+        {
+          "key": "Next inspection due",
+          "text": "Termin przeglądu"
+        },
+        {
+          "key": "On sale",
+          "text": "W promocji"
+        },
+        {
+          "key": "Opens at",
+          "text": "Otwarcie"
+        },
+        {
+          "key": "Overview",
+          "text": "Przegląd"
+        },
+        {
+          "key": "Parent style",
+          "text": "Typ nadrzędny"
+        },
+        {
+          "key": "Phone",
+          "text": "Telefon"
+        },
+        {
+          "key": "Photo",
+          "text": "Zdjęcie"
+        },
+        {
+          "key": "Power (kW)",
+          "text": "Moc (kW)"
+        },
+        {
+          "key": "Powertrain",
+          "text": "Układ napędowy"
+        },
+        {
+          "key": "Previous owners",
+          "text": "Poprzedni właściciele"
+        },
+        {
+          "key": "Price from",
+          "text": "Cena od"
+        },
+        {
+          "key": "Pricing and sale",
+          "text": "Cena i sprzedaż"
+        },
+        {
+          "key": "Registration and documents",
+          "text": "Rejestracja i dokumenty"
+        },
+        {
+          "key": "Registration plate",
+          "text": "Numer rejestracyjny"
+        },
+        {
+          "key": "Reserved until",
+          "text": "Rezerwacja do"
+        },
+        {
+          "key": "Reserved",
+          "context": "sale status",
+          "text": "Zarezerwowany"
+        },
+        {
+          "key": "Sale price",
+          "text": "Cena promocyjna"
+        },
+        {
+          "key": "Sale status",
+          "text": "Status sprzedaży"
+        },
+        {
+          "key": "Sales team",
+          "text": "Zespół sprzedaży"
+        },
+        {
+          "key": "Salesperson",
+          "text": "Sprzedawca"
+        },
+        {
+          "key": "Seats",
+          "text": "Miejsca"
+        },
+        {
+          "key": "Segment",
+          "text": "Segment"
+        },
+        {
+          "key": "Showroom manager",
+          "text": "Kierownik salonu"
+        },
+        {
+          "key": "Sold on",
+          "text": "Data sprzedaży"
+        },
+        {
+          "key": "Sold",
+          "context": "sale status",
+          "text": "Sprzedany"
+        },
+        {
+          "key": "Stock number",
+          "text": "Numer magazynowy"
+        },
+        {
+          "key": "Swatch",
+          "text": "Próbka koloru"
+        },
+        {
+          "key": "Technical data",
+          "text": "Dane techniczne"
+        },
+        {
+          "key": "Transmission",
+          "text": "Skrzynia biegów"
+        },
+        {
+          "key": "VIN",
+          "text": "VIN"
+        },
+        {
+          "key": "Vehicles at this showroom",
+          "text": "Pojazdy w tym salonie"
+        },
+        {
+          "key": "Vehicles of this model",
+          "text": "Pojazdy tego modelu"
+        },
+        {
+          "key": "Vehicles with this body style",
+          "text": "Pojazdy z tym typem nadwozia"
+        },
+        {
+          "key": "Vehicles with this equipment",
+          "text": "Pojazdy z tym wyposażeniem"
+        },
+        {
+          "key": "Vehicles with this fuel type",
+          "text": "Pojazdy z tym rodzajem paliwa"
+        },
+        {
+          "key": "Web headline",
+          "text": "Nagłówek ogłoszenia"
+        },
+        {
+          "key": "Web listing",
+          "text": "Ogłoszenie internetowe"
+        },
+        {
+          "key": "Website",
+          "text": "Strona internetowa"
+        },
+        {
+          "key": "Wheelbase (mm)",
+          "text": "Rozstaw osi (mm)"
+        },
+        {
+          "key": "Width (mm)",
+          "text": "Szerokość (mm)"
+        },
+        {
+          "key": "17-character vehicle identification number.",
+          "text": "17-znakowy numer identyfikacyjny pojazdu."
+        },
+        {
+          "key": "Accent colour used for the brand in printed and web material.",
+          "text": "Kolor akcentu marki w materiałach drukowanych i internetowych."
+        },
+        {
+          "key": "Asking price in the market's currency; markets override the default EUR price.",
+          "text": "Cena ofertowa w walucie rynku; rynki nadpisują domyślną cenę w EUR."
+        },
+        {
+          "key": "Body styles the model is offered in.",
+          "text": "Typy nadwozia, w jakich model jest oferowany."
+        },
+        {
+          "key": "Car make sold by the dealership, such as Škoda or Volvo.",
+          "text": "Marka samochodów sprzedawana przez dealera, np. Škoda lub Volvo."
+        },
+        {
+          "key": "Company that owns one or more car brands, such as Volkswagen Group or Stellantis.",
+          "text": "Firma, do której należy jedna lub więcej marek, np. Volkswagen Group lub Stellantis."
+        },
+        {
+          "key": "Dealership location where vehicles are displayed and sold.",
+          "text": "Lokalizacja dealera, w której pojazdy są wystawiane i sprzedawane."
+        },
+        {
+          "key": "Entry list price of the model in the market's currency.",
+          "text": "Najniższa cena katalogowa modelu w walucie rynku."
+        },
+        {
+          "key": "European car segment.",
+          "text": "Europejski segment samochodów."
+        },
+        {
+          "key": "Exterior dimensions, luggage capacity and weight of a car body.",
+          "text": "Wymiary zewnętrzne, pojemność bagażnika i masa nadwozia."
+        },
+        {
+          "key": "Factory option or feature fitted to a vehicle, such as Heated front seats.",
+          "text": "Fabryczne wyposażenie pojazdu, np. podgrzewane przednie fotele."
+        },
+        {
+          "key": "Hierarchy of car body styles, such as Passenger cars → Estate.",
+          "text": "Hierarchia typów nadwozia, np. Samochody osobowe → Kombi."
+        },
+        {
+          "key": "Individual car in the dealership's stock, identified by its VIN, with its condition, pricing, sale status and web listing.",
+          "text": "Konkretny samochód na stanie dealera, identyfikowany numerem VIN, ze stanem, ceną, statusem sprzedaży i ogłoszeniem."
+        },
+        {
+          "key": "Inspection reports, service history and warranty papers.",
+          "text": "Raporty z przeglądów, historia serwisowa i dokumenty gwarancyjne."
+        },
+        {
+          "key": "Manufacturer generation or platform code, such as Mk8 or G20.",
+          "text": "Generacja lub kod platformy producenta, np. Mk8 lub G20."
+        },
+        {
+          "key": "Manufacturer paint colour of a brand, such as BMW Portimao Blue.",
+          "text": "Fabryczny kolor lakieru marki, np. BMW Portimao Blue."
+        },
+        {
+          "key": "Markdown description of the vehicle, translated per market.",
+          "text": "Opis pojazdu w Markdown, tłumaczony dla każdego rynku."
+        },
+        {
+          "key": "Markdown text shown on brand pages, translated per market.",
+          "text": "Tekst Markdown na stronach marki, tłumaczony dla każdego rynku."
+        },
+        {
+          "key": "Model line of a brand, such as Škoda Octavia, with its body styles, powertrains and dimensions.",
+          "text": "Linia modelowa marki, np. Škoda Octavia, z typami nadwozia, napędami i wymiarami."
+        },
+        {
+          "key": "Person or team responsible for selling this vehicle.",
+          "text": "Osoba lub zespół odpowiedzialny za sprzedaż pojazdu."
+        },
+        {
+          "key": "Powertrain energy source, such as Diesel or Electric.",
+          "text": "Źródło energii napędu, np. diesel lub elektryczny."
+        },
+        {
+          "key": "Powertrain fuel types the model is offered with.",
+          "text": "Rodzaje paliwa, z jakimi model jest oferowany."
+        },
+        {
+          "key": "Promotion shown only in the channel it is written in.",
+          "text": "Promocja widoczna tylko w kanale, w którym ją zapisano."
+        },
+        {
+          "key": "Search engine title and description used by public listings.",
+          "text": "Tytuł i opis dla wyszukiwarek używane w publicznych ogłoszeniach."
+        },
+        {
+          "key": "Snippet shown in search results, at most 160 characters.",
+          "text": "Fragment wyświetlany w wynikach wyszukiwania, najwyżej 160 znaków."
+        },
+        {
+          "key": "The model is no longer ordered from the manufacturer.",
+          "text": "Model nie jest już zamawiany u producenta."
+        },
+        {
+          "key": "The powertrain has a traction battery.",
+          "text": "Napęd ma akumulator trakcyjny."
+        },
+        {
+          "key": "Title shown in search results, at most 70 characters.",
+          "text": "Tytuł wyświetlany w wynikach wyszukiwania, najwyżej 70 znaków."
+        },
+        {
+          "key": "Translated per market context.",
+          "text": "Tłumaczone w kontekście każdego rynku."
+        },
+        {
+          "key": "When the vehicle was delivered to the showroom.",
+          "text": "Kiedy pojazd dotarł do salonu."
+        },
+        {
+          "key": "A hex colour such as #1A2B3C",
+          "text": "Kolor szesnastkowy, np. #1A2B3C"
+        },
+        {
+          "key": "EM, the showroom code and five digits, such as EM-WAW-00042",
+          "text": "EM, kod salonu i pięć cyfr, np. EM-WAW-00042"
+        },
+        {
+          "key": "17 letters and digits, without I, O or Q",
+          "text": "17 liter i cyfr, bez I, O i Q"
+        },
+        {
+          "key": "Three capital letters, such as WAW",
+          "text": "Trzy wielkie litery, np. WAW"
+        },
+        {
+          "key": "An absolute http or https address",
+          "text": "Pełny adres http lub https"
+        },
+        {
+          "key": "A – city car",
+          "text": "A – samochód miejski"
+        },
+        {
+          "key": "B – small car",
+          "text": "B – samochód mały"
+        },
+        {
+          "key": "C – compact",
+          "text": "C – kompakt"
+        },
+        {
+          "key": "D – large family car",
+          "text": "D – rodzinny"
+        },
+        {
+          "key": "E – executive",
+          "text": "E – wyższa klasa"
+        },
+        {
+          "key": "F – luxury",
+          "text": "F – luksusowy"
+        },
+        {
+          "key": "J – SUV",
+          "text": "J – SUV"
+        },
+        {
+          "key": "M – MPV",
+          "text": "M – minivan"
+        },
+        {
+          "key": "Czechia",
+          "text": "Czechy"
+        },
+        {
+          "key": "Germany",
+          "text": "Niemcy"
+        },
+        {
+          "key": "France",
+          "text": "Francja"
+        },
+        {
+          "key": "Italy",
+          "text": "Włochy"
+        },
+        {
+          "key": "Romania",
+          "text": "Rumunia"
+        },
+        {
+          "key": "Sweden",
+          "text": "Szwecja"
+        },
+        {
+          "key": "Poland",
+          "text": "Polska"
+        },
+        {
+          "key": "Euro (EUR)",
+          "text": "Euro (EUR)"
+        },
+        {
+          "key": "Polish złoty (PLN)",
+          "text": "Złoty polski (PLN)"
+        },
+        {
+          "key": "Comfort",
+          "text": "Komfort"
+        },
+        {
+          "key": "Safety and assistance",
+          "text": "Bezpieczeństwo i asystenci"
+        },
+        {
+          "key": "Infotainment",
+          "text": "Multimedia"
+        },
+        {
+          "key": "Exterior",
+          "text": "Nadwozie i wygląd"
+        },
+        {
+          "key": "Performance",
+          "text": "Osiągi"
+        },
+        {
+          "key": "Front-wheel drive",
+          "text": "Napęd na przednie koła"
+        },
+        {
+          "key": "Rear-wheel drive",
+          "text": "Napęd na tylne koła"
+        },
+        {
+          "key": "All-wheel drive",
+          "text": "Napęd na cztery koła"
+        },
+        {
+          "key": "Manual",
+          "text": "Manualna"
+        },
+        {
+          "key": "Automatic",
+          "text": "Automatyczna"
+        },
+        {
+          "key": "New",
+          "text": "Nowy"
+        },
+        {
+          "key": "Demonstrator",
+          "text": "Demonstracyjny"
+        },
+        {
+          "key": "Used",
+          "text": "Używany"
+        },
+        {
+          "key": "Certified pre-owned",
+          "text": "Używany z certyfikatem"
+        },
+        {
+          "key": "Solid",
+          "text": "Niemetalizowany"
+        },
+        {
+          "key": "Metallic",
+          "text": "Metalik"
+        },
+        {
+          "key": "Pearl effect",
+          "text": "Perłowy"
+        },
+        {
+          "key": "Matte",
+          "text": "Matowy"
+        }
+      ]
+    }
+  ]
+}

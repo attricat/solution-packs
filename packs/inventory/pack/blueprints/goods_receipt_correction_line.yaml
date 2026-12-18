@@ -1,0 +1,138 @@
+format_version: 1
+code: goods_receipt_correction_line
+name: "{{Goods receipt correction line}}"
+description: "{{Changes one line of a goods receipt: a positive quantity change adds stock, a negative one takes it back, and a price replaces the line's price. Posting the correction applies it.}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["document", "corrected_line", "item"],
+    "x-attricat-checks": [
+      {
+        "code": "conversion-of-item",
+        "message": "{{The unit conversion must belong to the selected item}}",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "conversion",
+          "predicate": {"type": "compare", "attribute_code": "item", "op": "eq", "subject_attribute_code": "item"}
+        }
+      },
+      {
+        "code": "conversion-of-corrected-line",
+        "message": "{{The unit conversion must be the corrected line's}}",
+        "predicate": {"type": "any_of", "predicates": [
+          {"type": "all_of", "predicates": [
+            {"type": "required", "attribute_code": "conversion"},
+            {"type": "linked", "relationship_code": "corrected_line", "quantifier": "any",
+             "predicate": {"type": "required", "attribute_code": "conversion"}},
+            {"type": "linked", "relationship_code": "corrected_line",
+             "predicate": {"type": "compare", "attribute_code": "conversion", "op": "eq", "subject_attribute_code": "conversion"}}
+          ]},
+          {"type": "all_of", "predicates": [
+            {"type": "linked", "relationship_code": "conversion", "quantifier": "none",
+             "predicate": {"type": "required", "attribute_code": "factor"}},
+            {"type": "linked", "relationship_code": "corrected_line", "quantifier": "none",
+             "predicate": {"type": "required", "attribute_code": "conversion"}}
+          ]}
+        ]}
+      },
+      {
+        "code": "item-of-corrected-line",
+        "message": "{{The item must be the corrected line's item}}",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "corrected_line",
+          "predicate": {"type": "compare", "attribute_code": "item", "op": "eq", "subject_attribute_code": "item"}
+        }
+      }
+    ]
+  }
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [document.number, quantity_change]
+  detail:
+    type: stack
+    extensions: [attricat-stock-valuation/recalculate-valuation]
+  table:
+    type: table
+    columns:
+      - {field: document.number}
+      - {field: document.status}
+      - {field: corrected_line}
+      - {field: item}
+      - {field: quantity_change, suffix: [conversion.unit.code, item.base_unit.code]}
+      - {field: conversion}
+      - {field: unit_price_net}
+      - {field: base_quantity_change, suffix: [item.base_unit.code]}
+      - {field: unit_cost}
+      - {field: value}
+
+includes:
+  - alias: line
+    key: blueprints/stock_line
+
+attributes:
+  - code: document
+    name: "{{Document}}"
+    value_type: relationship
+    target_blueprint: blueprints/goods_receipt_correction
+    cardinality: one
+    context_editable: default
+
+  - code: corrected_line
+    name: "{{Corrected line}}"
+    value_type: relationship
+    target_blueprint: blueprints/goods_receipt_line
+    cardinality: one
+    context_editable: default
+    target_scope: {attribute: item, equals: item}
+
+  - code: item
+    from: line.item
+
+  - code: quantity_change
+    name: "{{Quantity change}}"
+    description: "{{How much the received quantity changes, in the corrected line's unit: positive for more, negative for less, empty when only the price changes.}}"
+    value_type: number
+    context_editable: default
+
+  - code: conversion
+    from: line.conversion
+
+  - code: unit_price_net
+    name: "{{Corrected unit price (net)}}"
+    description: "{{The corrected net price per unit of the corrected line's quantity. Leave empty to keep the price.}}"
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "minimum": 0}'
+
+  - code: base_quantity_change
+    name: "{{Change in base units}}"
+    value_type: number
+
+  - code: stock_item
+    from: line.stock_item
+
+  - code: unit_cost
+    from: line.unit_cost
+
+  - code: value
+    from: line.value
+
+movements:
+  - code: stock
+    direction: in
+    quantity: quantity_change
+    signed: true
+    factor: {relationship: conversion, attribute: factor}
+    result: base_quantity_change
+    target:
+      relationship: stock_item
+      blueprint: blueprints/stock_item
+      balance: quantity
+      key: item
+      values: {item: item}
+      create_missing: false
+    apply_on: [{relationship: document, attribute: status, to: posted}]

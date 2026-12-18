@@ -1,0 +1,143 @@
+{
+  "pack_id": "attricat.dam",
+  "pack_version": "0.1.0",
+  "archive_sha256": "42ac7c7ad6657ffec4113cf3ae9ac7c185dcd8b90eff99ab02578bcb6c7ba9fa",
+  "plan_id": "f97c99c2-2249-4547-8c73-ad4e1ad9ae43",
+  "application_id": "e1ecd2ea-a692-405d-af33-72cb855c5e7c",
+  "application_state": "completed",
+  "offline_tests": 24,
+  "host": {
+    "business": {
+      "pack": "attricat.dam",
+      "archive_sha256": "42ac7c7ad6657ffec4113cf3ae9ac7c185dcd8b90eff99ab02578bcb6c7ba9fa",
+      "passed": 11,
+      "tests": [
+        "standalone installation creates five native models and twelve marked draft samples",
+        "nonblank fields, enums, typed links, inclusive date order and perpetual shape reject bad data",
+        "status skipping, missing and stale preconditions fail without partial writes",
+        "license review requires file evidence, terms, review date and publication permission",
+        "reviewed current, future and historical license terms are content-bound and locked",
+        "asset approval requires reviewed linked evidence, acknowledged changes and an independent reviewer",
+        "rendition registration uses existing Core media and an approved source, with content locks",
+        "metadata and collection discovery expose records for a human recorded-use assessment",
+        "authorized license correction asynchronously voids direct asset approval without cascading renditions",
+        "expiry, future and missing-evidence rules produce live findings rather than rewriting status",
+        "revoked terms invalidate affected assets and cannot be silently restored or edited"
+      ]
+    },
+    "alternate_paths": {
+      "pack": "attricat.dam",
+      "archive_sha256": "42ac7c7ad6657ffec4113cf3ae9ac7c185dcd8b90eff99ab02578bcb6c7ba9fa",
+      "passed": 5,
+      "tests": [
+        "value appends and history restores cannot bypass approved content locks",
+        "initial state gates and alternate-path date comparisons remain enforced",
+        "rights facts cannot acquire non-default contextual overrides",
+        "direct review workflow handles value appends, history restoration and relationship changes",
+        "migration cannot use a relaxed target revision to rewrite source-locked license content"
+      ]
+    },
+    "permissions": {
+      "pack": "attricat.dam",
+      "archive_sha256": "42ac7c7ad6657ffec4113cf3ae9ac7c185dcd8b90eff99ab02578bcb6c7ba9fa",
+      "passed": 2,
+      "tests": [
+        "write-only actor cannot read records, related labels, search or evidence files",
+        "ordinary reader sees permitted records but cannot mutate or administer packs"
+      ]
+    }
+  },
+  "installation_groups": [
+    "no-sample install, original-plan retry and unrelated navigation preservation",
+    "existing-code collisions block without overwrite",
+    "exact reuse and preservation of workspace-authored lexicon entries",
+    "incompatible explicit map blocks",
+    "interrupted-request original-plan recovery",
+    "concurrent application converges without duplicate resources",
+    "stale plan refuses an unreviewed existing target",
+    "all publication/navigation post-apply checks",
+    "the same release and exact blueprint mappings cannot reserve duplicate samples in a new plan",
+    "original sample plan retries preserve identities and subsequent business edits"
+  ],
+  "setup_checks": {
+    "passed": 10,
+    "failed": 0
+  },
+  "lexicon": {
+    "reference_count": 236,
+    "languages": [
+      {
+        "language": "en",
+        "translated_count": 236,
+        "untranslated": [],
+        "missing_plural_categories": []
+      }
+    ],
+    "orphaned": []
+  },
+  "browser": [
+    {
+      "slug": "dam-review",
+      "mode": "light",
+      "title": "Record 95b17b3a · Attricat",
+      "errors": []
+    },
+    {
+      "slug": "dam-review",
+      "mode": "dark",
+      "title": "Record 95b17b3a · Attricat",
+      "errors": []
+    },
+    {
+      "slug": "dam-license",
+      "mode": "light",
+      "title": "Record c2d84ae6 · Attricat",
+      "errors": []
+    },
+    {
+      "slug": "dam-license",
+      "mode": "dark",
+      "title": "Record c2d84ae6 · Attricat",
+      "errors": []
+    },
+    {
+      "slug": "dam-rendition",
+      "mode": "light",
+      "title": "Record 61a4fe4a · Attricat",
+      "errors": []
+    },
+    {
+      "slug": "dam-rendition",
+      "mode": "dark",
+      "title": "Record 61a4fe4a · Attricat",
+      "errors": []
+    }
+  ],
+  "queues": [
+    {
+      "key": "pending",
+      "count": 4,
+      "errors": []
+    },
+    {
+      "key": "approved",
+      "count": 1,
+      "errors": []
+    },
+    {
+      "key": "dated-licenses",
+      "count": 7,
+      "errors": []
+    },
+    {
+      "key": "revoked",
+      "count": 1,
+      "errors": []
+    }
+  ],
+  "notes": [
+    "Native UI uses existing workspace contexts; DAM provisions none.",
+    "Fault-injection probe has a distinct sample identity; see recovery.json.",
+    "No immutable release published; no production apply."
+  ]
+}

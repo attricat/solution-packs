@@ -1,0 +1,240 @@
+{
+  "format_version": 1,
+  "kind": "lexicon",
+  "languages": [
+    {
+      "language": "en",
+      "entries": [
+        {
+          "key": "Title",
+          "text": "Title"
+        },
+        {
+          "key": "Description",
+          "text": "Description"
+        },
+        {
+          "key": "Keywords",
+          "text": "Keywords"
+        },
+        {
+          "key": "Media Kind",
+          "text": "Media Kind"
+        },
+        {
+          "key": "Original file",
+          "text": "Original file"
+        },
+        {
+          "key": "Collections",
+          "context": "dam",
+          "text": "Collections"
+        },
+        {
+          "key": "Licenses",
+          "text": "Licenses"
+        },
+        {
+          "key": "Review Notes",
+          "text": "Review Notes"
+        },
+        {
+          "key": "Review Date",
+          "text": "Review Date"
+        },
+        {
+          "key": "Review required",
+          "text": "Review required"
+        },
+        {
+          "key": "Approval State",
+          "text": "Approval State"
+        },
+        {
+          "key": "Draft",
+          "context": "status",
+          "text": "Draft"
+        },
+        {
+          "key": "Pending Review",
+          "context": "status",
+          "text": "Pending Review"
+        },
+        {
+          "key": "Approved",
+          "context": "status",
+          "text": "Approved"
+        },
+        {
+          "key": "Rejected",
+          "context": "status",
+          "text": "Rejected"
+        },
+        {
+          "key": "Retired",
+          "context": "status",
+          "text": "Retired"
+        },
+        {
+          "key": "Renditions",
+          "text": "Renditions"
+        },
+        {
+          "key": "Name",
+          "text": "Name"
+        },
+        {
+          "key": "Purpose",
+          "text": "Purpose"
+        },
+        {
+          "key": "Assets",
+          "text": "Assets"
+        },
+        {
+          "key": "Rights Holder",
+          "text": "Rights Holder"
+        },
+        {
+          "key": "Evidence Summary",
+          "text": "Evidence Summary"
+        },
+        {
+          "key": "Evidence files",
+          "text": "Evidence files"
+        },
+        {
+          "key": "Valid From",
+          "text": "Valid From"
+        },
+        {
+          "key": "Valid Until",
+          "text": "Valid Until"
+        },
+        {
+          "key": "Perpetual",
+          "text": "Perpetual"
+        },
+        {
+          "key": "Allow web",
+          "text": "Allow web"
+        },
+        {
+          "key": "Allow print",
+          "text": "Allow print"
+        },
+        {
+          "key": "Allow social",
+          "text": "Allow social"
+        },
+        {
+          "key": "Attribution",
+          "text": "Attribution"
+        },
+        {
+          "key": "Territory",
+          "text": "Territory"
+        },
+        {
+          "key": "Restrictions",
+          "text": "Restrictions"
+        },
+        {
+          "key": "License State",
+          "text": "License State"
+        },
+        {
+          "key": "Reviewed",
+          "context": "status",
+          "text": "Reviewed"
+        },
+        {
+          "key": "Revoked",
+          "context": "status",
+          "text": "Revoked"
+        },
+        {
+          "key": "Holder Kind",
+          "text": "Holder Kind"
+        },
+        {
+          "key": "Notes",
+          "text": "Notes"
+        },
+        {
+          "key": "Source Asset",
+          "text": "Source Asset"
+        },
+        {
+          "key": "Rendition file",
+          "text": "Rendition file"
+        },
+        {
+          "key": "Technical Notes",
+          "text": "Technical Notes"
+        },
+        {
+          "key": "Registration State",
+          "text": "Registration State"
+        },
+        {
+          "key": "Ready",
+          "context": "status",
+          "text": "Ready"
+        },
+        {
+          "key": "Digital asset",
+          "plural_category": "one",
+          "text": "Digital asset"
+        },
+        {
+          "key": "Digital asset",
+          "plural_category": "other",
+          "text": "Digital assets"
+        },
+        {
+          "key": "License",
+          "plural_category": "one",
+          "text": "License"
+        },
+        {
+          "key": "License",
+          "plural_category": "other",
+          "text": "Licenses"
+        },
+        {
+          "key": "Rights holder",
+          "plural_category": "one",
+          "text": "Rights holder"
+        },
+        {
+          "key": "Rights holder",
+          "plural_category": "other",
+          "text": "Rights holders"
+        },
+        {
+          "key": "Rendition",
+          "plural_category": "one",
+          "text": "Rendition"
+        },
+        {
+          "key": "Rendition",
+          "plural_category": "other",
+          "text": "Renditions"
+        },
+        {
+          "key": "Collection",
+          "context": "dam",
+          "plural_category": "one",
+          "text": "Collection"
+        },
+        {
+          "key": "Collection",
+          "context": "dam",
+          "plural_category": "other",
+          "text": "Collections"
+        }
+      ]
+    }
+  ]
+}

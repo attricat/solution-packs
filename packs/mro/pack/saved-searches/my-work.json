@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "My maintenance work and team assignments",
+  "state": {
+    "blueprint": "blueprints/work-order",
+    "attributeFilters": [
+      {
+        "field": "assignee",
+        "operator": "eq",
+        "value": "@me"
+      }
+    ]
+  }
+}

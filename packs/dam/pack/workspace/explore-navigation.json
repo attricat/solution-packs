@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "kind": "explore_navigation",
+  "entries": [
+    {
+      "blueprint": "blueprints/digital_asset",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/collection",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/license",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/rights_holder",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/rendition",
+      "visible_to_role_codes": []
+    }
+  ]
+}

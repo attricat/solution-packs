@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Missing selected environmental evidence",
+  "state": {
+    "blueprint": "blueprints/material-assessment",
+    "attributeFilters": [
+      {
+        "field": "evidence_finding",
+        "operator": "eq",
+        "value": "missing"
+      }
+    ]
+  }
+}

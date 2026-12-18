@@ -1,0 +1,106 @@
+format_version: 2
+code: review-license-changes
+name: Flag direct assets after recorded license changes
+enabled: true
+
+triggers:
+  - event_type: record.created.v1
+    attributes:
+      - name
+      - rights_holder
+      - evidence_summary
+      - valid_from
+      - valid_until
+      - perpetual
+      - allow_web
+      - allow_print
+      - allow_social
+      - attribution
+      - territory
+      - restrictions
+      - review_notes
+      - review_date
+      - license_state
+
+  - event_type: record.updated.v1
+    attributes:
+      - name
+      - rights_holder
+      - evidence_summary
+      - valid_from
+      - valid_until
+      - perpetual
+      - allow_web
+      - allow_print
+      - allow_social
+      - attribution
+      - territory
+      - restrictions
+      - review_notes
+      - review_date
+      - license_state
+
+  - event_type: attribute_value.changed.v1
+    attributes:
+      - name
+      - rights_holder
+      - evidence_summary
+      - valid_from
+      - valid_until
+      - perpetual
+      - allow_web
+      - allow_print
+      - allow_social
+      - attribution
+      - territory
+      - restrictions
+      - review_notes
+      - review_date
+      - license_state
+
+  - event_type: attribute_value.restored.v1
+    attributes:
+      - name
+      - rights_holder
+      - evidence_summary
+      - valid_from
+      - valid_until
+      - perpetual
+      - allow_web
+      - allow_print
+      - allow_social
+      - attribution
+      - territory
+      - restrictions
+      - review_notes
+      - review_date
+      - license_state
+
+  - event_type: relationship.changed.v1
+    attributes:
+      - name
+      - rights_holder
+      - evidence_summary
+      - valid_from
+      - valid_until
+      - perpetual
+      - allow_web
+      - allow_print
+      - allow_social
+      - attribution
+      - territory
+      - restrictions
+      - review_notes
+      - review_date
+      - license_state
+
+  - event_type: record.migrated.v1
+
+actions:
+  - type: referencing_records_update
+    relationship_attribute: dam_licenses
+    max_targets: 100
+    actions:
+      - type: attribute_write
+        attribute_code: dam_review_required
+        fixed: true

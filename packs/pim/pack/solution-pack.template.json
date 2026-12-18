@@ -1,0 +1,266 @@
+{
+  "manifest_version": 1,
+  "id": "attricat.pim",
+  "name": "Product Information Management",
+  "version": "0.1.0",
+  "description": "Localized product enrichment, channel readiness and versioned validated export.",
+  "attricat": {
+    "host_api": ">=1.0.0, <2.0.0"
+  },
+  "documentation": {
+    "readme": {
+      "path": "README.md"
+    },
+    "release_notes": {
+      "path": "RELEASE_NOTES.md"
+    },
+    "setup_checklist": {
+      "path": "setup/checklist.json"
+    }
+  },
+  "checks": {
+    "path": "checks/checks.json"
+  },
+  "resources": {
+    "blueprints": [
+      {
+        "key": "blueprints/product",
+        "path": "blueprints/product.yaml",
+        "required": true,
+        "reuse": {
+          "prerequisite": "prerequisites/plm",
+          "blueprint": "blueprints/product"
+        }
+      },
+      {
+        "key": "blueprints/product_information",
+        "path": "blueprints/product_information.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/variant",
+        "path": "blueprints/variant.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/brand",
+        "path": "blueprints/brand.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/category",
+        "path": "blueprints/category.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/channel",
+        "path": "blueprints/channel.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/market",
+        "path": "blueprints/market.yaml",
+        "required": true
+      }
+    ],
+    "workspace_settings": [
+      {
+        "key": "workspace/explore-navigation",
+        "path": "workspace/explore-navigation.json",
+        "required": true
+      },
+      {
+        "key": "workspace/lexicon",
+        "path": "workspace/lexicon.json",
+        "required": true
+      }
+    ],
+    "rules": [
+      {
+        "key": "rules/web_en-product-title",
+        "path": "rules/web_en-product-title.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/web_en-product-description",
+        "path": "rules/web_en-product-description.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/web_en-product-reviewed",
+        "path": "rules/web_en-product-reviewed.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/web_en-product-category",
+        "path": "rules/web_en-product-category.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/web_en-product-variants",
+        "path": "rules/web_en-product-variants.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/web_en-product-variant-profiles",
+        "path": "rules/web_en-product-variant-profiles.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/web_en-product-apparel-variants",
+        "path": "rules/web_en-product-apparel-variants.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/web_en-product-drinkware-variants",
+        "path": "rules/web_en-product-drinkware-variants.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/web_en-variant-color",
+        "path": "rules/web_en-variant-color.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/web_en-variant-apparel",
+        "path": "rules/web_en-variant-apparel.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/web_en-variant-drinkware",
+        "path": "rules/web_en-variant-drinkware.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/web_en-variant-parent-reviewed",
+        "path": "rules/web_en-variant-parent-reviewed.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/web_en-variant-parent-content",
+        "path": "rules/web_en-variant-parent-content.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/catalog_fr-product-title",
+        "path": "rules/catalog_fr-product-title.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/catalog_fr-product-description",
+        "path": "rules/catalog_fr-product-description.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/catalog_fr-product-reviewed",
+        "path": "rules/catalog_fr-product-reviewed.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/catalog_fr-product-category",
+        "path": "rules/catalog_fr-product-category.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/catalog_fr-product-variants",
+        "path": "rules/catalog_fr-product-variants.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/catalog_fr-product-variant-profiles",
+        "path": "rules/catalog_fr-product-variant-profiles.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/catalog_fr-product-apparel-variants",
+        "path": "rules/catalog_fr-product-apparel-variants.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/catalog_fr-product-drinkware-variants",
+        "path": "rules/catalog_fr-product-drinkware-variants.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/catalog_fr-variant-color",
+        "path": "rules/catalog_fr-variant-color.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/catalog_fr-variant-apparel",
+        "path": "rules/catalog_fr-variant-apparel.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/catalog_fr-variant-drinkware",
+        "path": "rules/catalog_fr-variant-drinkware.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/catalog_fr-variant-parent-reviewed",
+        "path": "rules/catalog_fr-variant-parent-reviewed.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/catalog_fr-variant-parent-content",
+        "path": "rules/catalog_fr-variant-parent-content.yaml",
+        "required": true
+      }
+    ],
+    "saved_searches": [
+      {
+        "key": "saved-searches/web_en-draft",
+        "path": "saved-searches/web_en-draft.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/web_en-enriching",
+        "path": "saved-searches/web_en-enriching.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/web_en-reviewed",
+        "path": "saved-searches/web_en-reviewed.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/catalog_fr-draft",
+        "path": "saved-searches/catalog_fr-draft.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/catalog_fr-enriching",
+        "path": "saved-searches/catalog_fr-enriching.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/catalog_fr-reviewed",
+        "path": "saved-searches/catalog_fr-reviewed.json",
+        "required": true
+      }
+    ],
+    "contexts": [
+      {
+        "key": "contexts/web_en",
+        "path": "contexts/web_en.json",
+        "required": true
+      },
+      {
+        "key": "contexts/catalog_fr",
+        "path": "contexts/catalog_fr.json",
+        "required": true
+      }
+    ],
+    "sample_data": {
+      "key": "sample-data/default",
+      "path": "sample-data/sample-data.json"
+    }
+  },
+  "prerequisites": [
+    {
+      "key": "prerequisites/plm",
+      "id": "attricat.plm",
+      "version": ">=0.1.0, <0.2.0"
+    }
+  ]
+}

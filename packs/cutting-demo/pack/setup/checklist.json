@@ -1,0 +1,23 @@
+{
+  "format_version": 1,
+  "items": [
+    {
+      "key": "checklist/orders",
+      "title": "Sprawdź zamówienia",
+      "markdown": "Upewnij się, że schemat zamówień klienta jest opublikowany.",
+      "check": "checks/orders-published"
+    },
+    {
+      "key": "checklist/machines",
+      "title": "Uzupełnij ustawienia maszyn",
+      "markdown": "Wpisz szerokość rzazu i obcięcie krawędzi każdej piły; planer cięcia bierze je z maszyny.",
+      "check": "checks/machines-published"
+    },
+    {
+      "key": "checklist/production",
+      "title": "Sprawdź zlecenia produkcyjne",
+      "markdown": "Planer cięcia tworzy zlecenia produkcyjne z zaakceptowanego planu.",
+      "check": "checks/production-published"
+    }
+  ]
+}

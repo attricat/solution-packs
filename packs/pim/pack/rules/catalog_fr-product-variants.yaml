@@ -1,0 +1,19 @@
+format_version: 1
+code: catalog_fr-product-variants
+name: "Catalogue France: Product has at least one variant"
+blueprint: blueprints/product_information
+context: contexts/catalog_fr
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: referenced_by
+  blueprint_code: variant
+  relationship_code: product
+  min: 1

@@ -1,0 +1,26 @@
+{
+  "kind": "genuine staged-file storage failure and same-application recovery",
+  "qualified_archive_sha256": "e86f0944db12c054838d75008db3b17be8719866082072f5c5f9c44a6e5739d7",
+  "fault_fixture_archive_sha256": "0e65e05d964dc01c00a8c655db33d7e873a51d5b26da4fbdebbec29d541fac3e",
+  "fixture_difference": "One fictional Document title changed to Sample Pump Guard Recovery Fixture; all definitions and sample files unchanged.",
+  "fault": {
+    "status": 503,
+    "code": "storage_unavailable",
+    "application_state": "running",
+    "completed_steps": 22,
+    "total_steps": 28
+  },
+  "resumed": {
+    "application_id": "f3df199c-3c58-4b97-acdd-c1d0d4d29882",
+    "state": "completed",
+    "completed_steps": 28,
+    "prior_steps_unchanged": 22,
+    "prior_sample_record_timestamps_unchanged": 1
+  },
+  "runtime": {
+    "version": "0.1.0",
+    "branch": "main",
+    "commit": "45cb18a306756bcbc666f3b2f6917e6201e67907"
+  },
+  "cleanup": "Fault removed; normal direct-storage API configuration restored; owned proxy stopped; probe rule copies disabled."
+}

@@ -1,0 +1,13 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Stock levels",
+  "description": "Every stock item, lowest stock first",
+  "state": {
+    "blueprint": "blueprints/stock_item",
+    "sort": {
+      "field": "quantity",
+      "direction": "asc"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+format_version: 1
+code: product
+name: Wyrób
+kind: record
+record_schema: '{"type": "object", "required": ["name", "code", "spec"]}'
+views:
+  dropdown_option: {type: dropdown_option, fields: [name, code]}
+  table:
+    type: table
+    columns: [{field: name}, {field: code}, {field: spec.section}, {field: spec.length_mm}, {field: spec.grade.code}]
+unique_keys:
+  - {code: code, attributes: [code]}
+attributes:
+  - code: name
+    name: Nazwa
+    value_type: string
+  - code: code
+    name: Kod
+    value_type: string
+  - code: spec
+    name: Specyfikacja
+    value_type: relationship
+    target_blueprint: blueprints/profile
+    cardinality: one

@@ -1,0 +1,17 @@
+format_version: 1
+code: web_en-product-description
+name: "Web US: Product needs localized description"
+blueprint: blueprints/product_information
+context: contexts/web_en
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: required
+  attribute_code: description

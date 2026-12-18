@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "items": [
+    {"key":"checklist/published","title":"Confirm published shared and local blueprints","markdown":"Review the exact PLM and Parts prerequisite mappings and native Explore navigation.","check":"checks/supplier-published"},
+    {"key":"checklist/retention","title":"Review evidence retention policy","markdown":"Active evidence locks supporting files and applies a 365-day hold. Confirm that this illustrative period fits your workspace policy before activating evidence."},
+    {"key":"checklist/scope","title":"Review one requirement and scope per evidence assertion","markdown":"Use separate evidence assertions for different requirements or facilities, even when they share a supporting document. Missing obligations require explicit assessment records."},
+    {"key":"checklist/reviewers","title":"Assign reviewers and publication permissions","markdown":"Assign actual members or teams. Finalization requires publication permission and an actor independent of submission."},
+    {"key":"checklist/automation","title":"Review bounded re-review and hourly findings","markdown":"The enabled workflow processes direct references in separate target transactions, up to 100 per relationship. Inspect failures; manually assess unlinked or deleted evidence. Scheduled findings do not rewrite historical outcomes."},
+    {"key":"checklist/samples","title":"Keep fictional demonstration data isolated","markdown":"Samples and a harmless text attachment are opt-in. The fixed 2026–2027 validity interval is illustrative; review the host clock before trying activation. Samples trigger normal audit and automation."}
+  ]
+}

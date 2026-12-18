@@ -1,0 +1,117 @@
+{
+  "format_version": 1,
+  "checks": [
+    {
+      "key": "checks/manufacturer-published",
+      "title": "manufacturer is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/manufacturer"
+      }
+    },
+    {
+      "key": "checks/manufacturer-navigation",
+      "title": "manufacturer appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/manufacturer"
+      }
+    },
+    {
+      "key": "checks/part-published",
+      "title": "part is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/part"
+      }
+    },
+    {
+      "key": "checks/part-navigation",
+      "title": "part appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/part"
+      }
+    },
+    {
+      "key": "checks/part_specification-published",
+      "title": "part_specification is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/part_specification"
+      }
+    },
+    {
+      "key": "checks/part_specification-navigation",
+      "title": "part_specification appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/part_specification"
+      }
+    },
+    {
+      "key": "checks/equipment_model-published",
+      "title": "equipment_model is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/equipment_model"
+      }
+    },
+    {
+      "key": "checks/equipment_model-navigation",
+      "title": "equipment_model appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/equipment_model"
+      }
+    },
+    {
+      "key": "checks/application-published",
+      "title": "application is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/application"
+      }
+    },
+    {
+      "key": "checks/application-navigation",
+      "title": "application appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/application"
+      }
+    },
+    {
+      "key": "checks/fitment-published",
+      "title": "fitment is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/fitment"
+      }
+    },
+    {
+      "key": "checks/fitment-navigation",
+      "title": "fitment appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/fitment"
+      }
+    },
+    {
+      "key": "checks/substitute-published",
+      "title": "substitute is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/substitute"
+      }
+    },
+    {
+      "key": "checks/substitute-navigation",
+      "title": "substitute appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/substitute"
+      }
+    }
+  ]
+}

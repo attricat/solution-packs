@@ -1,0 +1,91 @@
+format_version: 1
+code: body_type
+name: "{{Body style}}"
+description: "{{Hierarchy of car body styles, such as Passenger cars → Estate.}}"
+kind: record
+record_schema: '{"type": "object", "required": ["name", "code"]}'
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    description: "{{Translated per market context.}}"
+    value_type: string
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 80}'
+
+  - code: code
+    name: "{{Code}}"
+    value_type: string
+    context_editable: default
+    readonly: true
+    value_schema: '{"type": "string", "pattern": "^[a-z_]+$"}'
+
+  - code: parent
+    name: "{{Parent style}}"
+    value_type: relationship
+    target_blueprint: blueprints/body_type
+    tree: true
+    context_editable: default
+
+  - code: image
+    name: "{{Illustration}}"
+    value_type: file
+    allowed_mime_groups: [image]
+    allowed_extensions: [jpg, jpeg, png, webp]
+    max_bytes: 5242880
+    purposes: [product_image]
+    image_only: true
+
+  - code: description
+    name: "{{Description}}"
+    value_type: string
+
+unique_keys:
+  - code: code
+    attributes: [code]
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: stack
+        component:
+          id: attricat.record_heading
+          version: 1
+        children:
+          - type: field
+            field: name
+          - type: field
+            field: code
+      - type: field
+        field: image
+      - type: field
+        field: description
+      - type: relationship_list
+        field: parent
+        component:
+          id: attricat.relationship_hierarchy
+          version: 1
+          props:
+            parent_field: parent
+      - type: incoming_relationship_list
+        label: "{{Vehicles with this body style}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/vehicle
+            field: body_type
+        component:
+          id: attricat.incoming_relationship_list_display
+          version: 1
+  table:
+    type: table
+    columns:
+      - field: image
+        label: "{{Illustration}}"
+        renderer:
+          id: attricat.table_image
+          version: 1
+      - field: name
+      - field: code

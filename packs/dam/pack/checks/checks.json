@@ -1,0 +1,85 @@
+{
+  "format_version": 1,
+  "checks": [
+    {
+      "key": "checks/digital_asset-published",
+      "title": "digital_asset is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/digital_asset"
+      }
+    },
+    {
+      "key": "checks/digital_asset-navigation",
+      "title": "digital_asset appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/digital_asset"
+      }
+    },
+    {
+      "key": "checks/collection-published",
+      "title": "collection is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/collection"
+      }
+    },
+    {
+      "key": "checks/collection-navigation",
+      "title": "collection appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/collection"
+      }
+    },
+    {
+      "key": "checks/license-published",
+      "title": "license is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/license"
+      }
+    },
+    {
+      "key": "checks/license-navigation",
+      "title": "license appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/license"
+      }
+    },
+    {
+      "key": "checks/rights_holder-published",
+      "title": "rights_holder is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/rights_holder"
+      }
+    },
+    {
+      "key": "checks/rights_holder-navigation",
+      "title": "rights_holder appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/rights_holder"
+      }
+    },
+    {
+      "key": "checks/rendition-published",
+      "title": "rendition is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/rendition"
+      }
+    },
+    {
+      "key": "checks/rendition-navigation",
+      "title": "rendition appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/rendition"
+      }
+    }
+  ]
+}

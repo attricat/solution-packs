@@ -1,0 +1,144 @@
+format_version: 1
+code: inspection
+name: "{{Inspection|mro}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["inspection_code", "inspection_date", "inspector", "outcome", "findings", "asset"],
+    "properties": {"asset": {"type": "array", "minItems": 1}},
+    "x-attricat-checks": [
+      {
+        "code": "work_order-asset-agrees",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "work_order",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "asset",
+            "op": "eq",
+            "subject_attribute_code": "asset"
+          }
+        },
+        "message": "The directly linked record must refer to the same asset."
+      }
+    ]
+  }
+
+attributes:
+  - code: inspection_code
+    name: "{{Inspection Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: inspection_date
+    name: "{{Inspection Date}}"
+    value_type: date
+    context_editable: default
+
+  - code: inspector
+    name: "{{Inspector}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "x-attricat-principal": {"version": 1, "kinds": ["user", "team"]}
+      }
+
+  - code: outcome
+    name: "{{Outcome}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["inconclusive", "pass", "fail"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "inconclusive", "label": "{{Inconclusive|status}}", "tone": "warning"},
+            {"code": "pass", "label": "{{Pass|status}}", "tone": "success"},
+            {"code": "fail", "label": "{{Fail|status}}", "tone": "error"}
+          ]
+        }
+      }
+    default_value: inconclusive
+
+  - code: findings
+    name: "{{Findings}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: evidence_files
+    name: "{{Evidence files}}"
+    value_type: file
+    context_editable: default
+    cardinality: many
+    allowed_mime_groups: [application/pdf, text, image]
+    allowed_extensions: [pdf, txt, png, jpg, jpeg, webp]
+    max_bytes: 16777216
+
+  - code: asset
+    name: "{{Asset}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/asset
+
+  - code: work_order
+    name: "{{Work Order}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/work-order
+
+  - code: referenced_parts
+    name: "{{Referenced Parts}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: many
+    target_blueprint: blueprints/spare-part
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [inspection_code]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: inspection_code
+      - type: field
+        field: inspection_date
+      - type: field
+        field: inspector
+      - type: field
+        field: outcome
+      - type: field
+        field: findings
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: evidence_files
+      - type: relationship_list
+        field: asset
+      - type: relationship_list
+        field: work_order
+      - type: relationship_list
+        field: referenced_parts
+  table:
+    type: table
+    columns:
+      - field: inspection_code
+      - field: inspection_date
+      - field: outcome
+      - field: inspector
+      - field: findings
+
+unique_keys:
+  - code: inspection_identity
+    attributes: [inspection_code]

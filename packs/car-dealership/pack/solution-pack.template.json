@@ -1,0 +1,233 @@
+{
+  "manifest_version": 1,
+  "id": "attricat.car-dealership",
+  "name": "Car Dealership",
+  "version": "0.1.0",
+  "description": "Vehicle stock, model and brand reference data, market pricing and reviewed web listings for a multi-brand car dealer.",
+  "attricat": {
+    "host_api": ">=1.0.0, <2.0.0"
+  },
+  "documentation": {
+    "readme": {
+      "path": "README.md"
+    },
+    "release_notes": {
+      "path": "RELEASE_NOTES.md"
+    },
+    "setup_checklist": {
+      "path": "setup/checklist.json"
+    }
+  },
+  "checks": {
+    "path": "checks/checks.json"
+  },
+  "resources": {
+    "blueprints": [
+      {
+        "key": "blueprints/seo",
+        "path": "blueprints/seo.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/dimensions",
+        "path": "blueprints/dimensions.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/automotive_group",
+        "path": "blueprints/automotive_group.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/brand",
+        "path": "blueprints/brand.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/body_type",
+        "path": "blueprints/body_type.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/fuel_type",
+        "path": "blueprints/fuel_type.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/paint_colour",
+        "path": "blueprints/paint_colour.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/equipment",
+        "path": "blueprints/equipment.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/showroom",
+        "path": "blueprints/showroom.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/model",
+        "path": "blueprints/model.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/vehicle",
+        "path": "blueprints/vehicle.yaml",
+        "required": true
+      }
+    ],
+    "workspace_settings": [
+      {
+        "key": "workspace/explore-navigation",
+        "path": "workspace/explore-navigation.json",
+        "required": true
+      },
+      {
+        "key": "workspace/lexicon",
+        "path": "workspace/lexicon.json",
+        "required": true
+      }
+    ],
+    "contexts": [
+      {
+        "key": "contexts/pl",
+        "path": "contexts/pl.json",
+        "required": true
+      },
+      {
+        "key": "contexts/pl_web",
+        "path": "contexts/pl_web.json",
+        "required": true
+      },
+      {
+        "key": "contexts/de",
+        "path": "contexts/de.json",
+        "required": true
+      },
+      {
+        "key": "contexts/de_web",
+        "path": "contexts/de_web.json",
+        "required": true
+      }
+    ],
+    "rules": [
+      {
+        "key": "rules/model-has-description",
+        "path": "rules/model-has-description.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/model-has-stock",
+        "path": "rules/model-has-stock.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/vehicle-has-description",
+        "path": "rules/vehicle-has-description.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/vehicle-has-photo",
+        "path": "rules/vehicle-has-photo.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/vehicle-inspection-due",
+        "path": "rules/vehicle-inspection-due.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/vehicle-listing-approved",
+        "path": "rules/vehicle-listing-approved.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/vehicle-plate-unique",
+        "path": "rules/vehicle-plate-unique.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/vehicle-polish-description",
+        "path": "rules/vehicle-polish-description.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/vehicle-price-reviewed",
+        "path": "rules/vehicle-price-reviewed.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/vehicle-reservation-current",
+        "path": "rules/vehicle-reservation-current.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/vehicle-sold-has-date",
+        "path": "rules/vehicle-sold-has-date.yaml",
+        "required": true
+      }
+    ],
+    "workflows": [
+      {
+        "key": "workflows/feature-vehicle",
+        "path": "workflows/feature-vehicle.yaml",
+        "required": true
+      },
+      {
+        "key": "workflows/model-discontinued",
+        "path": "workflows/model-discontinued.yaml",
+        "required": true
+      },
+      {
+        "key": "workflows/vehicle-price-changed",
+        "path": "workflows/vehicle-price-changed.yaml",
+        "required": true
+      },
+      {
+        "key": "workflows/vehicle-sold-handover",
+        "path": "workflows/vehicle-sold-handover.yaml",
+        "required": true
+      }
+    ],
+    "saved_searches": [
+      {
+        "key": "saved-searches/by-body-style",
+        "path": "saved-searches/by-body-style.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/electric-available",
+        "path": "saved-searches/electric-available.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/listing-review",
+        "path": "saved-searches/listing-review.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/low-mileage-used",
+        "path": "saved-searches/low-mileage-used.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/my-vehicles",
+        "path": "saved-searches/my-vehicles.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/poland-on-sale",
+        "path": "saved-searches/poland-on-sale.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/reserved",
+        "path": "saved-searches/reserved.json",
+        "required": true
+      }
+    ]
+  }
+}

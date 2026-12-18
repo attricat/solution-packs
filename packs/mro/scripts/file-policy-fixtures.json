@@ -1,0 +1,30 @@
+[
+  {
+    "blueprint": "blueprints/inspection",
+    "facts": [
+      {
+        "attribute": "blueprints/inspection/attributes/inspection_code",
+        "value": "unused"
+      },
+      {
+        "attribute": "blueprints/inspection/attributes/inspection_date",
+        "value": "2026-10-01"
+      },
+      {
+        "attribute": "blueprints/inspection/attributes/outcome",
+        "value": "pass"
+      },
+      {
+        "attribute": "blueprints/inspection/attributes/findings",
+        "value": "Fictional file policy probe"
+      }
+    ],
+    "principals": ["inspector"],
+    "relationships": [
+      {
+        "attribute": "blueprints/inspection/attributes/asset",
+        "targets": ["sample-records/compressor"]
+      }
+    ]
+  }
+]

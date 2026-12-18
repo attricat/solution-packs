@@ -1,0 +1,410 @@
+format_version: 1
+code: substitute
+name: "{{Substitute}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": [
+      "assertion_code", "name", "compatibility_original_part", "compatibility_candidate_part",
+      "relation_kind", "qualifiers", "qualification_state", "compatibility_review_required"
+    ],
+    "properties": {
+      "compatibility_original_part": {"type": "array", "minItems": 1},
+      "compatibility_candidate_part": {"type": "array", "minItems": 1}
+    },
+    "x-attricat-checks": [
+      {
+        "code": "distinct-parts",
+        "predicate": {
+          "type": "compare",
+          "attribute_code": "compatibility_original_part",
+          "op": "disjoint",
+          "other_attribute_code": "compatibility_candidate_part"
+        }
+      },
+      {
+        "code": "application-model",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "compatibility_application",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "equipment_model",
+            "op": "eq",
+            "subject_attribute_code": "compatibility_equipment_model"
+          }
+        }
+      },
+      {
+        "code": "support-matches-scope",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "compatibility_supporting_fitment",
+          "predicate": {
+            "type": "all_of",
+            "predicates": [
+              {
+                "type": "compare",
+                "attribute_code": "compatibility_part",
+                "op": "eq",
+                "subject_attribute_code": "compatibility_candidate_part"
+              },
+              {
+                "type": "compare",
+                "attribute_code": "compatibility_application",
+                "op": "eq",
+                "subject_attribute_code": "compatibility_application"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "code": "specifications-belong-to-parts",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "compatibility_specifications",
+          "predicate": {
+            "type": "any_of",
+            "predicates": [
+              {
+                "type": "compare",
+                "attribute_code": "part",
+                "op": "eq",
+                "subject_attribute_code": "compatibility_original_part"
+              },
+              {
+                "type": "compare",
+                "attribute_code": "part",
+                "op": "eq",
+                "subject_attribute_code": "compatibility_candidate_part"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "allOf": [
+      {
+        "if": {
+          "properties": {"qualification_state": {"const": "validated"}},
+          "required": ["qualification_state"]
+        },
+        "then": {
+          "required": [
+            "compatibility_application", "compatibility_equipment_model",
+            "compatibility_supporting_fitment", "evidence_reference", "review_date"
+          ],
+          "properties": {
+            "relation_kind": {"const": "substitution"},
+            "compatibility_application": {"minItems": 1},
+            "compatibility_equipment_model": {"minItems": 1},
+            "compatibility_supporting_fitment": {"minItems": 1}
+          }
+        }
+      }
+    ]
+  }
+
+attributes:
+  - code: assertion_code
+    name: "{{Assertion Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: compatibility_original_part
+    name: "{{Original part}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/part
+
+  - code: compatibility_candidate_part
+    name: "{{Candidate replacement}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/part
+
+  - code: relation_kind
+    name: "{{Relation Kind}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["substitution", "cross_reference"]}'
+
+  - code: compatibility_supporting_fitment
+    name: "{{Supporting candidate fitment}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/fitment
+
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: compatibility_application
+    name: "{{Application}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/application
+
+  - code: compatibility_equipment_model
+    name: "{{Equipment model}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/equipment_model
+
+  - code: compatibility_specifications
+    name: "{{Reviewed specifications}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: many
+    target_blueprint: blueprints/part_specification
+
+  - code: qualifiers
+    name: "{{Qualifiers}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: evidence_reference
+    name: "{{Evidence Reference}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: evidence_summary
+    name: "{{Evidence Summary}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: review_date
+    name: "{{Review Date}}"
+    value_type: date
+    context_editable: default
+
+  - code: compatibility_review_required
+    name: "{{Review required}}"
+    value_type: boolean
+    context_editable: default
+    default_value: false
+
+  - code: qualification_state
+    name: "{{Qualification State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["unverified", "validated", "rejected", "withdrawn"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "unverified", "label": "{{Unverified|status}}", "tone": "default"},
+            {
+              "code": "validated",
+              "label": "{{Validated|status}}",
+              "tone": "success",
+              "lock": [
+                "assertion_code", "compatibility_original_part", "compatibility_candidate_part",
+                "relation_kind", "compatibility_supporting_fitment", "name", "compatibility_application",
+                "compatibility_equipment_model", "compatibility_specifications", "qualifiers",
+                "evidence_reference", "evidence_summary", "review_date"
+              ],
+              "approval": {"covers": "all", "void_to": "unverified"}
+            },
+            {"code": "rejected", "label": "{{Rejected|status}}", "tone": "error"},
+            {"code": "withdrawn", "label": "{{Withdrawn|status}}", "tone": "warning"}
+          ],
+          "transitions": [
+            {"from": null, "to": "unverified"},
+            {
+              "from": "unverified",
+              "to": "validated",
+              "code": "validate",
+              "permission": "records.publish",
+              "conditions": [
+                {
+                  "code": "review-complete",
+                  "predicate": {
+                    "type": "all_of",
+                    "predicates": [
+                      {"type": "required", "attribute_code": "evidence_reference"},
+                      {"type": "required", "attribute_code": "evidence_summary"},
+                      {"type": "required", "attribute_code": "review_date"},
+                      {"type": "required", "attribute_code": "qualifiers"},
+                      {"type": "required", "attribute_code": "compatibility_specifications"}
+                    ]
+                  }
+                },
+                {
+                  "code": "review-acknowledged",
+                  "predicate": {
+                    "type": "compare",
+                    "attribute_code": "compatibility_review_required",
+                    "op": "eq",
+                    "value": false
+                  }
+                },
+                {
+                  "code": "substitution-only",
+                  "predicate": {
+                    "type": "compare",
+                    "attribute_code": "relation_kind",
+                    "op": "eq",
+                    "value": "substitution"
+                  }
+                },
+                {
+                  "code": "scope-and-support",
+                  "predicate": {
+                    "type": "all_of",
+                    "predicates": [
+                      {"type": "required", "attribute_code": "compatibility_application"},
+                      {"type": "required", "attribute_code": "compatibility_equipment_model"},
+                      {"type": "required", "attribute_code": "compatibility_supporting_fitment"}
+                    ]
+                  }
+                },
+                {
+                  "code": "support-validated",
+                  "predicate": {
+                    "type": "linked",
+                    "relationship_code": "compatibility_supporting_fitment",
+                    "predicate": {
+                      "type": "all_of",
+                      "predicates": [
+                        {
+                          "type": "compare",
+                          "attribute_code": "qualification_state",
+                          "op": "eq",
+                          "value": "validated"
+                        },
+                        {
+                          "type": "compare",
+                          "attribute_code": "compatibility_review_required",
+                          "op": "eq",
+                          "value": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "code": "parts-active",
+                  "predicate": {
+                    "type": "all_of",
+                    "predicates": [
+                      {
+                        "type": "linked",
+                        "relationship_code": "compatibility_original_part",
+                        "predicate": {
+                          "type": "compare",
+                          "attribute_code": "lifecycle",
+                          "op": "eq",
+                          "value": "active"
+                        }
+                      },
+                      {
+                        "type": "linked",
+                        "relationship_code": "compatibility_candidate_part",
+                        "predicate": {
+                          "type": "compare",
+                          "attribute_code": "lifecycle",
+                          "op": "eq",
+                          "value": "active"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {"from": "unverified", "to": "rejected", "code": "reject", "permission": "records.publish"},
+            {
+              "from": "unverified",
+              "to": "withdrawn",
+              "code": "withdraw",
+              "permission": "records.publish"
+            },
+            {
+              "from": "validated",
+              "to": "withdrawn",
+              "code": "withdraw-approved",
+              "permission": "records.publish"
+            },
+            {"from": "rejected", "to": "unverified"},
+            {"from": "withdrawn", "to": "unverified"}
+          ]
+        }
+      }
+    default_value: unverified
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: assertion_code
+      - type: relationship_list
+        field: compatibility_original_part
+      - type: relationship_list
+        field: compatibility_candidate_part
+      - type: field
+        field: relation_kind
+      - type: relationship_list
+        field: compatibility_supporting_fitment
+      - type: field
+        field: name
+      - type: relationship_list
+        field: compatibility_application
+      - type: relationship_list
+        field: compatibility_equipment_model
+      - type: relationship_list
+        field: compatibility_specifications
+      - type: field
+        field: qualifiers
+      - type: field
+        field: evidence_reference
+      - type: field
+        field: evidence_summary
+      - type: field
+        field: review_date
+      - type: field
+        field: compatibility_review_required
+      - type: field
+        field: qualification_state
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: compatibility_original_part.part_number
+      - field: compatibility_candidate_part.part_number
+      - field: compatibility_application.name
+      - field: relation_kind
+      - field: qualification_state
+      - field: compatibility_review_required
+      - field: qualifiers
+
+unique_keys:
+  - code: assertion-code
+    attributes: [assertion_code]
+
+  - code: directional-scope
+    attributes:
+      - compatibility_original_part
+      - compatibility_candidate_part
+      - compatibility_application
+      - relation_kind
+      - qualifiers

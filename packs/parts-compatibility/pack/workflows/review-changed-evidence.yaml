@@ -1,0 +1,127 @@
+format_version: 2
+code: review-changed-evidence
+name: Re-review direct compatibility dependents
+enabled: true
+
+triggers:
+  - event_type: record.updated.v1
+    attributes:
+      - name
+      - part_number
+      - lifecycle
+      - manufacturer
+      - specification_code
+      - numeric_value
+      - text_value
+      - unit
+      - part
+      - model_code
+      - equipment_model
+      - position
+      - variant
+      - qualifiers
+      - evidence_reference
+      - evidence_summary
+      - qualification_state
+
+  - event_type: attribute_value.changed.v1
+    attributes:
+      - name
+      - part_number
+      - lifecycle
+      - manufacturer
+      - specification_code
+      - numeric_value
+      - text_value
+      - unit
+      - part
+      - model_code
+      - equipment_model
+      - position
+      - variant
+      - qualifiers
+      - evidence_reference
+      - evidence_summary
+      - qualification_state
+
+  - event_type: attribute_value.restored.v1
+    attributes:
+      - name
+      - part_number
+      - lifecycle
+      - manufacturer
+      - specification_code
+      - numeric_value
+      - text_value
+      - unit
+      - part
+      - model_code
+      - equipment_model
+      - position
+      - variant
+      - qualifiers
+      - evidence_reference
+      - evidence_summary
+      - qualification_state
+
+  - event_type: relationship.changed.v1
+    attributes: [manufacturer, part, equipment_model]
+
+  - event_type: record.migrated.v1
+
+actions:
+  - type: referencing_records_update
+    relationship_attribute: compatibility_part
+    max_targets: 100
+    actions:
+      - type: attribute_write
+        attribute_code: compatibility_review_required
+        fixed: true
+
+  - type: referencing_records_update
+    relationship_attribute: compatibility_original_part
+    max_targets: 100
+    actions:
+      - type: attribute_write
+        attribute_code: compatibility_review_required
+        fixed: true
+
+  - type: referencing_records_update
+    relationship_attribute: compatibility_candidate_part
+    max_targets: 100
+    actions:
+      - type: attribute_write
+        attribute_code: compatibility_review_required
+        fixed: true
+
+  - type: referencing_records_update
+    relationship_attribute: compatibility_application
+    max_targets: 100
+    actions:
+      - type: attribute_write
+        attribute_code: compatibility_review_required
+        fixed: true
+
+  - type: referencing_records_update
+    relationship_attribute: compatibility_equipment_model
+    max_targets: 100
+    actions:
+      - type: attribute_write
+        attribute_code: compatibility_review_required
+        fixed: true
+
+  - type: referencing_records_update
+    relationship_attribute: compatibility_specifications
+    max_targets: 100
+    actions:
+      - type: attribute_write
+        attribute_code: compatibility_review_required
+        fixed: true
+
+  - type: referencing_records_update
+    relationship_attribute: compatibility_supporting_fitment
+    max_targets: 100
+    actions:
+      - type: attribute_write
+        attribute_code: compatibility_review_required
+        fixed: true

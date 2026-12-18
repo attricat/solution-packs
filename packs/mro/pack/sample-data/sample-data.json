@@ -1,0 +1,255 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_sample_data",
+  "classification": "synthetic",
+  "records": [
+    {
+      "key": "sample-records/site",
+      "blueprint": "blueprints/location",
+      "facts": [
+        {
+          "attribute": "blueprints/location/attributes/location_code",
+          "value": "MRO-LOC-100"
+        },
+        {
+          "attribute": "blueprints/location/attributes/name",
+          "value": "Sample Alder Works"
+        },
+        {
+          "attribute": "blueprints/location/attributes/description",
+          "value": "Fictional maintenance site"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/bay",
+      "blueprint": "blueprints/location",
+      "facts": [
+        {
+          "attribute": "blueprints/location/attributes/location_code",
+          "value": "MRO-LOC-110"
+        },
+        {
+          "attribute": "blueprints/location/attributes/name",
+          "value": "Sample Service Bay"
+        },
+        {
+          "attribute": "blueprints/location/attributes/description",
+          "value": "Fictional service area"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/location/attributes/parent",
+          "targets": [
+            "sample-records/site"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/compressor",
+      "blueprint": "blueprints/asset",
+      "facts": [
+        {
+          "attribute": "blueprints/asset/attributes/asset_code",
+          "value": "MRO-ASSET-100"
+        },
+        {
+          "attribute": "blueprints/asset/attributes/name",
+          "value": "Sample Training Compressor"
+        },
+        {
+          "attribute": "blueprints/asset/attributes/serial_number",
+          "value": "SAMPLE-COMP-A"
+        },
+        {
+          "attribute": "blueprints/asset/attributes/model_description",
+          "value": "Fictional demonstration compressor"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/asset/attributes/location",
+          "targets": [
+            "sample-records/bay"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "attribute": "blueprints/asset/attributes/technical_files",
+          "files": [
+            {
+              "path": "sample-data/files/technical-note.txt",
+              "filename": "Sample technical note.txt",
+              "media_type": "text/plain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/motor",
+      "blueprint": "blueprints/asset",
+      "facts": [
+        {
+          "attribute": "blueprints/asset/attributes/asset_code",
+          "value": "MRO-ASSET-110"
+        },
+        {
+          "attribute": "blueprints/asset/attributes/name",
+          "value": "Sample Training Motor"
+        },
+        {
+          "attribute": "blueprints/asset/attributes/serial_number",
+          "value": "SAMPLE-MOTOR-A"
+        },
+        {
+          "attribute": "blueprints/asset/attributes/model_description",
+          "value": "Fictional compressor component"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/asset/attributes/location",
+          "targets": [
+            "sample-records/bay"
+          ]
+        },
+        {
+          "attribute": "blueprints/asset/attributes/parent",
+          "targets": [
+            "sample-records/compressor"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/seal",
+      "blueprint": "blueprints/spare-part",
+      "facts": [
+        {
+          "attribute": "blueprints/spare-part/attributes/part_reference",
+          "value": "MRO-PART-100"
+        },
+        {
+          "attribute": "blueprints/spare-part/attributes/name",
+          "value": "Sample Service Seal"
+        },
+        {
+          "attribute": "blueprints/spare-part/attributes/description",
+          "value": "Operational reference only without inventory or fitment claims"
+        },
+        {
+          "attribute": "blueprints/spare-part/attributes/unit",
+          "value": "each"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/plan",
+      "blueprint": "blueprints/maintenance-plan",
+      "facts": [
+        {
+          "attribute": "blueprints/maintenance-plan/attributes/plan_code",
+          "value": "MRO-PLAN-100"
+        },
+        {
+          "attribute": "blueprints/maintenance-plan/attributes/name",
+          "value": "Sample Compressor Service"
+        },
+        {
+          "attribute": "blueprints/maintenance-plan/attributes/instructions",
+          "value": "Inspect the fictional assembly and record observations before returning it to service"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/maintenance-plan/attributes/asset",
+          "targets": [
+            "sample-records/compressor"
+          ]
+        },
+        {
+          "attribute": "blueprints/maintenance-plan/attributes/referenced_parts",
+          "targets": [
+            "sample-records/seal"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/planned-order",
+      "blueprint": "blueprints/work-order",
+      "facts": [
+        {
+          "attribute": "blueprints/work-order/attributes/order_code",
+          "value": "MRO-WO-100"
+        },
+        {
+          "attribute": "blueprints/work-order/attributes/title",
+          "value": "Sample Planned Compressor Service"
+        },
+        {
+          "attribute": "blueprints/work-order/attributes/instructions",
+          "value": "Review the fictional technical note and record the work performed"
+        },
+        {
+          "attribute": "blueprints/work-order/attributes/due_date",
+          "value": "2026-09-30"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/work-order/attributes/asset",
+          "targets": [
+            "sample-records/compressor"
+          ]
+        },
+        {
+          "attribute": "blueprints/work-order/attributes/maintenance_plan",
+          "targets": [
+            "sample-records/plan"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/reactive-order",
+      "blueprint": "blueprints/work-order",
+      "facts": [
+        {
+          "attribute": "blueprints/work-order/attributes/order_code",
+          "value": "MRO-WO-110"
+        },
+        {
+          "attribute": "blueprints/work-order/attributes/title",
+          "value": "Sample Reactive Motor Check"
+        },
+        {
+          "attribute": "blueprints/work-order/attributes/instructions",
+          "value": "Inspect the fictional motor and record observations"
+        },
+        {
+          "attribute": "blueprints/work-order/attributes/due_date",
+          "value": "2026-09-25"
+        },
+        {
+          "attribute": "blueprints/work-order/attributes/priority",
+          "value": "high"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/work-order/attributes/asset",
+          "targets": [
+            "sample-records/motor"
+          ]
+        }
+      ]
+    }
+  ]
+}

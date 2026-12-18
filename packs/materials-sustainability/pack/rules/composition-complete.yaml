@@ -1,0 +1,18 @@
+format_version: 1
+code: composition-complete
+name: Assessment records complete manually reviewed composition
+blueprint: blueprints/material-assessment
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: compare
+  attribute_code: composition_finding
+  op: eq
+  value: complete

@@ -1,0 +1,199 @@
+format_version: 1
+code: approval
+name: "{{Review record}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["record_number", "revision", "stage", "decision"],
+    "properties": {"revision": {"type": "array", "minItems": 1}}
+  }
+
+attributes:
+  - code: record_number
+    name: "{{Record Number}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: revision
+    name: "{{Revision}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/document-revision
+
+  - code: stage
+    name: "{{Stage}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["technical_review", "quality_review", "approval"]}'
+
+  - code: reviewer
+    name: "{{Reviewer}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "x-attricat-principal": {"version": 1, "kinds": ["user", "team"]}
+      }
+
+  - code: decided_on
+    name: "{{Decided On}}"
+    value_type: date
+    context_editable: default
+
+  - code: comments
+    name: "{{Comments}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+  - code: decision
+    name: "{{Decision}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["pending", "approved", "rejected"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "pending", "label": "{{Pending|status}}", "tone": "default"},
+            {"code": "approved", "label": "{{Approved|status}}", "tone": "success", "lock": "all"},
+            {"code": "rejected", "label": "{{Rejected|status}}", "tone": "error", "lock": "all"}
+          ],
+          "transitions": [
+            {"from": null, "to": "pending"},
+            {
+              "from": "pending",
+              "to": "approved",
+              "code": "approve",
+              "conditions": [
+                {
+                  "code": "required-reviewer",
+                  "predicate": {"type": "required", "attribute_code": "reviewer"},
+                  "message": "Record reviewer before this transition."
+                },
+                {
+                  "code": "required-decided_on",
+                  "predicate": {"type": "required", "attribute_code": "decided_on"},
+                  "message": "Record decided on before this transition."
+                },
+                {
+                  "code": "decided-not-future",
+                  "predicate": {
+                    "type": "relative_date",
+                    "attribute_code": "decided_on",
+                    "op": "lte",
+                    "offset_days": 0
+                  },
+                  "message": "The decision date cannot be in the future."
+                },
+                {
+                  "code": "revision-in-review",
+                  "predicate": {
+                    "type": "linked",
+                    "relationship_code": "revision",
+                    "predicate": {
+                      "type": "compare",
+                      "attribute_code": "revision_state",
+                      "op": "eq",
+                      "value": "in_review"
+                    }
+                  },
+                  "message": "Decide reviews only while the revision is In Review."
+                }
+              ],
+              "permission": "records.publish"
+            },
+            {
+              "from": "pending",
+              "to": "rejected",
+              "code": "reject",
+              "conditions": [
+                {
+                  "code": "required-reviewer",
+                  "predicate": {"type": "required", "attribute_code": "reviewer"},
+                  "message": "Record reviewer before this transition."
+                },
+                {
+                  "code": "required-decided_on",
+                  "predicate": {"type": "required", "attribute_code": "decided_on"},
+                  "message": "Record decided on before this transition."
+                },
+                {
+                  "code": "required-comments",
+                  "predicate": {"type": "required", "attribute_code": "comments"},
+                  "message": "Record comments before this transition."
+                },
+                {
+                  "code": "decided-not-future",
+                  "predicate": {
+                    "type": "relative_date",
+                    "attribute_code": "decided_on",
+                    "op": "lte",
+                    "offset_days": 0
+                  },
+                  "message": "The decision date cannot be in the future."
+                },
+                {
+                  "code": "revision-in-review",
+                  "predicate": {
+                    "type": "linked",
+                    "relationship_code": "revision",
+                    "predicate": {
+                      "type": "compare",
+                      "attribute_code": "revision_state",
+                      "op": "eq",
+                      "value": "in_review"
+                    }
+                  },
+                  "message": "Decide reviews only while the revision is In Review."
+                }
+              ],
+              "permission": "records.publish"
+            }
+          ]
+        }
+      }
+    default_value: pending
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [record_number, stage]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: record_number
+      - type: relationship_list
+        field: revision
+      - type: field
+        field: stage
+      - type: field
+        field: reviewer
+      - type: field
+        field: decided_on
+      - type: field
+        field: comments
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: decision
+  table:
+    type: table
+    columns:
+      - field: record_number
+      - field: stage
+      - field: reviewer
+      - field: decided_on
+      - field: decision
+
+unique_keys:
+  - code: record-number
+    attributes: [record_number]

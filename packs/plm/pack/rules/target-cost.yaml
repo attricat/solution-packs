@@ -1,0 +1,18 @@
+format_version: 1
+code: target-cost
+name: Assessed cost is within target
+blueprint: blueprints/product_revision
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: compare
+  attribute_code: assessed_cost
+  op: lte
+  other_attribute_code: target_cost

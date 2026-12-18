@@ -1,0 +1,280 @@
+format_version: 1
+code: certificate
+name: "{{Certificate}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": [
+      "evidence_code", "name", "issuer", "evidence_type", "supplier", "scope_kind", "valid_from",
+      "valid_until", "record_state", "requirements"
+    ],
+    "properties": {
+      "supplier": {"type": "array", "minItems": 1},
+      "requirements": {"type": "array", "minItems": 1}
+    },
+    "x-attricat-checks": [
+      {
+        "code": "ordered-validity",
+        "predicate": {
+          "type": "compare",
+          "attribute_code": "valid_until",
+          "op": "gte",
+          "other_attribute_code": "valid_from"
+        }
+      },
+      {
+        "code": "facility-supplier",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "facility",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "supplier",
+            "op": "eq",
+            "subject_attribute_code": "supplier"
+          }
+        }
+      },
+      {
+        "code": "requirement-scope",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "requirements",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "scope_kind",
+            "op": "eq",
+            "subject_attribute_code": "scope_kind"
+          }
+        }
+      },
+      {
+        "code": "requirement-kind",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "requirements",
+          "predicate": {
+            "type": "one_of",
+            "attribute_code": "expected_evidence_kind",
+            "values": ["certificate", "either"]
+          }
+        }
+      }
+    ],
+    "allOf": [
+      {
+        "if": {"properties": {"scope_kind": {"const": "facility"}}, "required": ["scope_kind"]},
+        "then": {
+          "required": ["facility"],
+          "properties": {"facility": {"minItems": 1}, "subject": {"maxItems": 0}}
+        }
+      },
+      {
+        "if": {"properties": {"scope_kind": {"const": "subject"}}, "required": ["scope_kind"]},
+        "then": {
+          "required": ["subject"],
+          "properties": {"subject": {"minItems": 1}, "facility": {"maxItems": 0}}
+        }
+      },
+      {
+        "if": {"properties": {"scope_kind": {"const": "supplier"}}, "required": ["scope_kind"]},
+        "then": {"properties": {"facility": {"maxItems": 0}, "subject": {"maxItems": 0}}}
+      }
+    ]
+  }
+
+attributes:
+  - code: evidence_code
+    name: "{{Evidence Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: issuer
+    name: "{{Issuer}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: evidence_type
+    name: "{{Evidence Type}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: supplier
+    name: "{{Supplier}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/supplier
+
+  - code: scope_kind
+    name: "{{Scope Kind}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["supplier", "facility", "subject"]}'
+
+  - code: facility
+    name: "{{Facility}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/facility
+
+  - code: subject
+    name: "{{Subject}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprints:
+      - blueprints/product
+      - blueprints/product_revision
+      - blueprints/material
+      - blueprints/part
+
+  - code: requirements
+    name: "{{Requirement}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/requirement
+
+  - code: valid_from
+    name: "{{Valid From}}"
+    value_type: date
+    context_editable: default
+
+  - code: valid_until
+    name: "{{Valid Until}}"
+    value_type: date
+    context_editable: default
+
+  - code: supporting_files
+    name: "{{Supporting files}}"
+    value_type: file
+    context_editable: default
+    cardinality: many
+    allowed_extensions: [pdf, txt]
+    allowed_mime_groups: [application/pdf, text]
+    max_bytes: 8388608
+
+  - code: record_state
+    name: "{{Record State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["draft", "active", "withdrawn", "superseded"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "draft", "label": "{{Draft|status}}", "tone": "default"},
+            {
+              "code": "active",
+              "label": "{{Active|status}}",
+              "tone": "success",
+              "lock": "all",
+              "approval": {"covers": "all", "void_to": "draft"},
+              "retention_days": 365
+            },
+            {"code": "withdrawn", "label": "{{Withdrawn|status}}", "tone": "warning", "lock": "all"},
+            {"code": "superseded", "label": "{{Superseded|status}}", "tone": "default", "lock": "all"}
+          ],
+          "transitions": [
+            {"from": null, "to": "draft"},
+            {
+              "from": "draft",
+              "to": "active",
+              "code": "activate",
+              "permission": "records.publish",
+              "conditions": [
+                {
+                  "code": "supporting-file",
+                  "predicate": {"type": "required", "attribute_code": "supporting_files"}
+                },
+                {
+                  "code": "valid-now",
+                  "predicate": {
+                    "type": "all_of",
+                    "predicates": [
+                      {
+                        "type": "relative_date",
+                        "attribute_code": "valid_from",
+                        "op": "lte",
+                        "offset_days": 0
+                      },
+                      {
+                        "type": "relative_date",
+                        "attribute_code": "valid_until",
+                        "op": "gte",
+                        "offset_days": 0
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {"from": "active", "to": "withdrawn", "code": "withdraw", "permission": "records.publish"},
+            {"from": "active", "to": "superseded", "code": "supersede", "permission": "records.publish"},
+            {"from": "active", "to": "draft", "code": "correct", "permission": "records.publish"}
+          ]
+        }
+      }
+    default_value: draft
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: evidence_code
+      - type: field
+        field: name
+      - type: field
+        field: issuer
+      - type: field
+        field: evidence_type
+      - type: relationship_list
+        field: supplier
+      - type: field
+        field: scope_kind
+      - type: relationship_list
+        field: facility
+      - type: relationship_list
+        field: subject
+      - type: relationship_list
+        field: requirements
+      - type: field
+        field: valid_from
+      - type: field
+        field: valid_until
+      - type: field
+        field: supporting_files
+      - type: field
+        field: record_state
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: supplier.name
+      - field: scope_kind
+      - field: facility.name
+      - field: valid_from
+      - field: valid_until
+      - field: record_state
+
+unique_keys:
+  - code: evidence-code
+    attributes: [evidence_code]

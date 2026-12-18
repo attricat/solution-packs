@@ -1,0 +1,101 @@
+{
+  "format_version": 1,
+  "checks": [
+    {
+      "key": "checks/owning-team-published",
+      "title": "owning-team is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/owning-team"
+      }
+    },
+    {
+      "key": "checks/owning-team-navigation",
+      "title": "owning-team appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/owning-team"
+      }
+    },
+    {
+      "key": "checks/license-published",
+      "title": "license is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/license"
+      }
+    },
+    {
+      "key": "checks/license-navigation",
+      "title": "license appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/license"
+      }
+    },
+    {
+      "key": "checks/software-application-published",
+      "title": "software-application is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/software-application"
+      }
+    },
+    {
+      "key": "checks/software-application-navigation",
+      "title": "software-application appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/software-application"
+      }
+    },
+    {
+      "key": "checks/software-service-published",
+      "title": "software-service is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/software-service"
+      }
+    },
+    {
+      "key": "checks/software-service-navigation",
+      "title": "software-service appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/software-service"
+      }
+    },
+    {
+      "key": "checks/api-published",
+      "title": "api is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/api"
+      }
+    },
+    {
+      "key": "checks/api-navigation",
+      "title": "api appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/api"
+      }
+    },
+    {
+      "key": "checks/dependency-published",
+      "title": "dependency is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/dependency"
+      }
+    },
+    {
+      "key": "checks/dependency-navigation",
+      "title": "dependency appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/dependency"
+      }
+    }
+  ]
+}

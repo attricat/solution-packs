@@ -1,0 +1,24 @@
+format_version: 1
+code: vehicle-sold-has-date
+name: Sold vehicles record the sale date
+blueprint: blueprints/vehicle
+enabled: true
+severity: error
+
+triggers:
+  - type: manual
+
+# Only sold vehicles need a sale date; the enforcement checks the state a sale produces.
+predicate:
+  type: any_of
+  predicates:
+    - type: one_of
+      attribute_code: sale_status
+      values: [incoming, preparation, available, reserved]
+    - type: required
+      attribute_code: sold_on
+
+enforcement:
+  transitions:
+    - attribute_code: sale_status
+      to: sold

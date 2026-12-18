@@ -1,0 +1,1932 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_sample_data",
+  "classification": "synthetic",
+  "records": [
+    {
+      "key": "sample-records/grade-s235",
+      "blueprint": "blueprints/material_grade",
+      "facts": [
+        {
+          "attribute": "blueprints/material_grade/attributes/code",
+          "value": "S235JR"
+        },
+        {
+          "attribute": "blueprints/material_grade/attributes/family",
+          "value": "carbon_steel"
+        },
+        {
+          "attribute": "blueprints/material_grade/attributes/density",
+          "value": 7.85
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/grade-s355",
+      "blueprint": "blueprints/material_grade",
+      "facts": [
+        {
+          "attribute": "blueprints/material_grade/attributes/code",
+          "value": "S355J2"
+        },
+        {
+          "attribute": "blueprints/material_grade/attributes/family",
+          "value": "carbon_steel"
+        },
+        {
+          "attribute": "blueprints/material_grade/attributes/density",
+          "value": 7.85
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/machine-saw",
+      "blueprint": "blueprints/machine",
+      "facts": [
+        {
+          "attribute": "blueprints/machine/attributes/name",
+          "value": "Piła taśmowa"
+        },
+        {
+          "attribute": "blueprints/machine/attributes/code",
+          "value": "PIL-1"
+        },
+        {
+          "attribute": "blueprints/machine/attributes/process",
+          "value": "saw"
+        },
+        {
+          "attribute": "blueprints/machine/attributes/kerf_mm",
+          "value": 2
+        },
+        {
+          "attribute": "blueprints/machine/attributes/edge_trim_mm",
+          "value": 10
+        },
+        {
+          "attribute": "blueprints/machine/attributes/max_length_mm",
+          "value": 12000
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/machine-saw-2",
+      "blueprint": "blueprints/machine",
+      "facts": [
+        {
+          "attribute": "blueprints/machine/attributes/name",
+          "value": "Piła tarczowa"
+        },
+        {
+          "attribute": "blueprints/machine/attributes/code",
+          "value": "PIL-2"
+        },
+        {
+          "attribute": "blueprints/machine/attributes/process",
+          "value": "saw"
+        },
+        {
+          "attribute": "blueprints/machine/attributes/kerf_mm",
+          "value": 3
+        },
+        {
+          "attribute": "blueprints/machine/attributes/edge_trim_mm",
+          "value": 5
+        },
+        {
+          "attribute": "blueprints/machine/attributes/max_length_mm",
+          "value": 6500
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/machine-laser",
+      "blueprint": "blueprints/machine",
+      "facts": [
+        {
+          "attribute": "blueprints/machine/attributes/name",
+          "value": "Laser światłowodowy"
+        },
+        {
+          "attribute": "blueprints/machine/attributes/code",
+          "value": "LAS-1"
+        },
+        {
+          "attribute": "blueprints/machine/attributes/process",
+          "value": "laser"
+        },
+        {
+          "attribute": "blueprints/machine/attributes/kerf_mm",
+          "value": 0.3
+        },
+        {
+          "attribute": "blueprints/machine/attributes/part_spacing_mm",
+          "value": 5
+        },
+        {
+          "attribute": "blueprints/machine/attributes/edge_trim_mm",
+          "value": 8
+        },
+        {
+          "attribute": "blueprints/machine/attributes/min_thickness_mm",
+          "value": 0.5
+        },
+        {
+          "attribute": "blueprints/machine/attributes/max_thickness_mm",
+          "value": 20
+        },
+        {
+          "attribute": "blueprints/machine/attributes/max_width_mm",
+          "value": 1500
+        },
+        {
+          "attribute": "blueprints/machine/attributes/max_length_mm",
+          "value": 3000
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/machine-guillotine",
+      "blueprint": "blueprints/machine",
+      "facts": [
+        {
+          "attribute": "blueprints/machine/attributes/name",
+          "value": "Gilotyna hydrauliczna"
+        },
+        {
+          "attribute": "blueprints/machine/attributes/code",
+          "value": "GIL-1"
+        },
+        {
+          "attribute": "blueprints/machine/attributes/process",
+          "value": "guillotine"
+        },
+        {
+          "attribute": "blueprints/machine/attributes/kerf_mm",
+          "value": 0
+        },
+        {
+          "attribute": "blueprints/machine/attributes/edge_trim_mm",
+          "value": 5
+        },
+        {
+          "attribute": "blueprints/machine/attributes/guillotine_only",
+          "value": true
+        },
+        {
+          "attribute": "blueprints/machine/attributes/max_thickness_mm",
+          "value": 6
+        },
+        {
+          "attribute": "blueprints/machine/attributes/max_width_mm",
+          "value": 3100
+        },
+        {
+          "attribute": "blueprints/machine/attributes/max_length_mm",
+          "value": 3100
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/machine-plasma",
+      "blueprint": "blueprints/machine",
+      "facts": [
+        {
+          "attribute": "blueprints/machine/attributes/name",
+          "value": "Plazma CNC"
+        },
+        {
+          "attribute": "blueprints/machine/attributes/code",
+          "value": "PLZ-1"
+        },
+        {
+          "attribute": "blueprints/machine/attributes/process",
+          "value": "plasma"
+        },
+        {
+          "attribute": "blueprints/machine/attributes/kerf_mm",
+          "value": 3
+        },
+        {
+          "attribute": "blueprints/machine/attributes/part_spacing_mm",
+          "value": 10
+        },
+        {
+          "attribute": "blueprints/machine/attributes/edge_trim_mm",
+          "value": 12
+        },
+        {
+          "attribute": "blueprints/machine/attributes/min_thickness_mm",
+          "value": 6
+        },
+        {
+          "attribute": "blueprints/machine/attributes/max_thickness_mm",
+          "value": 30
+        },
+        {
+          "attribute": "blueprints/machine/attributes/max_width_mm",
+          "value": 1500
+        },
+        {
+          "attribute": "blueprints/machine/attributes/max_length_mm",
+          "value": 3000
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/scrap-steel",
+      "blueprint": "blueprints/scrap",
+      "facts": [
+        {
+          "attribute": "blueprints/scrap/attributes/name",
+          "value": "Złom stalowy"
+        },
+        {
+          "attribute": "blueprints/scrap/attributes/code",
+          "value": "ZLOM-ST"
+        },
+        {
+          "attribute": "blueprints/scrap/attributes/family",
+          "value": "carbon_steel"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/bar-rp40-6000",
+      "blueprint": "blueprints/profile",
+      "facts": [
+        {
+          "attribute": "blueprints/profile/attributes/name",
+          "value": "RP 40×40×3 6000 mm"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/code",
+          "value": "RP40-6000"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/section",
+          "value": "RP 40×40×3"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/length_mm",
+          "value": 6000
+        },
+        {
+          "attribute": "blueprints/profile/attributes/unit_weight_kg",
+          "value": 20.46
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/profile/attributes/grade",
+          "targets": [
+            "sample-records/grade-s235"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/bar-rp40-4000",
+      "blueprint": "blueprints/profile",
+      "facts": [
+        {
+          "attribute": "blueprints/profile/attributes/name",
+          "value": "RP 40×40×3 4000 mm"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/code",
+          "value": "RP40-4000"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/section",
+          "value": "RP 40×40×3"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/length_mm",
+          "value": 4000
+        },
+        {
+          "attribute": "blueprints/profile/attributes/unit_weight_kg",
+          "value": 13.64
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/profile/attributes/grade",
+          "targets": [
+            "sample-records/grade-s235"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/bar-rp60-6000",
+      "blueprint": "blueprints/profile",
+      "facts": [
+        {
+          "attribute": "blueprints/profile/attributes/name",
+          "value": "RP 60×40×3 6000 mm"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/code",
+          "value": "RP60-6000"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/section",
+          "value": "RP 60×40×3"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/length_mm",
+          "value": 6000
+        },
+        {
+          "attribute": "blueprints/profile/attributes/unit_weight_kg",
+          "value": 26.1
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/profile/attributes/grade",
+          "targets": [
+            "sample-records/grade-s235"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/bar-l50-6000",
+      "blueprint": "blueprints/profile",
+      "facts": [
+        {
+          "attribute": "blueprints/profile/attributes/name",
+          "value": "L 50×50×5 6000 mm"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/code",
+          "value": "L50-6000"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/section",
+          "value": "L 50×50×5"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/length_mm",
+          "value": 6000
+        },
+        {
+          "attribute": "blueprints/profile/attributes/unit_weight_kg",
+          "value": 22.62
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/profile/attributes/grade",
+          "targets": [
+            "sample-records/grade-s355"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/sheet-3-1500x3000",
+      "blueprint": "blueprints/sheet",
+      "facts": [
+        {
+          "attribute": "blueprints/sheet/attributes/name",
+          "value": "Blacha 3 mm 1500×3000"
+        },
+        {
+          "attribute": "blueprints/sheet/attributes/code",
+          "value": "BL3-1500x3000"
+        },
+        {
+          "attribute": "blueprints/sheet/attributes/thickness_mm",
+          "value": 3
+        },
+        {
+          "attribute": "blueprints/sheet/attributes/width_mm",
+          "value": 1500
+        },
+        {
+          "attribute": "blueprints/sheet/attributes/length_mm",
+          "value": 3000
+        },
+        {
+          "attribute": "blueprints/sheet/attributes/unit_weight_kg",
+          "value": 105.975
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/sheet/attributes/grade",
+          "targets": [
+            "sample-records/grade-s235"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/sheet-3-1250x2500",
+      "blueprint": "blueprints/sheet",
+      "facts": [
+        {
+          "attribute": "blueprints/sheet/attributes/name",
+          "value": "Blacha 3 mm 1250×2500"
+        },
+        {
+          "attribute": "blueprints/sheet/attributes/code",
+          "value": "BL3-1250x2500"
+        },
+        {
+          "attribute": "blueprints/sheet/attributes/thickness_mm",
+          "value": 3
+        },
+        {
+          "attribute": "blueprints/sheet/attributes/width_mm",
+          "value": 1250
+        },
+        {
+          "attribute": "blueprints/sheet/attributes/length_mm",
+          "value": 2500
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/sheet/attributes/grade",
+          "targets": [
+            "sample-records/grade-s235"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/sheet-10-1500x3000",
+      "blueprint": "blueprints/sheet",
+      "facts": [
+        {
+          "attribute": "blueprints/sheet/attributes/name",
+          "value": "Blacha 10 mm 1500×3000"
+        },
+        {
+          "attribute": "blueprints/sheet/attributes/code",
+          "value": "BL10-1500x3000"
+        },
+        {
+          "attribute": "blueprints/sheet/attributes/thickness_mm",
+          "value": 10
+        },
+        {
+          "attribute": "blueprints/sheet/attributes/width_mm",
+          "value": 1500
+        },
+        {
+          "attribute": "blueprints/sheet/attributes/length_mm",
+          "value": 3000
+        },
+        {
+          "attribute": "blueprints/sheet/attributes/unit_weight_kg",
+          "value": 353.25
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/sheet/attributes/grade",
+          "targets": [
+            "sample-records/grade-s355"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/remnant-rp40-2300",
+      "blueprint": "blueprints/remnant",
+      "facts": [
+        {
+          "attribute": "blueprints/remnant/attributes/name",
+          "value": "Pozostałość RP 40×40×3 2300 mm"
+        },
+        {
+          "attribute": "blueprints/remnant/attributes/section",
+          "value": "RP 40×40×3"
+        },
+        {
+          "attribute": "blueprints/remnant/attributes/length_mm",
+          "value": 2300
+        },
+        {
+          "attribute": "blueprints/remnant/attributes/unit_weight_kg",
+          "value": 7.843
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/remnant/attributes/grade",
+          "targets": [
+            "sample-records/grade-s235"
+          ]
+        },
+        {
+          "attribute": "blueprints/remnant/attributes/material",
+          "targets": [
+            "sample-records/bar-rp40-6000"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/remnant-sheet-3",
+      "blueprint": "blueprints/remnant",
+      "facts": [
+        {
+          "attribute": "blueprints/remnant/attributes/name",
+          "value": "Pozostałość blachy 3 mm 1500×900"
+        },
+        {
+          "attribute": "blueprints/remnant/attributes/thickness_mm",
+          "value": 3
+        },
+        {
+          "attribute": "blueprints/remnant/attributes/width_mm",
+          "value": 1500
+        },
+        {
+          "attribute": "blueprints/remnant/attributes/length_mm",
+          "value": 900
+        },
+        {
+          "attribute": "blueprints/remnant/attributes/unit_weight_kg",
+          "value": 31.793
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/remnant/attributes/grade",
+          "targets": [
+            "sample-records/grade-s235"
+          ]
+        },
+        {
+          "attribute": "blueprints/remnant/attributes/material",
+          "targets": [
+            "sample-records/sheet-3-1500x3000"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/receipt-1",
+      "blueprint": "blueprints/stock_receipt",
+      "facts": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/quantity",
+          "value": 40
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/item",
+          "targets": [
+            "sample-records/bar-rp40-6000"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/receipt-2",
+      "blueprint": "blueprints/stock_receipt",
+      "facts": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/quantity",
+          "value": 12
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/item",
+          "targets": [
+            "sample-records/bar-rp40-4000"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/receipt-3",
+      "blueprint": "blueprints/stock_receipt",
+      "facts": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/quantity",
+          "value": 30
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/item",
+          "targets": [
+            "sample-records/bar-rp60-6000"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/receipt-4",
+      "blueprint": "blueprints/stock_receipt",
+      "facts": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/quantity",
+          "value": 25
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/item",
+          "targets": [
+            "sample-records/bar-l50-6000"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/receipt-5",
+      "blueprint": "blueprints/stock_receipt",
+      "facts": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/quantity",
+          "value": 15
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/item",
+          "targets": [
+            "sample-records/sheet-3-1500x3000"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/receipt-6",
+      "blueprint": "blueprints/stock_receipt",
+      "facts": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/quantity",
+          "value": 10
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/item",
+          "targets": [
+            "sample-records/sheet-3-1250x2500"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/receipt-7",
+      "blueprint": "blueprints/stock_receipt",
+      "facts": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/quantity",
+          "value": 6
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/item",
+          "targets": [
+            "sample-records/sheet-10-1500x3000"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/receipt-8",
+      "blueprint": "blueprints/stock_receipt",
+      "facts": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/quantity",
+          "value": 1
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/item",
+          "targets": [
+            "sample-records/remnant-rp40-2300"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/receipt-9",
+      "blueprint": "blueprints/stock_receipt",
+      "facts": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/quantity",
+          "value": 1
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/stock_receipt/attributes/item",
+          "targets": [
+            "sample-records/remnant-sheet-3"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/plate-base-plate",
+      "blueprint": "blueprints/cut_element",
+      "facts": [
+        {
+          "attribute": "blueprints/cut_element/attributes/name",
+          "value": "Płyta podstawy słupka"
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/code",
+          "value": "E-BASE-PLATE"
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/thickness_mm",
+          "value": 3
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/width_mm",
+          "value": 200
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/length_mm",
+          "value": 200
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/rotation_allowed",
+          "value": true
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/shaped",
+          "value": false
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/cut_element/attributes/grade",
+          "targets": [
+            "sample-records/grade-s235"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/plate-gusset",
+      "blueprint": "blueprints/cut_element",
+      "facts": [
+        {
+          "attribute": "blueprints/cut_element/attributes/name",
+          "value": "Blacha węzłowa"
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/code",
+          "value": "E-GUSSET"
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/thickness_mm",
+          "value": 3
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/width_mm",
+          "value": 260
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/length_mm",
+          "value": 340
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/rotation_allowed",
+          "value": true
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/shaped",
+          "value": false
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/cut_element/attributes/grade",
+          "targets": [
+            "sample-records/grade-s235"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/plate-cover",
+      "blueprint": "blueprints/cut_element",
+      "facts": [
+        {
+          "attribute": "blueprints/cut_element/attributes/name",
+          "value": "Osłona"
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/code",
+          "value": "E-COVER"
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/thickness_mm",
+          "value": 3
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/width_mm",
+          "value": 600
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/length_mm",
+          "value": 1200
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/rotation_allowed",
+          "value": false
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/shaped",
+          "value": false
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/cut_element/attributes/grade",
+          "targets": [
+            "sample-records/grade-s235"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/plate-flange",
+      "blueprint": "blueprints/cut_element",
+      "facts": [
+        {
+          "attribute": "blueprints/cut_element/attributes/name",
+          "value": "Kołnierz z otworami"
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/code",
+          "value": "E-FLANGE"
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/thickness_mm",
+          "value": 3
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/width_mm",
+          "value": 300
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/length_mm",
+          "value": 300
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/rotation_allowed",
+          "value": true
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/shaped",
+          "value": true
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/cut_element/attributes/grade",
+          "targets": [
+            "sample-records/grade-s235"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/plate-anchor-plate",
+      "blueprint": "blueprints/cut_element",
+      "facts": [
+        {
+          "attribute": "blueprints/cut_element/attributes/name",
+          "value": "Blacha kotwowa"
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/code",
+          "value": "E-ANCHOR-PLATE"
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/thickness_mm",
+          "value": 10
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/width_mm",
+          "value": 300
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/length_mm",
+          "value": 400
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/rotation_allowed",
+          "value": true
+        },
+        {
+          "attribute": "blueprints/cut_element/attributes/shaped",
+          "value": false
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/cut_element/attributes/grade",
+          "targets": [
+            "sample-records/grade-s355"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/spec-post",
+      "blueprint": "blueprints/profile",
+      "facts": [
+        {
+          "attribute": "blueprints/profile/attributes/name",
+          "value": "RP 40×40×3 1250 mm"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/code",
+          "value": "RP40-1250"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/section",
+          "value": "RP 40×40×3"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/length_mm",
+          "value": 1250
+        },
+        {
+          "attribute": "blueprints/profile/attributes/unit_weight_kg",
+          "value": 4.263
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/profile/attributes/grade",
+          "targets": [
+            "sample-records/grade-s235"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/product-post",
+      "blueprint": "blueprints/product",
+      "facts": [
+        {
+          "attribute": "blueprints/product/attributes/name",
+          "value": "Słupek ogrodzeniowy"
+        },
+        {
+          "attribute": "blueprints/product/attributes/code",
+          "value": "W-POST"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/product/attributes/spec",
+          "targets": [
+            "sample-records/spec-post"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/spec-rail",
+      "blueprint": "blueprints/profile",
+      "facts": [
+        {
+          "attribute": "blueprints/profile/attributes/name",
+          "value": "RP 40×40×3 2480 mm"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/code",
+          "value": "RP40-2480"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/section",
+          "value": "RP 40×40×3"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/length_mm",
+          "value": 2480
+        },
+        {
+          "attribute": "blueprints/profile/attributes/unit_weight_kg",
+          "value": 8.457
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/profile/attributes/grade",
+          "targets": [
+            "sample-records/grade-s235"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/product-rail",
+      "blueprint": "blueprints/product",
+      "facts": [
+        {
+          "attribute": "blueprints/product/attributes/name",
+          "value": "Poprzeczka"
+        },
+        {
+          "attribute": "blueprints/product/attributes/code",
+          "value": "W-RAIL"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/product/attributes/spec",
+          "targets": [
+            "sample-records/spec-rail"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/spec-brace",
+      "blueprint": "blueprints/profile",
+      "facts": [
+        {
+          "attribute": "blueprints/profile/attributes/name",
+          "value": "RP 40×40×3 860 mm"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/code",
+          "value": "RP40-860"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/section",
+          "value": "RP 40×40×3"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/length_mm",
+          "value": 860
+        },
+        {
+          "attribute": "blueprints/profile/attributes/unit_weight_kg",
+          "value": 2.933
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/profile/attributes/grade",
+          "targets": [
+            "sample-records/grade-s235"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/product-brace",
+      "blueprint": "blueprints/product",
+      "facts": [
+        {
+          "attribute": "blueprints/product/attributes/name",
+          "value": "Zastrzał"
+        },
+        {
+          "attribute": "blueprints/product/attributes/code",
+          "value": "W-BRACE"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/product/attributes/spec",
+          "targets": [
+            "sample-records/spec-brace"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/spec-frame-long",
+      "blueprint": "blueprints/profile",
+      "facts": [
+        {
+          "attribute": "blueprints/profile/attributes/name",
+          "value": "RP 60×40×3 1840 mm"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/code",
+          "value": "RP60-1840"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/section",
+          "value": "RP 60×40×3"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/length_mm",
+          "value": 1840
+        },
+        {
+          "attribute": "blueprints/profile/attributes/unit_weight_kg",
+          "value": 8.004
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/profile/attributes/grade",
+          "targets": [
+            "sample-records/grade-s235"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/product-frame-long",
+      "blueprint": "blueprints/product",
+      "facts": [
+        {
+          "attribute": "blueprints/product/attributes/name",
+          "value": "Rama, bok długi"
+        },
+        {
+          "attribute": "blueprints/product/attributes/code",
+          "value": "W-FRAME-LONG"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/product/attributes/spec",
+          "targets": [
+            "sample-records/spec-frame-long"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/spec-frame-short",
+      "blueprint": "blueprints/profile",
+      "facts": [
+        {
+          "attribute": "blueprints/profile/attributes/name",
+          "value": "RP 60×40×3 720 mm"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/code",
+          "value": "RP60-720"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/section",
+          "value": "RP 60×40×3"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/length_mm",
+          "value": 720
+        },
+        {
+          "attribute": "blueprints/profile/attributes/unit_weight_kg",
+          "value": 3.132
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/profile/attributes/grade",
+          "targets": [
+            "sample-records/grade-s235"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/product-frame-short",
+      "blueprint": "blueprints/product",
+      "facts": [
+        {
+          "attribute": "blueprints/product/attributes/name",
+          "value": "Rama, bok krótki"
+        },
+        {
+          "attribute": "blueprints/product/attributes/code",
+          "value": "W-FRAME-SHORT"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/product/attributes/spec",
+          "targets": [
+            "sample-records/spec-frame-short"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/spec-bracket",
+      "blueprint": "blueprints/profile",
+      "facts": [
+        {
+          "attribute": "blueprints/profile/attributes/name",
+          "value": "L 50×50×5 640 mm"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/code",
+          "value": "L50-640"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/section",
+          "value": "L 50×50×5"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/length_mm",
+          "value": 640
+        },
+        {
+          "attribute": "blueprints/profile/attributes/unit_weight_kg",
+          "value": 2.413
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/profile/attributes/grade",
+          "targets": [
+            "sample-records/grade-s355"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/product-bracket",
+      "blueprint": "blueprints/product",
+      "facts": [
+        {
+          "attribute": "blueprints/product/attributes/name",
+          "value": "Wspornik kątowy"
+        },
+        {
+          "attribute": "blueprints/product/attributes/code",
+          "value": "W-BRACKET"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/product/attributes/spec",
+          "targets": [
+            "sample-records/spec-bracket"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/spec-lintel",
+      "blueprint": "blueprints/profile",
+      "facts": [
+        {
+          "attribute": "blueprints/profile/attributes/name",
+          "value": "L 50×50×5 1530 mm"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/code",
+          "value": "L50-1530"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/section",
+          "value": "L 50×50×5"
+        },
+        {
+          "attribute": "blueprints/profile/attributes/length_mm",
+          "value": 1530
+        },
+        {
+          "attribute": "blueprints/profile/attributes/unit_weight_kg",
+          "value": 5.768
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/profile/attributes/grade",
+          "targets": [
+            "sample-records/grade-s355"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/product-lintel",
+      "blueprint": "blueprints/product",
+      "facts": [
+        {
+          "attribute": "blueprints/product/attributes/name",
+          "value": "Nadproże"
+        },
+        {
+          "attribute": "blueprints/product/attributes/code",
+          "value": "W-LINTEL"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/product/attributes/spec",
+          "targets": [
+            "sample-records/spec-lintel"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/customer-1",
+      "blueprint": "blueprints/customer",
+      "facts": [
+        {
+          "attribute": "blueprints/customer/attributes/name",
+          "value": "Ogrodzenia Brzozowscy"
+        },
+        {
+          "attribute": "blueprints/customer/attributes/city",
+          "value": "Kalisz"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/customer-2",
+      "blueprint": "blueprints/customer",
+      "facts": [
+        {
+          "attribute": "blueprints/customer/attributes/name",
+          "value": "Konstrukcje Leśne"
+        },
+        {
+          "attribute": "blueprints/customer/attributes/city",
+          "value": "Ostrów"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/customer-3",
+      "blueprint": "blueprints/customer",
+      "facts": [
+        {
+          "attribute": "blueprints/customer/attributes/name",
+          "value": "Hale i Wiaty Nowak"
+        },
+        {
+          "attribute": "blueprints/customer/attributes/city",
+          "value": "Jarocin"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/order-1",
+      "blueprint": "blueprints/customer_order",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order/attributes/number",
+          "value": "ZK/2026/101"
+        },
+        {
+          "attribute": "blueprints/customer_order/attributes/status",
+          "value": "accepted"
+        },
+        {
+          "attribute": "blueprints/customer_order/attributes/due_date",
+          "value": "2026-12-10"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order/attributes/customer",
+          "targets": [
+            "sample-records/customer-1"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-1-line-1",
+      "blueprint": "blueprints/customer_order_line",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/quantity",
+          "value": 48
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/customer_order",
+          "targets": [
+            "sample-records/order-1"
+          ]
+        },
+        {
+          "attribute": "blueprints/customer_order_line/attributes/item",
+          "targets": [
+            "sample-records/product-post"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-1-line-2",
+      "blueprint": "blueprints/customer_order_line",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/quantity",
+          "value": 24
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/customer_order",
+          "targets": [
+            "sample-records/order-1"
+          ]
+        },
+        {
+          "attribute": "blueprints/customer_order_line/attributes/item",
+          "targets": [
+            "sample-records/product-rail"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-1-line-3",
+      "blueprint": "blueprints/customer_order_line",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/quantity",
+          "value": 30
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/customer_order",
+          "targets": [
+            "sample-records/order-1"
+          ]
+        },
+        {
+          "attribute": "blueprints/customer_order_line/attributes/item",
+          "targets": [
+            "sample-records/product-brace"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-2",
+      "blueprint": "blueprints/customer_order",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order/attributes/number",
+          "value": "ZK/2026/102"
+        },
+        {
+          "attribute": "blueprints/customer_order/attributes/status",
+          "value": "accepted"
+        },
+        {
+          "attribute": "blueprints/customer_order/attributes/due_date",
+          "value": "2026-12-12"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order/attributes/customer",
+          "targets": [
+            "sample-records/customer-2"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-2-line-1",
+      "blueprint": "blueprints/customer_order_line",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/quantity",
+          "value": 16
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/customer_order",
+          "targets": [
+            "sample-records/order-2"
+          ]
+        },
+        {
+          "attribute": "blueprints/customer_order_line/attributes/item",
+          "targets": [
+            "sample-records/product-frame-long"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-2-line-2",
+      "blueprint": "blueprints/customer_order_line",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/quantity",
+          "value": 16
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/customer_order",
+          "targets": [
+            "sample-records/order-2"
+          ]
+        },
+        {
+          "attribute": "blueprints/customer_order_line/attributes/item",
+          "targets": [
+            "sample-records/product-frame-short"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-2-line-3",
+      "blueprint": "blueprints/customer_order_line",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/quantity",
+          "value": 40
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/customer_order",
+          "targets": [
+            "sample-records/order-2"
+          ]
+        },
+        {
+          "attribute": "blueprints/customer_order_line/attributes/item",
+          "targets": [
+            "sample-records/product-bracket"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-3",
+      "blueprint": "blueprints/customer_order",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order/attributes/number",
+          "value": "ZK/2026/103"
+        },
+        {
+          "attribute": "blueprints/customer_order/attributes/status",
+          "value": "new"
+        },
+        {
+          "attribute": "blueprints/customer_order/attributes/due_date",
+          "value": "2026-12-18"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order/attributes/customer",
+          "targets": [
+            "sample-records/customer-3"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-3-line-1",
+      "blueprint": "blueprints/customer_order_line",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/quantity",
+          "value": 20
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/customer_order",
+          "targets": [
+            "sample-records/order-3"
+          ]
+        },
+        {
+          "attribute": "blueprints/customer_order_line/attributes/item",
+          "targets": [
+            "sample-records/product-post"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-3-line-2",
+      "blueprint": "blueprints/customer_order_line",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/quantity",
+          "value": 12
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/customer_order",
+          "targets": [
+            "sample-records/order-3"
+          ]
+        },
+        {
+          "attribute": "blueprints/customer_order_line/attributes/item",
+          "targets": [
+            "sample-records/product-lintel"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-3-line-3",
+      "blueprint": "blueprints/customer_order_line",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/quantity",
+          "value": 24
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/customer_order",
+          "targets": [
+            "sample-records/order-3"
+          ]
+        },
+        {
+          "attribute": "blueprints/customer_order_line/attributes/item",
+          "targets": [
+            "sample-records/product-bracket"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-4",
+      "blueprint": "blueprints/customer_order",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order/attributes/number",
+          "value": "ZK/2026/104"
+        },
+        {
+          "attribute": "blueprints/customer_order/attributes/status",
+          "value": "new"
+        },
+        {
+          "attribute": "blueprints/customer_order/attributes/due_date",
+          "value": "2027-01-08"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order/attributes/customer",
+          "targets": [
+            "sample-records/customer-1"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-4-line-1",
+      "blueprint": "blueprints/customer_order_line",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/quantity",
+          "value": 18
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/customer_order",
+          "targets": [
+            "sample-records/order-4"
+          ]
+        },
+        {
+          "attribute": "blueprints/customer_order_line/attributes/item",
+          "targets": [
+            "sample-records/product-rail"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-4-line-2",
+      "blueprint": "blueprints/customer_order_line",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/quantity",
+          "value": 22
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/customer_order",
+          "targets": [
+            "sample-records/order-4"
+          ]
+        },
+        {
+          "attribute": "blueprints/customer_order_line/attributes/item",
+          "targets": [
+            "sample-records/product-brace"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-4-line-3",
+      "blueprint": "blueprints/customer_order_line",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/quantity",
+          "value": 6
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/customer_order",
+          "targets": [
+            "sample-records/order-4"
+          ]
+        },
+        {
+          "attribute": "blueprints/customer_order_line/attributes/item",
+          "targets": [
+            "sample-records/product-frame-long"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-5",
+      "blueprint": "blueprints/customer_order",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order/attributes/number",
+          "value": "ZK/2026/105"
+        },
+        {
+          "attribute": "blueprints/customer_order/attributes/status",
+          "value": "accepted"
+        },
+        {
+          "attribute": "blueprints/customer_order/attributes/due_date",
+          "value": "2026-12-15"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order/attributes/customer",
+          "targets": [
+            "sample-records/customer-3"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-5-line-1",
+      "blueprint": "blueprints/customer_order_line",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/quantity",
+          "value": 60
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/customer_order",
+          "targets": [
+            "sample-records/order-5"
+          ]
+        },
+        {
+          "attribute": "blueprints/customer_order_line/attributes/item",
+          "targets": [
+            "sample-records/plate-base-plate"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-5-line-2",
+      "blueprint": "blueprints/customer_order_line",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/quantity",
+          "value": 40
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/customer_order",
+          "targets": [
+            "sample-records/order-5"
+          ]
+        },
+        {
+          "attribute": "blueprints/customer_order_line/attributes/item",
+          "targets": [
+            "sample-records/plate-gusset"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-5-line-3",
+      "blueprint": "blueprints/customer_order_line",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/quantity",
+          "value": 6
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/customer_order",
+          "targets": [
+            "sample-records/order-5"
+          ]
+        },
+        {
+          "attribute": "blueprints/customer_order_line/attributes/item",
+          "targets": [
+            "sample-records/plate-cover"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-5-line-4",
+      "blueprint": "blueprints/customer_order_line",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/quantity",
+          "value": 12
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/customer_order",
+          "targets": [
+            "sample-records/order-5"
+          ]
+        },
+        {
+          "attribute": "blueprints/customer_order_line/attributes/item",
+          "targets": [
+            "sample-records/plate-flange"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/order-5-line-5",
+      "blueprint": "blueprints/customer_order_line",
+      "facts": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/quantity",
+          "value": 16
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/customer_order_line/attributes/customer_order",
+          "targets": [
+            "sample-records/order-5"
+          ]
+        },
+        {
+          "attribute": "blueprints/customer_order_line/attributes/item",
+          "targets": [
+            "sample-records/plate-anchor-plate"
+          ]
+        }
+      ]
+    }
+  ]
+}

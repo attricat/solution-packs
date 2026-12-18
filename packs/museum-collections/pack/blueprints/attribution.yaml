@@ -1,0 +1,142 @@
+format_version: 1
+code: attribution
+name: "{{Attribution}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["object", "creator", "role", "assessment"],
+    "properties": {
+      "object": {"type": "array", "minItems": 1},
+      "creator": {"type": "array", "minItems": 1}
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {"assessment": {"enum": ["established", "disputed", "rejected"]}},
+          "required": ["assessment"]
+        },
+        "then": {"required": ["rationale", "assessed_on", "assessor"]}
+      }
+    ],
+    "x-attricat-checks": [
+      {
+        "code": "assessed-not-future",
+        "predicate": {
+          "type": "relative_date",
+          "attribute_code": "assessed_on",
+          "op": "lte",
+          "offset_days": 0
+        },
+        "message": "The assessment date cannot be in the future."
+      }
+    ]
+  }
+
+attributes:
+  - code: object
+    name: "{{Object}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/collection-object
+
+  - code: creator
+    name: "{{Creator}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/creator
+
+  - code: role
+    name: "{{Role}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": [
+          "maker", "designer", "workshop_of", "attributed_to", "circle_of", "after", "manufacturer"
+        ]
+      }
+
+  - code: assessment
+    name: "{{Assessment}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["possible", "probable", "established", "disputed", "rejected"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "possible", "label": "{{Possible|status}}", "tone": "info"},
+            {"code": "probable", "label": "{{Probable|status}}", "tone": "info"},
+            {"code": "established", "label": "{{Established|status}}", "tone": "success"},
+            {"code": "disputed", "label": "{{Disputed|status}}", "tone": "warning"},
+            {"code": "rejected", "label": "{{Rejected|status}}", "tone": "default"}
+          ]
+        }
+      }
+    default_value: possible
+
+  - code: rationale
+    name: "{{Rationale}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+  - code: assessed_on
+    name: "{{Assessed On}}"
+    value_type: date
+    context_editable: default
+
+  - code: assessor
+    name: "{{Assessor}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/party
+
+  - code: evidence
+    name: "{{Evidence}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [role, assessment]
+  detail:
+    type: stack
+    children:
+      - type: relationship_list
+        field: object
+      - type: relationship_list
+        field: creator
+      - type: field
+        field: role
+      - type: field
+        field: assessment
+      - type: field
+        field: rationale
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: assessed_on
+      - type: relationship_list
+        field: assessor
+      - type: field
+        field: evidence
+        component:
+          id: attricat.markdown_display
+          version: 1
+  table:
+    type: table
+    columns:
+      - field: role
+      - field: assessment
+      - field: assessed_on

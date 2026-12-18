@@ -1,0 +1,19 @@
+format_version: 1
+code: asset-review-flag
+name: Asset has no unacknowledged license changes
+blueprint: blueprints/digital_asset
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC
+
+predicate:
+  type: compare
+  attribute_code: dam_review_required
+  op: eq
+  value: false

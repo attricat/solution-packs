@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Reserved vehicles",
+  "description": "Vehicles held for a customer, by reservation expiry",
+  "state": {
+    "blueprint": "blueprints/vehicle",
+    "attributeFilters": [{"field": "sale_status", "operator": "eq", "value": "reserved"}],
+    "sort": {"field": "reserved_until", "direction": "asc"}
+  }
+}

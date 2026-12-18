@@ -1,0 +1,25 @@
+format_version: 1
+code: scrap
+name: Złom
+kind: record
+record_schema: '{"type": "object", "required": ["name", "code"]}'
+views:
+  dropdown_option: {type: dropdown_option, fields: [name]}
+  table:
+    type: table
+    columns: [{field: name}, {field: code}, {field: family}]
+unique_keys:
+  - {code: code, attributes: [code]}
+attributes:
+  - code: name
+    name: Nazwa
+    value_type: string
+  - code: code
+    name: Kod
+    value_type: string
+  - code: family
+    name: Rodzina
+    value_type: string
+    value_schema: |-
+      {"type": "string", "enum": ["carbon_steel", "stainless_steel", "aluminium", "other"],
+       "x-attricat-enum-labels": {"carbon_steel": "Stal węglowa", "stainless_steel": "Stal nierdzewna", "aluminium": "Aluminium", "other": "Inne"}}

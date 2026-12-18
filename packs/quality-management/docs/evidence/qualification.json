@@ -1,0 +1,371 @@
+{
+  "pack": "attricat.quality-management",
+  "version": "0.1.0",
+  "archive_sha256": "065b2b9646b5615db8fbcdb68b34ef7c0bda6edb230bbc15dd8b74198e6819d9",
+  "plan_id": "60f3dd3e-da3a-47f1-8fea-ba337deb2d75",
+  "application_id": "e66a6b01-09c4-4226-b4c8-b085711d0f60",
+  "prefix": "qualityqualified",
+  "steps": {
+    "completed": 37,
+    "total": 37
+  },
+  "runtime": {
+    "api": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+    "web": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+    "cli": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+    "branch": "main"
+  },
+  "contracts": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+  "prerequisite": {
+    "id": "attricat.plm",
+    "mapped": [
+      ["blueprints/bom", "plm_bom"],
+      ["blueprints/bom_item", "plm_bom_item"],
+      ["blueprints/material", "plm_material"],
+      ["blueprints/product", "plm_product"],
+      ["blueprints/product_revision", "plm_product_revision"],
+      ["blueprints/supplier", "plm_supplier"]
+    ]
+  },
+  "offline_tests": 26,
+  "business": {
+    "pack": "attricat.quality-management",
+    "archive_sha256": "065b2b9646b5615db8fbcdb68b34ef7c0bda6edb230bbc15dd8b74198e6819d9",
+    "passed": 13,
+    "tests": [
+      "five local models reuse the exact PLM closure and install eight initial-state samples",
+      "business identities normalize; code/revision pairs and record codes reject duplicates and races",
+      "specification limits are ordered, bounded and required; activation is permissioned and locks content",
+      "inspection scope matches its specification; start needs an inspector and Active specification",
+      "results copy the exact specification snapshot; outcomes agree with inclusive limits",
+      "completion needs recorded results, ordered dates and notes; only publishers complete or correct",
+      "nonconformances keep inspection scope and accept only recorded failures from that inspection",
+      "corrective actions require real responsibility, review evidence and a non-future closure date",
+      "resolution is gated by closed actions; resolved records lock and correction reopens in order",
+      "status changes require optimistic preconditions; stale or skipped decisions are atomic rejections",
+      "the full operator scenario runs through separate saves with incoming traceability",
+      "presence and current-member queues find unassigned and assigned corrective actions",
+      "warning rules report overdue, scope and evidence findings without changing records"
+    ]
+  },
+  "additional": {
+    "pack": "attricat.quality-management",
+    "archive_sha256": "065b2b9646b5615db8fbcdb68b34ef7c0bda6edb230bbc15dd8b74198e6819d9",
+    "passed": 9,
+    "tests": [
+      "user and team responsibility resolve @me per caller, follow membership and keep deleted labels",
+      "a second publisher may close an action naming someone else: reviewers route work, not authorize it",
+      "locks also stop appends, batches, history restoration and deletion of fixed records",
+      "identities and chronology are revalidated on append and history restoration",
+      "operational facts are default-context only and status graphs cannot be skipped or rewound",
+      "the ordinary batch endpoint cannot bypass Quality checks and rolls back earlier operations",
+      "a manually created migration fixture must satisfy the Quality outcome constraints",
+      "later Draft specification edits surface as findings without rewriting inspections or results",
+      "read-only and no-read callers cannot mutate or disclose quality records or administration"
+    ]
+  },
+  "installation": [
+    "PASS no-sample install reuses the PLM closure, retries the original plan and preserves navigation",
+    "PASS existing-code collisions block without overwrite",
+    "PASS exact local reuse and preservation of workspace-authored lexicon entries",
+    "PASS incompatible explicit local map blocks",
+    "PASS prerequisite-owned shared blueprints cannot be explicitly remapped",
+    "PASS missing prerequisite blocks planning; nothing is installed",
+    "PASS incompatible prerequisite range blocks planning; nothing is installed",
+    "PASS interrupted-request original-plan recovery",
+    "PASS concurrent application converges without duplicate resources",
+    "PASS stale plan refuses an unreviewed existing target",
+    "PASS all publication/navigation post-apply checks",
+    "PASS the same release and exact mappings cannot reserve duplicate samples in a new plan",
+    "PASS original sample plan retries preserve identities and subsequent business edits",
+    "PASS another seed refreshes a shared pack-origin term but preserves a workspace override"
+  ],
+  "setup_checks": {
+    "passed": 22,
+    "total": 22
+  },
+  "english_lexicon": {
+    "composed_references": 335,
+    "translated": 335,
+    "untranslated": 0,
+    "missing_plural_categories": 0,
+    "orphaned": 0
+  },
+  "sample_walkthrough": [
+    {
+      "name": "activate specification",
+      "key": "width",
+      "state": "active"
+    },
+    {
+      "name": "start inspection",
+      "key": "inspection",
+      "state": "in_progress"
+    },
+    {
+      "name": "record failed result",
+      "key": "failed-result",
+      "state": "recorded"
+    },
+    {
+      "name": "complete inspection",
+      "key": "inspection",
+      "state": "completed"
+    },
+    {
+      "name": "submit nonconformance review",
+      "key": "nonconformance",
+      "state": "under_review"
+    },
+    {
+      "name": "assign and start action",
+      "key": "action",
+      "state": "in_progress"
+    },
+    {
+      "name": "submit action for review",
+      "key": "action",
+      "state": "ready_for_review"
+    },
+    {
+      "name": "close action",
+      "key": "action",
+      "state": "closed"
+    },
+    {
+      "name": "resolve nonconformance",
+      "key": "nonconformance",
+      "state": "resolved"
+    }
+  ],
+  "saved_queues": [
+    {
+      "key": "open-nonconformances",
+      "count": 11,
+      "filter": {
+        "field": "nc_state",
+        "operator": "eq",
+        "value": "open"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "nonconformances-review",
+      "count": 1,
+      "filter": {
+        "field": "nc_state",
+        "operator": "eq",
+        "value": "under_review"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "inspections-progress",
+      "count": 18,
+      "filter": {
+        "field": "inspection_state",
+        "operator": "eq",
+        "value": "in_progress"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "failed-results",
+      "count": 20,
+      "filter": {
+        "field": "outcome",
+        "operator": "eq",
+        "value": "fail"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "actions-review",
+      "count": 1,
+      "filter": {
+        "field": "action_state",
+        "operator": "eq",
+        "value": "ready_for_review"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "my-actions",
+      "count": 9,
+      "filter": {
+        "field": "responsible",
+        "operator": "eq",
+        "value": "@me"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "my-reviews",
+      "count": 7,
+      "filter": {
+        "field": "reviewer",
+        "operator": "eq",
+        "value": "@me"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "unassigned-actions",
+      "count": 7,
+      "filter": {
+        "field": "responsible",
+        "operator": "is_set",
+        "value": false
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    }
+  ],
+  "native_ui": [
+    {
+      "view": "inspection",
+      "mode": "light",
+      "page_errors": []
+    },
+    {
+      "view": "result",
+      "mode": "light",
+      "page_errors": []
+    },
+    {
+      "view": "nonconformance",
+      "mode": "light",
+      "page_errors": []
+    },
+    {
+      "view": "editor",
+      "mode": "light",
+      "page_errors": []
+    },
+    {
+      "view": "polish-fallback",
+      "mode": "light",
+      "page_errors": []
+    },
+    {
+      "view": "inspection",
+      "mode": "dark",
+      "page_errors": []
+    },
+    {
+      "view": "result",
+      "mode": "dark",
+      "page_errors": []
+    },
+    {
+      "view": "nonconformance",
+      "mode": "dark",
+      "page_errors": []
+    },
+    {
+      "view": "editor",
+      "mode": "dark",
+      "page_errors": []
+    },
+    {
+      "view": "polish-fallback",
+      "mode": "dark",
+      "page_errors": []
+    }
+  ],
+  "unassigned_queue_screens": [
+    {
+      "view": "unassigned-queue",
+      "mode": "light",
+      "rows": 7,
+      "sample_action_listed": true,
+      "page_errors": []
+    },
+    {
+      "view": "unassigned-queue",
+      "mode": "dark",
+      "rows": 7,
+      "sample_action_listed": true,
+      "page_errors": []
+    }
+  ],
+  "scheduled_runs": [
+    {
+      "rule": "rules/failed-results",
+      "status": "completed",
+      "created_at": "2026-10-06T07:00:00.318641Z",
+      "completed_at": "2026-10-06T07:00:01.384758Z",
+      "candidates_evaluated": 29,
+      "findings_created": 13,
+      "findings_resolved": 0,
+      "truncated": false
+    },
+    {
+      "rule": "rules/resolved-actions",
+      "status": "completed",
+      "created_at": "2026-10-06T07:00:00.318641Z",
+      "completed_at": "2026-10-06T07:00:01.269005Z",
+      "candidates_evaluated": 14,
+      "findings_created": 0,
+      "findings_resolved": 0,
+      "truncated": false
+    },
+    {
+      "rule": "rules/result-traceability",
+      "status": "completed",
+      "created_at": "2026-10-06T07:00:00.318641Z",
+      "completed_at": "2026-10-06T07:00:01.393515Z",
+      "candidates_evaluated": 29,
+      "findings_created": 0,
+      "findings_resolved": 0,
+      "truncated": false
+    },
+    {
+      "rule": "rules/nonconformance-evidence",
+      "status": "completed",
+      "created_at": "2026-10-06T07:00:00.318641Z",
+      "completed_at": "2026-10-06T07:00:01.254961Z",
+      "candidates_evaluated": 14,
+      "findings_created": 0,
+      "findings_resolved": 0,
+      "truncated": false
+    },
+    {
+      "rule": "rules/overdue-actions",
+      "status": "completed",
+      "created_at": "2026-10-06T07:00:00.318641Z",
+      "completed_at": "2026-10-06T07:00:01.293733Z",
+      "candidates_evaluated": 17,
+      "findings_created": 0,
+      "findings_resolved": 0,
+      "truncated": false
+    },
+    {
+      "rule": "rules/inspection-results",
+      "status": "completed",
+      "created_at": "2026-10-06T07:00:00.318641Z",
+      "completed_at": "2026-10-06T07:00:01.217595Z",
+      "candidates_evaluated": 24,
+      "findings_created": 0,
+      "findings_resolved": 0,
+      "truncated": false
+    },
+    {
+      "rule": "rules/inspection-scope",
+      "status": "completed",
+      "created_at": "2026-10-06T07:00:00.318641Z",
+      "completed_at": "2026-10-06T07:00:01.207508Z",
+      "candidates_evaluated": 24,
+      "findings_created": 0,
+      "findings_resolved": 0,
+      "truncated": false
+    }
+  ]
+}

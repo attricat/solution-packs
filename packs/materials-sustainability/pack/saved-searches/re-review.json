@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Changed evidence requiring re-review",
+  "state": {
+    "blueprint": "blueprints/material-assessment",
+    "attributeFilters": [
+      {
+        "field": "sustainability_review_required",
+        "operator": "eq",
+        "value": true
+      }
+    ]
+  }
+}

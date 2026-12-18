@@ -1,0 +1,187 @@
+format_version: 1
+code: movement
+name: "{{Movement}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["object", "destination", "reason", "movement_state"],
+    "properties": {
+      "object": {"type": "array", "minItems": 1},
+      "destination": {"type": "array", "minItems": 1}
+    },
+    "x-attricat-checks": [
+      {
+        "code": "distinct-locations",
+        "predicate": {
+          "type": "compare",
+          "attribute_code": "origin",
+          "op": "disjoint",
+          "other_attribute_code": "destination"
+        },
+        "message": "Origin and destination must differ."
+      },
+      {
+        "code": "loan-object",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "loan",
+          "quantifier": "none",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "objects",
+            "op": "disjoint",
+            "subject_attribute_code": "object"
+          }
+        },
+        "message": "The object must be one of the linked loan’s objects."
+      }
+    ]
+  }
+
+attributes:
+  - code: object
+    name: "{{Object}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/collection-object
+
+  - code: origin
+    name: "{{Origin}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/collection-location
+
+  - code: destination
+    name: "{{Destination}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/collection-location
+
+  - code: loan
+    name: "{{Loan}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/loan
+
+  - code: moved_at
+    name: "{{Moved At}}"
+    value_type: datetime
+    context_editable: default
+
+  - code: responsible
+    name: "{{Responsible}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/party
+
+  - code: reason
+    name: "{{Reason}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["storage", "exhibition", "loan_dispatch", "loan_return", "conservation", "inventory"]
+      }
+
+  - code: receipt_evidence
+    name: "{{Receipt Evidence}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+  - code: movement_state
+    name: "{{Movement State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["planned", "completed", "cancelled"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "planned", "label": "{{Planned|status}}", "tone": "default"},
+            {"code": "completed", "label": "{{Completed|status}}", "tone": "success", "lock": "all"},
+            {"code": "cancelled", "label": "{{Cancelled|status}}", "tone": "default", "lock": "all"}
+          ],
+          "transitions": [
+            {"from": null, "to": "planned"},
+            {
+              "from": "planned",
+              "to": "completed",
+              "code": "complete",
+              "conditions": [
+                {
+                  "code": "required-moved_at",
+                  "predicate": {"type": "required", "attribute_code": "moved_at"},
+                  "message": "Record moved at before this transition."
+                },
+                {
+                  "code": "required-responsible",
+                  "predicate": {"type": "required", "attribute_code": "responsible"},
+                  "message": "Record responsible before this transition."
+                },
+                {
+                  "code": "required-receipt_evidence",
+                  "predicate": {"type": "required", "attribute_code": "receipt_evidence"},
+                  "message": "Record receipt evidence before this transition."
+                },
+                {
+                  "code": "moved-not-future",
+                  "predicate": {
+                    "type": "relative_date",
+                    "attribute_code": "moved_at",
+                    "op": "lte",
+                    "offset_days": 0
+                  },
+                  "message": "The movement time cannot be in the future."
+                }
+              ]
+            },
+            {"from": "planned", "to": "cancelled", "code": "cancel"}
+          ]
+        }
+      }
+    default_value: planned
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [reason, moved_at]
+  detail:
+    type: stack
+    children:
+      - type: relationship_list
+        field: object
+      - type: relationship_list
+        field: origin
+      - type: relationship_list
+        field: destination
+      - type: relationship_list
+        field: loan
+      - type: field
+        field: moved_at
+      - type: relationship_list
+        field: responsible
+      - type: field
+        field: reason
+      - type: field
+        field: receipt_evidence
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: movement_state
+  table:
+    type: table
+    columns:
+      - field: moved_at
+      - field: reason
+      - field: movement_state

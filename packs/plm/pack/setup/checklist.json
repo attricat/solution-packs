@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "items": [
+    {
+      "key": "checklist/published",
+      "title": "Confirm published blueprints",
+      "markdown": "Review the installed blueprints and Explore navigation.",
+      "check": "checks/product-published"
+    }
+  ]
+}

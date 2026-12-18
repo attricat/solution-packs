@@ -1,0 +1,143 @@
+{
+  "manifest_version": 1,
+  "id": "attricat.mro",
+  "name": "Maintenance and Asset Management",
+  "version": "0.1.0",
+  "description": "Physical asset hierarchies, assigned maintenance work, inspections and operational spare-part usage.",
+  "attricat": {
+    "host_api": ">=1.0.0, <2.0.0"
+  },
+  "documentation": {
+    "readme": {
+      "path": "README.md"
+    },
+    "release_notes": {
+      "path": "RELEASE_NOTES.md"
+    },
+    "setup_checklist": {
+      "path": "setup/checklist.json"
+    }
+  },
+  "checks": {
+    "path": "checks/checks.json"
+  },
+  "resources": {
+    "blueprints": [
+      {
+        "key": "blueprints/location",
+        "path": "blueprints/location.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/asset",
+        "path": "blueprints/asset.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/maintenance-plan",
+        "path": "blueprints/maintenance-plan.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/work-order",
+        "path": "blueprints/work-order.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/inspection",
+        "path": "blueprints/inspection.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/spare-part",
+        "path": "blueprints/spare-part.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/part-usage",
+        "path": "blueprints/part-usage.yaml",
+        "required": true
+      }
+    ],
+    "workspace_settings": [
+      {
+        "key": "workspace/explore-navigation",
+        "path": "workspace/explore-navigation.json",
+        "required": true
+      },
+      {
+        "key": "workspace/lexicon",
+        "path": "workspace/lexicon.json",
+        "required": true
+      }
+    ],
+    "rules": [
+      {
+        "key": "rules/work-order-due",
+        "path": "rules/work-order-due.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/work-order-plan-asset",
+        "path": "rules/work-order-plan-asset.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/inspection-order-asset",
+        "path": "rules/inspection-order-asset.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/inspection-result",
+        "path": "rules/inspection-result.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/part-usage-unit",
+        "path": "rules/part-usage-unit.yaml",
+        "required": true
+      }
+    ],
+    "saved_searches": [
+      {
+        "key": "saved-searches/open-orders",
+        "path": "saved-searches/open-orders.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/in-progress",
+        "path": "saved-searches/in-progress.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/my-work",
+        "path": "saved-searches/my-work.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/completed",
+        "path": "saved-searches/completed.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/failed-inspections",
+        "path": "saved-searches/failed-inspections.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/inconclusive-inspections",
+        "path": "saved-searches/inconclusive-inspections.json",
+        "required": true
+      }
+    ],
+    "sample_data": {
+      "key": "sample-data/default",
+      "path": "sample-data/sample-data.json",
+      "files": [
+        {
+          "path": "sample-data/files/technical-note.txt"
+        }
+      ]
+    }
+  }
+}

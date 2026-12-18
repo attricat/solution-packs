@@ -1,0 +1,197 @@
+{
+  "format_version": 1,
+  "checks": [
+    {
+      "key": "checks/party-published",
+      "title": "party is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/party"
+      }
+    },
+    {
+      "key": "checks/party-navigation",
+      "title": "party appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/party"
+      }
+    },
+    {
+      "key": "checks/collection-location-published",
+      "title": "collection-location is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/collection-location"
+      }
+    },
+    {
+      "key": "checks/collection-location-navigation",
+      "title": "collection-location appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/collection-location"
+      }
+    },
+    {
+      "key": "checks/classification-published",
+      "title": "classification is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/classification"
+      }
+    },
+    {
+      "key": "checks/classification-navigation",
+      "title": "classification appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/classification"
+      }
+    },
+    {
+      "key": "checks/creator-published",
+      "title": "creator is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/creator"
+      }
+    },
+    {
+      "key": "checks/creator-navigation",
+      "title": "creator appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/creator"
+      }
+    },
+    {
+      "key": "checks/accession-published",
+      "title": "accession is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/accession"
+      }
+    },
+    {
+      "key": "checks/accession-navigation",
+      "title": "accession appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/accession"
+      }
+    },
+    {
+      "key": "checks/collection-object-published",
+      "title": "collection-object is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/collection-object"
+      }
+    },
+    {
+      "key": "checks/collection-object-navigation",
+      "title": "collection-object appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/collection-object"
+      }
+    },
+    {
+      "key": "checks/attribution-published",
+      "title": "attribution is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/attribution"
+      }
+    },
+    {
+      "key": "checks/attribution-navigation",
+      "title": "attribution appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/attribution"
+      }
+    },
+    {
+      "key": "checks/provenance-event-published",
+      "title": "provenance-event is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/provenance-event"
+      }
+    },
+    {
+      "key": "checks/provenance-event-navigation",
+      "title": "provenance-event appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/provenance-event"
+      }
+    },
+    {
+      "key": "checks/exhibition-published",
+      "title": "exhibition is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/exhibition"
+      }
+    },
+    {
+      "key": "checks/exhibition-navigation",
+      "title": "exhibition appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/exhibition"
+      }
+    },
+    {
+      "key": "checks/loan-published",
+      "title": "loan is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/loan"
+      }
+    },
+    {
+      "key": "checks/loan-navigation",
+      "title": "loan appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/loan"
+      }
+    },
+    {
+      "key": "checks/movement-published",
+      "title": "movement is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/movement"
+      }
+    },
+    {
+      "key": "checks/movement-navigation",
+      "title": "movement appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/movement"
+      }
+    },
+    {
+      "key": "checks/condition-report-published",
+      "title": "condition-report is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/condition-report"
+      }
+    },
+    {
+      "key": "checks/condition-report-navigation",
+      "title": "condition-report appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/condition-report"
+      }
+    }
+  ]
+}

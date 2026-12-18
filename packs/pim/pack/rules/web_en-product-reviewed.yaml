@@ -1,0 +1,19 @@
+format_version: 1
+code: web_en-product-reviewed
+name: "Web US: Product editorial review is complete"
+blueprint: blueprints/product_information
+context: contexts/web_en
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: compare
+  attribute_code: editorial_state
+  op: eq
+  value: reviewed

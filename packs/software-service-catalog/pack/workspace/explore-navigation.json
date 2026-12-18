@@ -1,0 +1,30 @@
+{
+  "format_version": 1,
+  "kind": "explore_navigation",
+  "entries": [
+    {
+      "blueprint": "blueprints/owning-team",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/license",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/software-application",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/software-service",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/api",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/dependency",
+      "visible_to_role_codes": []
+    }
+  ]
+}

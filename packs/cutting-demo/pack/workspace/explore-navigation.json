@@ -1,0 +1,45 @@
+{
+  "format_version": 1,
+  "kind": "explore_navigation",
+  "entries": [
+    {
+      "blueprint": "blueprints/customer_order"
+    },
+    {
+      "blueprint": "blueprints/production_order"
+    },
+    {
+      "blueprint": "blueprints/stock_item"
+    },
+    {
+      "blueprint": "blueprints/stock_receipt"
+    },
+    {
+      "blueprint": "blueprints/profile"
+    },
+    {
+      "blueprint": "blueprints/sheet"
+    },
+    {
+      "blueprint": "blueprints/remnant"
+    },
+    {
+      "blueprint": "blueprints/product"
+    },
+    {
+      "blueprint": "blueprints/cut_element"
+    },
+    {
+      "blueprint": "blueprints/machine"
+    },
+    {
+      "blueprint": "blueprints/customer"
+    },
+    {
+      "blueprint": "blueprints/material_grade"
+    },
+    {
+      "blueprint": "blueprints/scrap"
+    }
+  ]
+}

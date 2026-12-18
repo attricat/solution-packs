@@ -1,0 +1,33 @@
+format_version: 1
+code: support-current
+name: Supporting candidate fitment remains validated
+blueprint: blueprints/substitute
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: relation_kind
+      op: eq
+      value: cross_reference
+    - type: linked
+      relationship_code: compatibility_supporting_fitment
+      predicate:
+        type: all_of
+        predicates:
+          - type: compare
+            attribute_code: qualification_state
+            op: eq
+            value: validated
+          - type: compare
+            attribute_code: compatibility_review_required
+            op: eq
+            value: false

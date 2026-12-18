@@ -1,0 +1,101 @@
+{
+  "format_version": 1,
+  "checks": [
+    {
+      "key": "checks/product-published",
+      "title": "product is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/product"
+      }
+    },
+    {
+      "key": "checks/product-navigation",
+      "title": "product appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/product"
+      }
+    },
+    {
+      "key": "checks/material-published",
+      "title": "material is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/material"
+      }
+    },
+    {
+      "key": "checks/material-navigation",
+      "title": "material appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/material"
+      }
+    },
+    {
+      "key": "checks/supplier-published",
+      "title": "supplier is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/supplier"
+      }
+    },
+    {
+      "key": "checks/supplier-navigation",
+      "title": "supplier appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/supplier"
+      }
+    },
+    {
+      "key": "checks/product_revision-published",
+      "title": "product_revision is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/product_revision"
+      }
+    },
+    {
+      "key": "checks/product_revision-navigation",
+      "title": "product_revision appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/product_revision"
+      }
+    },
+    {
+      "key": "checks/bom-published",
+      "title": "bom is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/bom"
+      }
+    },
+    {
+      "key": "checks/bom-navigation",
+      "title": "bom appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/bom"
+      }
+    },
+    {
+      "key": "checks/bom_item-published",
+      "title": "bom_item is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/bom_item"
+      }
+    },
+    {
+      "key": "checks/bom_item-navigation",
+      "title": "bom_item appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/bom_item"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+format_version: 1
+code: vehicle-listing-approved
+name: Ready for web listing
+blueprint: blueprints/vehicle
+enabled: true
+
+# The web channels require this rule, and Core re-checks every enabled rule when a
+# record changes, so every vehicle that is not listable gets a finding. Info severity
+# keeps that listing backlog apart from data errors; sold cars are expected to fail.
+severity: info
+
+triggers:
+  - type: manual
+
+predicate:
+  type: all_of
+  predicates:
+    - type: one_of
+      attribute_code: listing_status
+      values: [approved]
+    - type: one_of
+      attribute_code: sale_status
+      values: [available, reserved]

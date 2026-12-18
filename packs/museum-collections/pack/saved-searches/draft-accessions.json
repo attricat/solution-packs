@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Collections: draft accessions",
+  "state": {
+    "blueprint": "blueprints/accession",
+    "attributeFilters": [
+      {
+        "field": "accession_state",
+        "operator": "eq",
+        "value": "draft"
+      }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+name: Release pack
+
+on:
+  push:
+    tags:
+      - "*-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: ${{ github.ref_name }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: tag
+        name: Resolve pack and version from the tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          name="${TAG%-v*}"
+          version="${TAG##*-v}"
+          pack="packs/$name"
+          if [ -z "$name" ] || [ -z "$version" ] || [ "$name-v$version" != "$TAG" ] \
+            || [[ "$name" == */* ]]; then
+            echo "::error::Tag $TAG is not of the form <folder>-v<version>"
+            exit 1
+          fi
+          if [ ! -f "$pack/package.json" ]; then
+            echo "::error::$pack does not exist or has no package.json"
+            exit 1
+          fi
+          declared=$(jq -r .version "$pack/package.json")
+          if [ "$declared" != "$version" ]; then
+            echo "::error::$pack/package.json has version $declared, but the tag says $version"
+            exit 1
+          fi
+          {
+            echo "pack=$pack"
+            echo "version=$version"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ${{ steps.tag.outputs.pack }}/.node-version
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: ${{ steps.tag.outputs.pack }}/package.json
+
+      - name: Install
+        working-directory: ${{ steps.tag.outputs.pack }}
+        run: pnpm install --frozen-lockfile
+      - name: Verify and build
+        working-directory: ${{ steps.tag.outputs.pack }}
+        run: pnpm verify
+
+      - id: archive
+        name: Find the archive and its digest
+        env:
+          PACK: ${{ steps.tag.outputs.pack }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          shopt -s nullglob
+          archives=("$PACK"/dist/*.tar.zst)
+          if [ "${#archives[@]}" -ne 1 ]; then
+            echo "::error::Expected one archive in $PACK/dist, found ${#archives[@]}"
+            exit 1
+          fi
+          archive="${archives[0]}"
+          sha256=$(sha256sum "$archive" | cut -d' ' -f1)
+          {
+            echo "path=$archive"
+            echo "name=$(basename "$archive")"
+            echo "sha256=$sha256"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "### $TAG"
+            echo
+            echo "| Asset | SHA-256 |"
+            echo "| --- | --- |"
+            echo "| \`$(basename "$archive")\` | \`$sha256\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          PACK: ${{ steps.tag.outputs.pack }}
+          ARCHIVE: ${{ steps.archive.outputs.path }}
+          ASSET: ${{ steps.archive.outputs.name }}
+          SHA256: ${{ steps.archive.outputs.sha256 }}
+        run: |
+          notes=$(mktemp)
+          {
+            echo "Solution pack \`$PACK\`, built from \`$TAG\`."
+            echo
+            echo "| Asset | SHA-256 |"
+            echo "| --- | --- |"
+            echo "| \`$ASSET\` | \`$SHA256\` |"
+            if [ -f "$PACK/pack/RELEASE_NOTES.md" ]; then
+              echo
+              cat "$PACK/pack/RELEASE_NOTES.md"
+            fi
+          } > "$notes"
+          gh release create "$TAG" "$ARCHIVE" --title "$TAG" --notes-file "$notes" --verify-tag

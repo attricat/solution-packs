@@ -1,0 +1,114 @@
+format_version: 1
+code: requirement
+name: "{{Compliance Requirement}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": [
+      "requirement_code", "revision_label", "name", "scope_kind", "expected_evidence_kind",
+      "requirement_state"
+    ],
+    "properties": {}
+  }
+
+attributes:
+  - code: requirement_code
+    name: "{{Requirement Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: revision_label
+    name: "{{Revision Label}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: description
+    name: "{{Description}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: scope_kind
+    name: "{{Scope Kind}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["supplier", "facility", "subject"]}'
+
+  - code: expected_evidence_kind
+    name: "{{Expected Evidence Kind}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["certificate", "declaration", "either"]}'
+
+  - code: requirement_state
+    name: "{{Requirement State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["active", "retired"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "active", "label": "{{Active|status}}", "tone": "default"},
+            {"code": "retired", "label": "{{Retired|status}}", "tone": "success"}
+          ],
+          "transitions": [{"from": null, "to": "active"}, {"from": "active", "to": "retired"}]
+        }
+      }
+    default_value: active
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: requirement_code
+      - type: field
+        field: revision_label
+      - type: field
+        field: name
+      - type: field
+        field: description
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: scope_kind
+      - type: field
+        field: expected_evidence_kind
+      - type: field
+        field: requirement_state
+      - type: incoming_relationship_list
+        label: "{{Requirement assessments}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/assessment
+            field: compliance_requirement
+  table:
+    type: table
+    columns:
+      - field: requirement_code
+      - field: revision_label
+      - field: name
+      - field: description
+      - field: scope_kind
+      - field: expected_evidence_kind
+      - field: requirement_state
+
+unique_keys:
+  - code: requirement-revision
+    attributes: [requirement_code, revision_label]

@@ -1,0 +1,29 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_context",
+  "data": {
+    "name": "Catalogue France",
+    "locale": "fr-FR",
+    "channel_code": "CATALOG",
+    "market_code": "FR"
+  },
+  "publication_channel": {
+    "enabled": true,
+    "required_rules": [
+      "rules/catalog_fr-product-title",
+      "rules/catalog_fr-product-description",
+      "rules/catalog_fr-product-reviewed",
+      "rules/catalog_fr-product-category",
+      "rules/catalog_fr-product-variants",
+      "rules/catalog_fr-product-variant-profiles",
+      "rules/catalog_fr-product-apparel-variants",
+      "rules/catalog_fr-product-drinkware-variants",
+      "rules/catalog_fr-variant-color",
+      "rules/catalog_fr-variant-apparel",
+      "rules/catalog_fr-variant-drinkware",
+      "rules/catalog_fr-variant-parent-reviewed",
+      "rules/catalog_fr-variant-parent-content"
+    ],
+    "require_valid_record": true
+  }
+}

@@ -1,0 +1,24 @@
+format_version: 1
+code: stalled-reviews
+name: A revision has stayed In Review for more than 14 days.
+blueprint: blueprints/document-revision
+enabled: true
+severity: warning
+
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: revision_state
+      op: ne
+      value: in_review
+    - type: stale
+      attribute_code: revision_state
+      max_age_seconds: 1209600
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

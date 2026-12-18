@@ -1,0 +1,85 @@
+format_version: 1
+code: production_order
+name: Zlecenie produkcyjne
+kind: record
+record_schema: '{"type": "object", "required": ["number", "status"]}'
+views:
+  dropdown_option: {type: dropdown_option, fields: [number]}
+  table:
+    type: table
+    columns: [{field: number}, {field: status}, {field: machine.name}, {field: planned_date}, {field: cutting_plan}]
+  detail:
+    type: stack
+    # Shown when the cutting planner extension is installed.
+    extensions: [attricat-extension-cutting-planner/cutting-sheet, attricat-extension-cutting-planner/plan-tab]
+    children:
+      - {type: field, field: number}
+      - {type: field, field: status}
+      - {type: field, field: planned_date}
+      - {type: relationship_list, field: customer_order}
+      - {type: relationship_list, field: machine}
+      - {type: field, field: cutting_plan}
+      - {type: field, field: note}
+      - {type: relationship_list, field: unplaced_lines}
+      - type: incoming_relationship_list
+        label: Materiały
+        display: table
+        columns: [item, quantity]
+        relationships:
+          - {source_blueprint: blueprints/production_material, field: production_order}
+        page_size: 50
+      - type: incoming_relationship_list
+        label: Wyroby, pozostałości i złom
+        display: table
+        columns: [kind, item, quantity]
+        relationships:
+          - {source_blueprint: blueprints/production_output, field: production_order}
+        page_size: 50
+unique_keys:
+  - {code: number, attributes: [number]}
+attributes:
+  - code: number
+    name: Numer
+    value_type: string
+  - code: status
+    name: Status
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {"type": "string", "enum": ["draft", "approved", "completed", "cancelled"],
+       "x-attricat-status": {"version": 1,
+        "options": [
+          {"code": "draft", "label": "Szkic"},
+          {"code": "approved", "label": "Zatwierdzone", "tone": "info"},
+          {"code": "completed", "label": "Zakończone", "tone": "success", "lock": ["number", "planned_date", "customer_order", "machine", "note"]},
+          {"code": "cancelled", "label": "Anulowane", "lock": ["number", "planned_date", "customer_order", "machine", "note"]}
+        ],
+        "transitions": [
+          {"from": null, "to": "draft"},
+          {"from": "draft", "to": "approved", "code": "approve"},
+          {"from": "draft", "to": "cancelled", "code": "cancel"},
+          {"from": "approved", "to": "completed", "code": "complete"},
+          {"from": "approved", "to": "cancelled", "code": "cancel_approved"}
+        ]}}
+  - code: planned_date
+    name: Planowana data
+    value_type: date
+  - code: customer_order
+    name: Zamówienia klientów
+    value_type: relationship
+    target_blueprint: blueprints/customer_order
+  - code: machine
+    name: Maszyna
+    value_type: relationship
+    target_blueprint: blueprints/machine
+    cardinality: one
+  - code: cutting_plan
+    name: Plan cięcia
+    value_type: string
+  - code: note
+    name: Uwagi
+    value_type: string
+  - code: unplaced_lines
+    name: Pozycje poza planem cięcia
+    value_type: relationship
+    target_blueprint: blueprints/customer_order_line

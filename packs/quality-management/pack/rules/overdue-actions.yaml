@@ -1,0 +1,25 @@
+format_version: 1
+code: overdue-actions
+name: Unfinished corrective action is overdue.
+blueprint: blueprints/corrective-action
+enabled: true
+severity: warning
+
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: action_state
+      op: eq
+      value: closed
+    - type: relative_date
+      attribute_code: due_date
+      op: gte
+      offset_days: 0
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

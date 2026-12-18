@@ -1,0 +1,204 @@
+format_version: 1
+code: provenance-event
+name: "{{Provenance event}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["object", "event_type", "narrative", "event_state"],
+    "properties": {"object": {"type": "array", "minItems": 1}},
+    "x-attricat-checks": [
+      {
+        "code": "date-range",
+        "predicate": {
+          "type": "compare",
+          "attribute_code": "earliest_date",
+          "op": "lte",
+          "other_attribute_code": "latest_date"
+        },
+        "message": "The earliest date must not follow the latest date."
+      },
+      {
+        "code": "distinct-parties",
+        "predicate": {
+          "type": "compare",
+          "attribute_code": "from_party",
+          "op": "disjoint",
+          "other_attribute_code": "to_party"
+        },
+        "message": "From and to parties must differ."
+      }
+    ]
+  }
+
+attributes:
+  - code: object
+    name: "{{Object}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/collection-object
+
+  - code: event_type
+    name: "{{Event Type}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": [
+          "creation", "acquisition", "sale", "gift", "inheritance", "transfer", "excavation", "loss",
+          "recovery", "other"
+        ]
+      }
+
+  - code: narrative
+    name: "{{Narrative}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+  - code: date_text
+    name: "{{Date Text}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: earliest_date
+    name: "{{Earliest Date}}"
+    value_type: date
+    context_editable: default
+
+  - code: latest_date
+    name: "{{Latest Date}}"
+    value_type: date
+    context_editable: default
+
+  - code: date_precision
+    name: "{{Date Precision}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["exact", "circa", "year", "decade", "century", "unknown"]
+      }
+
+  - code: certainty
+    name: "{{Certainty}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["documented", "probable", "uncertain"]}'
+
+  - code: evidence
+    name: "{{Evidence}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+  - code: from_party
+    name: "{{From Party}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/party
+
+  - code: to_party
+    name: "{{To Party}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/party
+
+  - code: event_state
+    name: "{{Event State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["draft", "verified"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "draft", "label": "{{Draft|status}}", "tone": "default"},
+            {"code": "verified", "label": "{{Verified|status}}", "tone": "success", "lock": "all"}
+          ],
+          "transitions": [
+            {"from": null, "to": "draft"},
+            {
+              "from": "draft",
+              "to": "verified",
+              "code": "verify",
+              "conditions": [
+                {
+                  "code": "required-evidence",
+                  "predicate": {"type": "required", "attribute_code": "evidence"},
+                  "message": "Record evidence before this transition."
+                },
+                {
+                  "code": "required-date_precision",
+                  "predicate": {"type": "required", "attribute_code": "date_precision"},
+                  "message": "Record date precision before this transition."
+                },
+                {
+                  "code": "required-certainty",
+                  "predicate": {"type": "required", "attribute_code": "certainty"},
+                  "message": "Record certainty before this transition."
+                }
+              ],
+              "permission": "records.publish"
+            },
+            {"from": "verified", "to": "draft", "code": "correct", "permission": "records.publish"}
+          ]
+        }
+      }
+    default_value: draft
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [event_type, date_text]
+  detail:
+    type: stack
+    children:
+      - type: relationship_list
+        field: object
+      - type: field
+        field: event_type
+      - type: field
+        field: narrative
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: date_text
+      - type: field
+        field: earliest_date
+      - type: field
+        field: latest_date
+      - type: field
+        field: date_precision
+      - type: field
+        field: certainty
+      - type: field
+        field: evidence
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: relationship_list
+        field: from_party
+      - type: relationship_list
+        field: to_party
+      - type: field
+        field: event_state
+  table:
+    type: table
+    columns:
+      - field: event_type
+      - field: date_text
+      - field: earliest_date
+      - field: latest_date
+      - field: date_precision
+      - field: certainty
+      - field: event_state

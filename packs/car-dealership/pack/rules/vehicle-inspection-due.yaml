@@ -1,0 +1,25 @@
+format_version: 1
+code: vehicle-inspection-due
+name: Inspection is not due within 30 days
+blueprint: blueprints/vehicle
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 5 * * *
+    timezone: UTC
+
+# Sold and archived vehicles are locked, so a finding on them could never be resolved.
+predicate:
+  type: any_of
+  predicates:
+    - type: one_of
+      attribute_code: sale_status
+      values: [sold, archived]
+    - type: relative_date
+      attribute_code: next_inspection_due
+      op: gt
+      offset_days: 30

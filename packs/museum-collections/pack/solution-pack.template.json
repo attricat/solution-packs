@@ -1,0 +1,168 @@
+{
+  "manifest_version": 1,
+  "id": "attricat.museum-collections",
+  "name": "Museum and Collections",
+  "version": "0.1.0",
+  "description": "Collection objects, accessions, attributions, provenance, locations, movements, exhibitions, loans and condition reports.",
+  "attricat": {
+    "host_api": ">=1.0.0, <2.0.0"
+  },
+  "documentation": {
+    "readme": {
+      "path": "README.md"
+    },
+    "release_notes": {
+      "path": "RELEASE_NOTES.md"
+    },
+    "setup_checklist": {
+      "path": "setup/checklist.json"
+    }
+  },
+  "checks": {
+    "path": "checks/checks.json"
+  },
+  "resources": {
+    "blueprints": [
+      {
+        "key": "blueprints/party",
+        "path": "blueprints/party.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/collection-location",
+        "path": "blueprints/collection-location.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/classification",
+        "path": "blueprints/classification.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/creator",
+        "path": "blueprints/creator.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/accession",
+        "path": "blueprints/accession.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/collection-object",
+        "path": "blueprints/collection-object.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/attribution",
+        "path": "blueprints/attribution.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/provenance-event",
+        "path": "blueprints/provenance-event.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/exhibition",
+        "path": "blueprints/exhibition.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/loan",
+        "path": "blueprints/loan.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/movement",
+        "path": "blueprints/movement.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/condition-report",
+        "path": "blueprints/condition-report.yaml",
+        "required": true
+      }
+    ],
+    "workspace_settings": [
+      {
+        "key": "workspace/explore-navigation",
+        "path": "workspace/explore-navigation.json",
+        "required": true
+      },
+      {
+        "key": "workspace/lexicon",
+        "path": "workspace/lexicon.json",
+        "required": true
+      }
+    ],
+    "rules": [
+      {
+        "key": "rules/overdue-loans",
+        "path": "rules/overdue-loans.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/owned-without-accession",
+        "path": "rules/owned-without-accession.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/unlocated-objects",
+        "path": "rules/unlocated-objects.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/draft-reports",
+        "path": "rules/draft-reports.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/disputed-attributions",
+        "path": "rules/disputed-attributions.yaml",
+        "required": true
+      }
+    ],
+    "saved_searches": [
+      {
+        "key": "saved-searches/active-loans",
+        "path": "saved-searches/active-loans.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/scheduled-loans",
+        "path": "saved-searches/scheduled-loans.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/draft-reports",
+        "path": "saved-searches/draft-reports.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/planned-movements",
+        "path": "saved-searches/planned-movements.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/draft-accessions",
+        "path": "saved-searches/draft-accessions.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/borrowed-objects",
+        "path": "saved-searches/borrowed-objects.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/disputed-attributions",
+        "path": "saved-searches/disputed-attributions.json",
+        "required": true
+      }
+    ],
+    "sample_data": {
+      "key": "sample-data/default",
+      "path": "sample-data/sample-data.json"
+    }
+  }
+}

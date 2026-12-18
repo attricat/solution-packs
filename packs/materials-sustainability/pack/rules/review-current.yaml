@@ -1,0 +1,18 @@
+format_version: 1
+code: review-current
+name: Selected evidence review remains current
+blueprint: blueprints/material-assessment
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: compare
+  attribute_code: sustainability_review_required
+  op: eq
+  value: false

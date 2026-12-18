@@ -1,0 +1,409 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_sample_data",
+  "classification": "synthetic",
+  "records": [
+    {
+      "key": "sample-records/brand",
+      "blueprint": "blueprints/brand",
+      "facts": [
+        {
+          "attribute": "blueprints/brand/attributes/brand_code",
+          "value": "PIM-BRAND"
+        },
+        {
+          "attribute": "blueprints/brand/attributes/name",
+          "value": "Sample North Studio"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/category-apparel",
+      "blueprint": "blueprints/category",
+      "facts": [
+        {
+          "attribute": "blueprints/category/attributes/category_code",
+          "value": "PIM-APPAREL"
+        },
+        {
+          "attribute": "blueprints/category/attributes/name",
+          "value": "Sample apparel category"
+        },
+        {
+          "attribute": "blueprints/category/attributes/attribute_profile",
+          "value": "apparel"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/category-drinkware",
+      "blueprint": "blueprints/category",
+      "facts": [
+        {
+          "attribute": "blueprints/category/attributes/category_code",
+          "value": "PIM-DRINKWARE"
+        },
+        {
+          "attribute": "blueprints/category/attributes/name",
+          "value": "Sample drinkware category"
+        },
+        {
+          "attribute": "blueprints/category/attributes/attribute_profile",
+          "value": "drinkware"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/channel-web",
+      "blueprint": "blueprints/channel",
+      "facts": [
+        {
+          "attribute": "blueprints/channel/attributes/channel_code",
+          "value": "WEB"
+        },
+        {
+          "attribute": "blueprints/channel/attributes/name",
+          "value": "Sample Web Channel"
+        },
+        {
+          "attribute": "blueprints/channel/attributes/readiness_profile",
+          "value": "pim-standard-v1"
+        },
+        {
+          "attribute": "blueprints/channel/attributes/export_profile",
+          "value": "pim-json-v1"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/channel-catalog",
+      "blueprint": "blueprints/channel",
+      "facts": [
+        {
+          "attribute": "blueprints/channel/attributes/channel_code",
+          "value": "CATALOG"
+        },
+        {
+          "attribute": "blueprints/channel/attributes/name",
+          "value": "Sample Catalogue Channel"
+        },
+        {
+          "attribute": "blueprints/channel/attributes/readiness_profile",
+          "value": "pim-standard-v1"
+        },
+        {
+          "attribute": "blueprints/channel/attributes/export_profile",
+          "value": "pim-json-v1"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/market-us",
+      "blueprint": "blueprints/market",
+      "facts": [
+        {
+          "attribute": "blueprints/market/attributes/market_code",
+          "value": "US"
+        },
+        {
+          "attribute": "blueprints/market/attributes/name",
+          "value": "Sample US Market"
+        },
+        {
+          "attribute": "blueprints/market/attributes/locale",
+          "value": "en-US"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/market-fr",
+      "blueprint": "blueprints/market",
+      "facts": [
+        {
+          "attribute": "blueprints/market/attributes/market_code",
+          "value": "FR"
+        },
+        {
+          "attribute": "blueprints/market/attributes/name",
+          "value": "Sample French Market"
+        },
+        {
+          "attribute": "blueprints/market/attributes/locale",
+          "value": "fr-FR"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/master-tee",
+      "blueprint": "blueprints/product",
+      "facts": [
+        {
+          "attribute": "blueprints/product/attributes/product_code",
+          "value": "PIM-TEE-200"
+        },
+        {
+          "attribute": "blueprints/product/attributes/name",
+          "value": "Sample tee"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/master-mug",
+      "blueprint": "blueprints/product",
+      "facts": [
+        {
+          "attribute": "blueprints/product/attributes/product_code",
+          "value": "PIM-MUG-200"
+        },
+        {
+          "attribute": "blueprints/product/attributes/name",
+          "value": "Sample mug"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/info-tee",
+      "blueprint": "blueprints/product_information",
+      "facts": [
+        {
+          "attribute": "blueprints/product_information/attributes/name",
+          "value": "Sample tee information"
+        },
+        {
+          "attribute": "blueprints/product_information/attributes/attribute_profile",
+          "value": "apparel"
+        },
+        {
+          "attribute": "blueprints/product_information/attributes/title",
+          "context": "contexts/web_en",
+          "value": "Sample cotton tee"
+        },
+        {
+          "attribute": "blueprints/product_information/attributes/description",
+          "context": "contexts/web_en",
+          "value": "Fictional **cotton tee** description."
+        },
+        {
+          "attribute": "blueprints/product_information/attributes/title",
+          "context": "contexts/catalog_fr",
+          "value": "T-shirt de démonstration"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/product_information/attributes/master_product",
+          "targets": [
+            "sample-records/master-tee"
+          ]
+        },
+        {
+          "attribute": "blueprints/product_information/attributes/brand",
+          "targets": [
+            "sample-records/brand"
+          ]
+        },
+        {
+          "attribute": "blueprints/product_information/attributes/category",
+          "targets": [
+            "sample-records/category-apparel"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/info-mug",
+      "blueprint": "blueprints/product_information",
+      "facts": [
+        {
+          "attribute": "blueprints/product_information/attributes/name",
+          "value": "Sample mug information"
+        },
+        {
+          "attribute": "blueprints/product_information/attributes/attribute_profile",
+          "value": "drinkware"
+        },
+        {
+          "attribute": "blueprints/product_information/attributes/title",
+          "context": "contexts/web_en",
+          "value": "Sample ceramic mug"
+        },
+        {
+          "attribute": "blueprints/product_information/attributes/description",
+          "context": "contexts/web_en",
+          "value": "Fictional **ceramic mug** description."
+        },
+        {
+          "attribute": "blueprints/product_information/attributes/title",
+          "context": "contexts/catalog_fr",
+          "value": "Tasse de démonstration"
+        },
+        {
+          "attribute": "blueprints/product_information/attributes/description",
+          "context": "contexts/catalog_fr",
+          "value": "Description fictive de la **tasse en céramique**."
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/product_information/attributes/master_product",
+          "targets": [
+            "sample-records/master-mug"
+          ]
+        },
+        {
+          "attribute": "blueprints/product_information/attributes/brand",
+          "targets": [
+            "sample-records/brand"
+          ]
+        },
+        {
+          "attribute": "blueprints/product_information/attributes/category",
+          "targets": [
+            "sample-records/category-drinkware"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/tee-blue",
+      "blueprint": "blueprints/variant",
+      "facts": [
+        {
+          "attribute": "blueprints/variant/attributes/sku",
+          "value": "SKU-1001"
+        },
+        {
+          "attribute": "blueprints/variant/attributes/name",
+          "value": "Sample tee-blue variant"
+        },
+        {
+          "attribute": "blueprints/variant/attributes/attribute_profile",
+          "value": "apparel"
+        },
+        {
+          "attribute": "blueprints/variant/attributes/size",
+          "value": "S"
+        },
+        {
+          "attribute": "blueprints/variant/attributes/color_hex",
+          "value": "#1565C0"
+        },
+        {
+          "attribute": "blueprints/variant/attributes/color_name",
+          "context": "contexts/web_en",
+          "value": "Blue"
+        },
+        {
+          "attribute": "blueprints/variant/attributes/color_name",
+          "context": "contexts/catalog_fr",
+          "value": "Bleu"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/variant/attributes/product",
+          "targets": [
+            "sample-records/info-tee"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/tee-red",
+      "blueprint": "blueprints/variant",
+      "facts": [
+        {
+          "attribute": "blueprints/variant/attributes/sku",
+          "value": "SKU-1002"
+        },
+        {
+          "attribute": "blueprints/variant/attributes/name",
+          "value": "Sample tee-red variant"
+        },
+        {
+          "attribute": "blueprints/variant/attributes/attribute_profile",
+          "value": "apparel"
+        },
+        {
+          "attribute": "blueprints/variant/attributes/size",
+          "value": "M"
+        },
+        {
+          "attribute": "blueprints/variant/attributes/color_hex",
+          "value": "#C62828"
+        },
+        {
+          "attribute": "blueprints/variant/attributes/color_name",
+          "context": "contexts/web_en",
+          "value": "Red"
+        },
+        {
+          "attribute": "blueprints/variant/attributes/color_name",
+          "context": "contexts/catalog_fr",
+          "value": "Rouge"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/variant/attributes/product",
+          "targets": [
+            "sample-records/info-tee"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/mug-white",
+      "blueprint": "blueprints/variant",
+      "facts": [
+        {
+          "attribute": "blueprints/variant/attributes/sku",
+          "value": "SKU-2001"
+        },
+        {
+          "attribute": "blueprints/variant/attributes/name",
+          "value": "Sample mug-white variant"
+        },
+        {
+          "attribute": "blueprints/variant/attributes/attribute_profile",
+          "value": "drinkware"
+        },
+        {
+          "attribute": "blueprints/variant/attributes/capacity_ml",
+          "value": 350
+        },
+        {
+          "attribute": "blueprints/variant/attributes/color_hex",
+          "value": "#FFFFFF"
+        },
+        {
+          "attribute": "blueprints/variant/attributes/color_name",
+          "context": "contexts/web_en",
+          "value": "White"
+        },
+        {
+          "attribute": "blueprints/variant/attributes/color_name",
+          "context": "contexts/catalog_fr",
+          "value": "Blanc"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/variant/attributes/product",
+          "targets": [
+            "sample-records/info-mug"
+          ]
+        }
+      ]
+    }
+  ]
+}

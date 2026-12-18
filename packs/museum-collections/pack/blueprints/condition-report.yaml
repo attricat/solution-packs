@@ -1,0 +1,223 @@
+format_version: 1
+code: condition-report
+name: "{{Condition report}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["report_number", "object", "report_state"],
+    "properties": {"object": {"type": "array", "minItems": 1}},
+    "x-attricat-checks": [
+      {
+        "code": "loan-object",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "loan",
+          "quantifier": "none",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "objects",
+            "op": "disjoint",
+            "subject_attribute_code": "object"
+          }
+        },
+        "message": "The object must be one of the linked loan’s objects."
+      }
+    ]
+  }
+
+attributes:
+  - code: report_number
+    name: "{{Report Number}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: object
+    name: "{{Object}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/collection-object
+
+  - code: assessed_on
+    name: "{{Assessed On}}"
+    value_type: date
+    context_editable: default
+
+  - code: assessor
+    name: "{{Assessor}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/party
+
+  - code: condition_grade
+    name: "{{Condition Grade}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["good", "fair", "poor", "unstable"]}'
+
+  - code: findings
+    name: "{{Findings}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+  - code: conservation_notes
+    name: "{{Conservation Notes}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+  - code: recommendations
+    name: "{{Recommendations}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+  - code: loan
+    name: "{{Loan}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/loan
+
+  - code: location
+    name: "{{Location}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/collection-location
+
+  - code: photographs
+    name: "{{Photographs}}"
+    value_type: file
+    context_editable: default
+    cardinality: many
+    allowed_mime_groups: [image]
+    allowed_extensions: [jpg, jpeg, png, webp]
+    max_bytes: 16777216
+    image_only: true
+
+  - code: correction_note
+    name: "{{Correction Note}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+  - code: report_state
+    name: "{{Report State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["draft", "completed"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "draft", "label": "{{Draft|status}}", "tone": "default"},
+            {"code": "completed", "label": "{{Completed|status}}", "tone": "success", "lock": "all"}
+          ],
+          "transitions": [
+            {"from": null, "to": "draft"},
+            {
+              "from": "draft",
+              "to": "completed",
+              "code": "complete",
+              "conditions": [
+                {
+                  "code": "required-assessed_on",
+                  "predicate": {"type": "required", "attribute_code": "assessed_on"},
+                  "message": "Record assessed on before this transition."
+                },
+                {
+                  "code": "required-assessor",
+                  "predicate": {"type": "required", "attribute_code": "assessor"},
+                  "message": "Record assessor before this transition."
+                },
+                {
+                  "code": "required-condition_grade",
+                  "predicate": {"type": "required", "attribute_code": "condition_grade"},
+                  "message": "Record condition grade before this transition."
+                },
+                {
+                  "code": "required-findings",
+                  "predicate": {"type": "required", "attribute_code": "findings"},
+                  "message": "Record findings before this transition."
+                },
+                {
+                  "code": "assessed-not-future",
+                  "predicate": {
+                    "type": "relative_date",
+                    "attribute_code": "assessed_on",
+                    "op": "lte",
+                    "offset_days": 0
+                  },
+                  "message": "The assessment date cannot be in the future."
+                }
+              ]
+            },
+            {"from": "completed", "to": "draft", "code": "reopen", "permission": "records.publish"}
+          ]
+        }
+      }
+    default_value: draft
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [report_number, condition_grade]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: report_number
+      - type: relationship_list
+        field: object
+      - type: field
+        field: assessed_on
+      - type: relationship_list
+        field: assessor
+      - type: field
+        field: condition_grade
+      - type: field
+        field: findings
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: conservation_notes
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: recommendations
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: relationship_list
+        field: loan
+      - type: relationship_list
+        field: location
+      - type: field
+        field: photographs
+      - type: field
+        field: correction_note
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: report_state
+  table:
+    type: table
+    columns:
+      - field: report_number
+      - field: assessed_on
+      - field: condition_grade
+      - field: report_state
+
+unique_keys:
+  - code: report-number
+    attributes: [report_number]

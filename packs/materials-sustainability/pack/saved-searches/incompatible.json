@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Incompatible declaration comparisons",
+  "state": {
+    "blueprint": "blueprints/material-assessment",
+    "attributeFilters": [
+      {
+        "field": "comparison_finding",
+        "operator": "eq",
+        "value": "incompatible"
+      }
+    ]
+  }
+}

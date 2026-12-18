@@ -1,0 +1,640 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_sample_data",
+  "classification": "synthetic",
+  "records": [
+    {
+      "key": "sample-records/maker-alder",
+      "blueprint": "blueprints/manufacturer",
+      "facts": [
+        {
+          "attribute": "blueprints/manufacturer/attributes/manufacturer_code",
+          "value": "MAKER-A"
+        },
+        {
+          "attribute": "blueprints/manufacturer/attributes/name",
+          "value": "Sample Alder Works"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/maker-birch",
+      "blueprint": "blueprints/manufacturer",
+      "facts": [
+        {
+          "attribute": "blueprints/manufacturer/attributes/manufacturer_code",
+          "value": "MAKER-B"
+        },
+        {
+          "attribute": "blueprints/manufacturer/attributes/name",
+          "value": "Sample Birch Works"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/model-a",
+      "blueprint": "blueprints/equipment_model",
+      "facts": [
+        {
+          "attribute": "blueprints/equipment_model/attributes/model_code",
+          "value": "MODEL-A"
+        },
+        {
+          "attribute": "blueprints/equipment_model/attributes/name",
+          "value": "Sample Pump A"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/equipment_model/attributes/manufacturer",
+          "targets": [
+            "sample-records/maker-alder"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/use-a",
+      "blueprint": "blueprints/application",
+      "facts": [
+        {
+          "attribute": "blueprints/application/attributes/application_code",
+          "value": "USE-A"
+        },
+        {
+          "attribute": "blueprints/application/attributes/name",
+          "value": "Sample Pump A Inlet"
+        },
+        {
+          "attribute": "blueprints/application/attributes/position",
+          "value": "Inlet"
+        },
+        {
+          "attribute": "blueprints/application/attributes/variant",
+          "value": "Standard"
+        },
+        {
+          "attribute": "blueprints/application/attributes/qualifiers",
+          "value": "Indoor ambient operation"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/application/attributes/equipment_model",
+          "targets": [
+            "sample-records/model-a"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/model-b",
+      "blueprint": "blueprints/equipment_model",
+      "facts": [
+        {
+          "attribute": "blueprints/equipment_model/attributes/model_code",
+          "value": "MODEL-B"
+        },
+        {
+          "attribute": "blueprints/equipment_model/attributes/name",
+          "value": "Sample Pump B"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/equipment_model/attributes/manufacturer",
+          "targets": [
+            "sample-records/maker-birch"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/use-b",
+      "blueprint": "blueprints/application",
+      "facts": [
+        {
+          "attribute": "blueprints/application/attributes/application_code",
+          "value": "USE-B"
+        },
+        {
+          "attribute": "blueprints/application/attributes/name",
+          "value": "Sample Pump B Inlet"
+        },
+        {
+          "attribute": "blueprints/application/attributes/position",
+          "value": "Inlet"
+        },
+        {
+          "attribute": "blueprints/application/attributes/variant",
+          "value": "Standard"
+        },
+        {
+          "attribute": "blueprints/application/attributes/qualifiers",
+          "value": "Indoor ambient operation"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/application/attributes/equipment_model",
+          "targets": [
+            "sample-records/model-b"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/part-a",
+      "blueprint": "blueprints/part",
+      "facts": [
+        {
+          "attribute": "blueprints/part/attributes/part_number",
+          "value": "PART-A"
+        },
+        {
+          "attribute": "blueprints/part/attributes/name",
+          "value": "Sample Seal A"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/part/attributes/manufacturer",
+          "targets": [
+            "sample-records/maker-alder"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/part-b",
+      "blueprint": "blueprints/part",
+      "facts": [
+        {
+          "attribute": "blueprints/part/attributes/part_number",
+          "value": "PART-B"
+        },
+        {
+          "attribute": "blueprints/part/attributes/name",
+          "value": "Sample Seal B"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/part/attributes/manufacturer",
+          "targets": [
+            "sample-records/maker-birch"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/part-c",
+      "blueprint": "blueprints/part",
+      "facts": [
+        {
+          "attribute": "blueprints/part/attributes/part_number",
+          "value": "PART-C"
+        },
+        {
+          "attribute": "blueprints/part/attributes/name",
+          "value": "Sample Seal C"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/part/attributes/manufacturer",
+          "targets": [
+            "sample-records/maker-birch"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/diameter-a",
+      "blueprint": "blueprints/part_specification",
+      "facts": [
+        {
+          "attribute": "blueprints/part_specification/attributes/name",
+          "value": "Sample diameter A"
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/specification_code",
+          "value": "diameter"
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/value_kind",
+          "value": "numeric"
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/numeric_value",
+          "value": 10
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/unit",
+          "value": "mm"
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/evidence_reference",
+          "value": "Fictional drawing review"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/part_specification/attributes/part",
+          "targets": [
+            "sample-records/part-a"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/diameter-b",
+      "blueprint": "blueprints/part_specification",
+      "facts": [
+        {
+          "attribute": "blueprints/part_specification/attributes/name",
+          "value": "Sample diameter B"
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/specification_code",
+          "value": "diameter"
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/value_kind",
+          "value": "numeric"
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/numeric_value",
+          "value": 10
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/unit",
+          "value": "mm"
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/evidence_reference",
+          "value": "Fictional drawing review"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/part_specification/attributes/part",
+          "targets": [
+            "sample-records/part-b"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/diameter-c",
+      "blueprint": "blueprints/part_specification",
+      "facts": [
+        {
+          "attribute": "blueprints/part_specification/attributes/name",
+          "value": "Sample diameter C"
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/specification_code",
+          "value": "diameter"
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/value_kind",
+          "value": "numeric"
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/numeric_value",
+          "value": 12
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/unit",
+          "value": "mm"
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/evidence_reference",
+          "value": "Fictional drawing review"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/part_specification/attributes/part",
+          "targets": [
+            "sample-records/part-c"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/material-a",
+      "blueprint": "blueprints/part_specification",
+      "facts": [
+        {
+          "attribute": "blueprints/part_specification/attributes/name",
+          "value": "Sample seal material"
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/specification_code",
+          "value": "material"
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/value_kind",
+          "value": "text"
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/text_value",
+          "value": "Synthetic rubber"
+        },
+        {
+          "attribute": "blueprints/part_specification/attributes/evidence_reference",
+          "value": "Fictional material note"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/part_specification/attributes/part",
+          "targets": [
+            "sample-records/part-a"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/fit-a",
+      "blueprint": "blueprints/fitment",
+      "facts": [
+        {
+          "attribute": "blueprints/fitment/attributes/fitment_code",
+          "value": "FIT-A"
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/name",
+          "value": "Sample fitment A"
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/qualifiers",
+          "value": "Indoor ambient operation"
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/evidence_reference",
+          "value": "Fictional bench review"
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/evidence_summary",
+          "value": "Manual dimensional and operating review"
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/review_date",
+          "value": "2026-10-01"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/fitment/attributes/compatibility_part",
+          "targets": [
+            "sample-records/part-a"
+          ]
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/compatibility_application",
+          "targets": [
+            "sample-records/use-a"
+          ]
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/compatibility_equipment_model",
+          "targets": [
+            "sample-records/model-a"
+          ]
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/compatibility_specifications",
+          "targets": [
+            "sample-records/diameter-a"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/fit-b",
+      "blueprint": "blueprints/fitment",
+      "facts": [
+        {
+          "attribute": "blueprints/fitment/attributes/fitment_code",
+          "value": "FIT-B"
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/name",
+          "value": "Sample fitment B"
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/qualifiers",
+          "value": "Indoor ambient operation"
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/evidence_reference",
+          "value": "Fictional bench review"
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/evidence_summary",
+          "value": "Manual dimensional and operating review"
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/review_date",
+          "value": "2026-10-01"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/fitment/attributes/compatibility_part",
+          "targets": [
+            "sample-records/part-b"
+          ]
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/compatibility_application",
+          "targets": [
+            "sample-records/use-a"
+          ]
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/compatibility_equipment_model",
+          "targets": [
+            "sample-records/model-a"
+          ]
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/compatibility_specifications",
+          "targets": [
+            "sample-records/diameter-b"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/fit-c",
+      "blueprint": "blueprints/fitment",
+      "facts": [
+        {
+          "attribute": "blueprints/fitment/attributes/fitment_code",
+          "value": "FIT-C"
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/name",
+          "value": "Sample fitment C"
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/qualifiers",
+          "value": "Indoor ambient operation"
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/evidence_reference",
+          "value": "Fictional bench review"
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/evidence_summary",
+          "value": "Manual dimensional and operating review"
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/review_date",
+          "value": "2026-10-01"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/fitment/attributes/compatibility_part",
+          "targets": [
+            "sample-records/part-c"
+          ]
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/compatibility_application",
+          "targets": [
+            "sample-records/use-b"
+          ]
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/compatibility_equipment_model",
+          "targets": [
+            "sample-records/model-b"
+          ]
+        },
+        {
+          "attribute": "blueprints/fitment/attributes/compatibility_specifications",
+          "targets": [
+            "sample-records/diameter-c"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/replace-a-b",
+      "blueprint": "blueprints/substitute",
+      "facts": [
+        {
+          "attribute": "blueprints/substitute/attributes/assertion_code",
+          "value": "ASSERT-A-B"
+        },
+        {
+          "attribute": "blueprints/substitute/attributes/name",
+          "value": "Sample scoped A to B replacement"
+        },
+        {
+          "attribute": "blueprints/substitute/attributes/relation_kind",
+          "value": "substitution"
+        },
+        {
+          "attribute": "blueprints/substitute/attributes/qualifiers",
+          "value": "Indoor ambient operation"
+        },
+        {
+          "attribute": "blueprints/substitute/attributes/evidence_reference",
+          "value": "Fictional replacement review"
+        },
+        {
+          "attribute": "blueprints/substitute/attributes/evidence_summary",
+          "value": "Replacement applies only at the recorded inlet"
+        },
+        {
+          "attribute": "blueprints/substitute/attributes/review_date",
+          "value": "2026-10-01"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/substitute/attributes/compatibility_original_part",
+          "targets": [
+            "sample-records/part-a"
+          ]
+        },
+        {
+          "attribute": "blueprints/substitute/attributes/compatibility_candidate_part",
+          "targets": [
+            "sample-records/part-b"
+          ]
+        },
+        {
+          "attribute": "blueprints/substitute/attributes/compatibility_application",
+          "targets": [
+            "sample-records/use-a"
+          ]
+        },
+        {
+          "attribute": "blueprints/substitute/attributes/compatibility_equipment_model",
+          "targets": [
+            "sample-records/model-a"
+          ]
+        },
+        {
+          "attribute": "blueprints/substitute/attributes/compatibility_supporting_fitment",
+          "targets": [
+            "sample-records/fit-b"
+          ]
+        },
+        {
+          "attribute": "blueprints/substitute/attributes/compatibility_specifications",
+          "targets": [
+            "sample-records/diameter-a",
+            "sample-records/diameter-b"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/cross-a-c",
+      "blueprint": "blueprints/substitute",
+      "facts": [
+        {
+          "attribute": "blueprints/substitute/attributes/assertion_code",
+          "value": "CROSS-A-C"
+        },
+        {
+          "attribute": "blueprints/substitute/attributes/name",
+          "value": "Sample unverified A to C cross reference"
+        },
+        {
+          "attribute": "blueprints/substitute/attributes/relation_kind",
+          "value": "cross_reference"
+        },
+        {
+          "attribute": "blueprints/substitute/attributes/qualifiers",
+          "value": "Discovery only; no replacement claim"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/substitute/attributes/compatibility_original_part",
+          "targets": [
+            "sample-records/part-a"
+          ]
+        },
+        {
+          "attribute": "blueprints/substitute/attributes/compatibility_candidate_part",
+          "targets": [
+            "sample-records/part-c"
+          ]
+        }
+      ]
+    }
+  ]
+}

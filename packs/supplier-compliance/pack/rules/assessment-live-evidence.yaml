@@ -1,0 +1,54 @@
+format_version: 1
+code: assessment-live-evidence
+name: Selected assessment evidence is currently active and in date
+blueprint: blueprints/assessment
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: all_of
+  predicates:
+    - type: linked
+      relationship_code: compliance_certificates
+      predicate:
+        type: all_of
+        predicates:
+          - type: compare
+            attribute_code: record_state
+            op: eq
+            value: active
+          - type: relative_date
+            attribute_code: valid_from
+            op: lte
+            offset_days: 0
+          - type: relative_date
+            attribute_code: valid_until
+            op: gte
+            offset_days: 0
+    - type: linked
+      relationship_code: compliance_declarations
+      predicate:
+        type: all_of
+        predicates:
+          - type: compare
+            attribute_code: record_state
+            op: eq
+            value: active
+          - type: relative_date
+            attribute_code: valid_from
+            op: lte
+            offset_days: 0
+          - type: relative_date
+            attribute_code: valid_until
+            op: gte
+            offset_days: 0

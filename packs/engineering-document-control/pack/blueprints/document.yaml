@@ -1,0 +1,99 @@
+format_version: 1
+code: document
+name: "{{Document}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["document_number", "title", "document_type", "discipline"],
+    "properties": {}
+  }
+
+attributes:
+  - code: document_number
+    name: "{{Document Number}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: title
+    name: "{{Title}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: document_type
+    name: "{{Document Type}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["drawing", "specification", "procedure", "calculation", "report", "manual"]
+      }
+
+  - code: discipline
+    name: "{{Discipline}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["mechanical", "electrical", "civil", "process", "instrumentation", "quality"]
+      }
+
+  - code: description
+    name: "{{Description}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [document_number, title]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: document_number
+      - type: field
+        field: title
+      - type: field
+        field: document_type
+      - type: field
+        field: discipline
+      - type: field
+        field: description
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: incoming_relationship_list
+        label: "{{Revisions}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/document-revision
+            field: document
+      - type: incoming_relationship_list
+        label: "{{Current release}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/document-revision
+            field: current_release_of
+      - type: incoming_relationship_list
+        label: "{{Change requests}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/change-request
+            field: document
+  table:
+    type: table
+    columns:
+      - field: document_number
+      - field: title
+      - field: document_type
+      - field: discipline
+
+unique_keys:
+  - code: document-number
+    attributes: [document_number]

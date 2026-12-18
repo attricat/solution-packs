@@ -1,0 +1,19 @@
+format_version: 1
+code: catalog_fr-product-reviewed
+name: "Catalogue France: Product editorial review is complete"
+blueprint: blueprints/product_information
+context: contexts/catalog_fr
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: compare
+  attribute_code: editorial_state
+  op: eq
+  value: reviewed

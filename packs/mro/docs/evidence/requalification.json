@@ -1,0 +1,82 @@
+{
+  "kind": "requalification after file-policy fix",
+  "pack": "attricat.mro",
+  "archive_sha256": "bc2a4530aa9c74f3ccd5858e4b09aff30e3990c69224aa5f36b50233a6e4b052",
+  "previous_archive_sha256": "078a27299c39807bd5be0339728eef71fcaf494c8030351a3e8ee317b49801a0",
+  "change": "allowed_mime_groups \"document\" → \"application/pdf\"; Core matches only exact MIME types or top-level families, so PDFs were previously refused with 415.",
+  "instance": {
+    "kind": "fresh disposable instance with its own database, object-store bucket, ports and Redis index; nothing else installed beforehand",
+    "runtime": {
+      "api": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+      "web": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+      "cli": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+      "branch": "main"
+    }
+  },
+  "prerequisites": [],
+  "plan_id": "4e6c96c9-a247-4cff-8e66-47808305bff1",
+  "application_id": "42c9aab0-5f70-4a89-8309-7a33bf3d1285",
+  "prefix": "mroqualified",
+  "steps": {
+    "completed": 28,
+    "total": 28
+  },
+  "sample_records": 8,
+  "suites": {
+    "acceptance": [
+      "seven standalone models install self-referencing trees, incoming views and eight safe samples",
+      "identifiers normalize case and whitespace; concurrent duplicate registration has one winner",
+      "physical trees reject self, indirect and concurrent cycles and a second parent",
+      "required metadata, relationship targets and directly linked assets are enforced",
+      "workspace assignments are required at activation and start, without publisher-only permissions",
+      "work status edges, 428 and 409 preconditions reject invalid decisions atomically",
+      "part usage records positive quantities and agreeing units, not stock balances",
+      "completion validates dates and summary; terminal records remain editable operational history",
+      "inspection can follow completion and remains an outcome rather than an approval",
+      "later source changes create live consistency findings without silently rewriting history",
+      "overdue work produces findings; cancellation requires a reason and resolves the finding",
+      "asset service states and plan retirement use the declared ordinary transition graphs"
+    ],
+    "additional-acceptance": [
+      "user and team assignments resolve @me for each caller and track team membership",
+      "hierarchy checks cover raw appends and restoration of an old cyclic edge",
+      "unique identifiers and chronology are revalidated by append and history paths",
+      "default-only physical facts and initial state graphs cannot be bypassed",
+      "later work-order asset changes surface on inspections without rewriting them",
+      "a fresh ordinary-operator asset to plan to work to inspection scenario uses no precompleted seed",
+      "the ordinary batch endpoint cannot bypass MRO checks and rolls back earlier operations",
+      "a manually created migration fixture must satisfy the MRO target constraints",
+      "an ordinary operator may add native evidence to completed editable work; unsupported files fail",
+      "read-only and no-read callers cannot mutate or disclose related records, files or administration"
+    ],
+    "file-policy-acceptance": [
+      "asset file attributes accept every advertised type and refuse unsupported bytes",
+      "inspection file attributes accept every advertised type and refuse unsupported bytes",
+      "work-order file attributes accept every advertised type and refuse unsupported bytes"
+    ],
+    "install-acceptance": [
+      "no-sample install, original-plan retry and unrelated navigation preservation",
+      "existing-code collisions block without overwrite",
+      "exact reuse and preservation of workspace-authored lexicon entries",
+      "incompatible explicit map blocks",
+      "interrupted-request original-plan recovery",
+      "concurrent application converges without duplicate resources",
+      "stale plan refuses an unreviewed existing target",
+      "all publication/navigation post-apply checks",
+      "the same release and exact blueprint mappings cannot reserve duplicate samples in a new plan",
+      "original sample plan retries preserve identities and subsequent business edits",
+      "another seed refreshes a shared pack-origin term but preserves a qualified workspace override"
+    ]
+  },
+  "setup_checks": {
+    "passed": 14,
+    "total": 14
+  },
+  "composed_english_lexicon": {
+    "references": 227,
+    "translated": 227,
+    "untranslated": 0,
+    "missing_plural_categories": 0
+  },
+  "scheduled_runs_note": "Not repeated for this archive: disposable hosts were stopped at the maintainer's request before the next hourly run; rule definitions are unchanged from the original qualification."
+}

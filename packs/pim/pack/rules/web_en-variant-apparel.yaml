@@ -1,0 +1,25 @@
+format_version: 1
+code: web_en-variant-apparel
+name: "Web US: Variant has required apparel technical fields"
+blueprint: blueprints/variant
+context: contexts/web_en
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: attribute_profile
+      op: ne
+      value: apparel
+    - type: all_of
+      predicates:
+        - type: required
+          attribute_code: size

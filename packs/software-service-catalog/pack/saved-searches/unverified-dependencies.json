@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Catalog: unverified dependencies",
+  "state": {
+    "blueprint": "blueprints/dependency",
+    "attributeFilters": [
+      {
+        "field": "verification",
+        "operator": "eq",
+        "value": "unverified"
+      }
+    ]
+  }
+}

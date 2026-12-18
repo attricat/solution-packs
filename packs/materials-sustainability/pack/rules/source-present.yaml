@@ -1,0 +1,16 @@
+format_version: 1
+code: source-present
+name: Declaration source reference is recorded
+blueprint: blueprints/environmental-declaration
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: required
+  attribute_code: source_reference

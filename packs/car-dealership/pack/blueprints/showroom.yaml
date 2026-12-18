@@ -1,0 +1,163 @@
+format_version: 1
+code: showroom
+name: "{{Showroom}}"
+description: "{{Dealership location where vehicles are displayed and sold.}}"
+kind: record
+record_schema: '{"type": "object", "required": ["name", "code", "city", "country"]}'
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 120}'
+
+  - code: code
+    name: "{{Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$",
+        "x-attricat-pattern-hint": "{{Three capital letters, such as WAW}}"
+      }
+
+  - code: city
+    name: "{{City}}"
+    value_type: string
+    context_editable: default
+
+  - code: country
+    name: "{{Country}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type":"string","enum":["PL","DE"],"x-attricat-enum-labels":{"PL":"{{Poland}}","DE":"{{Germany}}"}}'
+
+  - code: address
+    name: "{{Address}}"
+    value_type: string
+    context_editable: default
+
+  - code: phone
+    name: "{{Phone}}"
+    value_type: string
+    context_editable: default
+
+  - code: email
+    name: "{{Email}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "format": "email"}'
+
+  - code: website
+    name: "{{Website}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "pattern": "^https?://\\S+$",
+        "x-attricat-pattern-hint": "{{An absolute http or https address}}"
+      }
+
+  - code: opens_at
+    name: "{{Opens at}}"
+    value_type: time
+    context_editable: default
+
+  - code: closes_at
+    name: "{{Closes at}}"
+    value_type: time
+    context_editable: default
+
+  - code: manager
+    name: "{{Showroom manager}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type":"string","x-attricat-principal":{"version":1,"kinds":["user"]}}'
+
+  - code: sales_team
+    name: "{{Sales team}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type":"string","x-attricat-principal":{"version":1,"kinds":["team"]}}'
+
+unique_keys:
+  - code: code
+    attributes: [code]
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: stack
+        component:
+          id: attricat.record_heading
+          version: 1
+        children:
+          - type: field
+            field: name
+          - type: field
+            field: city
+      - type: section
+        children:
+          - type: heading
+            text: Contact
+          - type: grid
+            children:
+              - type: field
+                field: address
+              - type: field
+                field: phone
+                component:
+                  id: attricat.phone_display
+                  version: 1
+              - type: field
+                field: email
+                component:
+                  id: attricat.email_display
+                  version: 1
+              - type: field
+                field: website
+                component:
+                  id: attricat.url_display
+                  version: 1
+      - type: divider
+      - type: grid
+        children:
+          - type: field
+            field: opens_at
+          - type: field
+            field: closes_at
+          - type: field
+            field: manager
+          - type: field
+            field: sales_team
+      - type: incoming_relationship_list
+        label: "{{Vehicles at this showroom}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/vehicle
+            field: showroom
+        component:
+          id: attricat.incoming_relationship_list_display
+          version: 1
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: code
+      - field: city
+      - field: country
+      - field: phone
+        renderer:
+          id: attricat.phone_display
+          version: 1
+      - field: email
+        renderer:
+          id: attricat.email_display
+          version: 1

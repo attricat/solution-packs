@@ -1,0 +1,94 @@
+format_version: 1
+code: part-usage
+name: "{{Part usage}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["work_order", "spare_part", "quantity", "unit", "usage_date"],
+    "properties": {
+      "work_order": {"type": "array", "minItems": 1},
+      "spare_part": {"type": "array", "minItems": 1}
+    },
+    "x-attricat-checks": [
+      {
+        "code": "part-unit-agrees",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "spare_part",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "unit",
+            "op": "eq",
+            "subject_attribute_code": "unit"
+          }
+        },
+        "message": "Usage unit must match the operational part reference; no conversion is performed."
+      }
+    ]
+  }
+
+attributes:
+  - code: work_order
+    name: "{{Work Order}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/work-order
+
+  - code: spare_part
+    name: "{{Spare Part}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/spare-part
+
+  - code: quantity
+    name: "{{Quantity}}"
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "exclusiveMinimum": 0, "maximum": 1000000}'
+
+  - code: unit
+    name: "{{Unit}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["each", "kg", "litre", "metre"]}'
+
+  - code: usage_date
+    name: "{{Usage Date}}"
+    value_type: date
+    context_editable: default
+
+  - code: notes
+    name: "{{Notes}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [quantity, unit]
+  detail:
+    type: stack
+    children:
+      - type: relationship_list
+        field: work_order
+      - type: relationship_list
+        field: spare_part
+      - type: field
+        field: quantity
+      - type: field
+        field: unit
+      - type: field
+        field: usage_date
+      - type: field
+        field: notes
+  table:
+    type: table
+    columns:
+      - field: quantity
+      - field: unit
+      - field: usage_date
+      - field: notes

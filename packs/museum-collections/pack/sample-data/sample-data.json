@@ -1,0 +1,580 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_sample_data",
+  "classification": "synthetic",
+  "records": [
+    {
+      "key": "sample-records/museum-team",
+      "blueprint": "blueprints/party",
+      "facts": [
+        {
+          "attribute": "blueprints/party/attributes/name",
+          "value": "Sample Museum Collections Team"
+        },
+        {
+          "attribute": "blueprints/party/attributes/party_type",
+          "value": "team"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/borrower",
+      "blueprint": "blueprints/party",
+      "facts": [
+        {
+          "attribute": "blueprints/party/attributes/name",
+          "value": "Sample Harbour Gallery"
+        },
+        {
+          "attribute": "blueprints/party/attributes/party_type",
+          "value": "institution"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/lender",
+      "blueprint": "blueprints/party",
+      "facts": [
+        {
+          "attribute": "blueprints/party/attributes/name",
+          "value": "Sample Private Lender"
+        },
+        {
+          "attribute": "blueprints/party/attributes/party_type",
+          "value": "person"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/donor",
+      "blueprint": "blueprints/party",
+      "facts": [
+        {
+          "attribute": "blueprints/party/attributes/name",
+          "value": "Sample Donor Estate"
+        },
+        {
+          "attribute": "blueprints/party/attributes/party_type",
+          "value": "organization"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/store",
+      "blueprint": "blueprints/collection-location",
+      "facts": [
+        {
+          "attribute": "blueprints/collection-location/attributes/location_code",
+          "value": "STORE-A"
+        },
+        {
+          "attribute": "blueprints/collection-location/attributes/name",
+          "value": "Sample Store Room A"
+        },
+        {
+          "attribute": "blueprints/collection-location/attributes/location_kind",
+          "value": "storage"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/gallery",
+      "blueprint": "blueprints/collection-location",
+      "facts": [
+        {
+          "attribute": "blueprints/collection-location/attributes/location_code",
+          "value": "EXT-HARBOUR"
+        },
+        {
+          "attribute": "blueprints/collection-location/attributes/name",
+          "value": "Sample Harbour Gallery Hall"
+        },
+        {
+          "attribute": "blueprints/collection-location/attributes/location_kind",
+          "value": "external"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/ceramics",
+      "blueprint": "blueprints/classification",
+      "facts": [
+        {
+          "attribute": "blueprints/classification/attributes/term_code",
+          "value": "CER"
+        },
+        {
+          "attribute": "blueprints/classification/attributes/term",
+          "value": "Ceramics"
+        },
+        {
+          "attribute": "blueprints/classification/attributes/scheme",
+          "value": "Sample object types"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/potter",
+      "blueprint": "blueprints/creator",
+      "facts": [
+        {
+          "attribute": "blueprints/creator/attributes/name",
+          "value": "Sample Workshop of Eastbrook"
+        },
+        {
+          "attribute": "blueprints/creator/attributes/creator_type",
+          "value": "workshop"
+        },
+        {
+          "attribute": "blueprints/creator/attributes/active_dates",
+          "value": "circa 1880–1910"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/potter-b",
+      "blueprint": "blueprints/creator",
+      "facts": [
+        {
+          "attribute": "blueprints/creator/attributes/name",
+          "value": "Sample Riverside Potter"
+        },
+        {
+          "attribute": "blueprints/creator/attributes/creator_type",
+          "value": "person"
+        },
+        {
+          "attribute": "blueprints/creator/attributes/active_dates",
+          "value": "active 1890s"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/accession",
+      "blueprint": "blueprints/accession",
+      "facts": [
+        {
+          "attribute": "blueprints/accession/attributes/accession_number",
+          "value": "ACC-26-001"
+        },
+        {
+          "attribute": "blueprints/accession/attributes/acquisition_method",
+          "value": "gift"
+        },
+        {
+          "attribute": "blueprints/accession/attributes/legal_basis",
+          "value": "Fictional deed of gift for training."
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/accession/attributes/source",
+          "targets": [
+            "sample-records/donor"
+          ]
+        },
+        {
+          "attribute": "blueprints/accession/attributes/responsible",
+          "targets": [
+            "sample-records/museum-team"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/vase",
+      "blueprint": "blueprints/collection-object",
+      "facts": [
+        {
+          "attribute": "blueprints/collection-object/attributes/object_number",
+          "value": "2026.1.1"
+        },
+        {
+          "attribute": "blueprints/collection-object/attributes/title",
+          "value": "Sample Glazed Vase"
+        },
+        {
+          "attribute": "blueprints/collection-object/attributes/object_name",
+          "value": "vase"
+        },
+        {
+          "attribute": "blueprints/collection-object/attributes/materials",
+          "value": "glazed earthenware"
+        },
+        {
+          "attribute": "blueprints/collection-object/attributes/technique",
+          "value": "wheel-thrown"
+        },
+        {
+          "attribute": "blueprints/collection-object/attributes/custody",
+          "value": "owned"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/collection-object/attributes/classifications",
+          "targets": [
+            "sample-records/ceramics"
+          ]
+        },
+        {
+          "attribute": "blueprints/collection-object/attributes/accession",
+          "targets": [
+            "sample-records/accession"
+          ]
+        },
+        {
+          "attribute": "blueprints/collection-object/attributes/current_location",
+          "targets": [
+            "sample-records/store"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/bowl",
+      "blueprint": "blueprints/collection-object",
+      "facts": [
+        {
+          "attribute": "blueprints/collection-object/attributes/object_number",
+          "value": "L2026.1"
+        },
+        {
+          "attribute": "blueprints/collection-object/attributes/title",
+          "value": "Sample Lent Bowl"
+        },
+        {
+          "attribute": "blueprints/collection-object/attributes/object_name",
+          "value": "bowl"
+        },
+        {
+          "attribute": "blueprints/collection-object/attributes/materials",
+          "value": "stoneware"
+        },
+        {
+          "attribute": "blueprints/collection-object/attributes/custody",
+          "value": "borrowed"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/collection-object/attributes/classifications",
+          "targets": [
+            "sample-records/ceramics"
+          ]
+        },
+        {
+          "attribute": "blueprints/collection-object/attributes/current_location",
+          "targets": [
+            "sample-records/store"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/attribution-workshop",
+      "blueprint": "blueprints/attribution",
+      "facts": [
+        {
+          "attribute": "blueprints/attribution/attributes/role",
+          "value": "workshop_of"
+        },
+        {
+          "attribute": "blueprints/attribution/attributes/rationale",
+          "value": "Fictional maker’s mark comparison."
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/attribution/attributes/object",
+          "targets": [
+            "sample-records/vase"
+          ]
+        },
+        {
+          "attribute": "blueprints/attribution/attributes/creator",
+          "targets": [
+            "sample-records/potter"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/attribution-potter",
+      "blueprint": "blueprints/attribution",
+      "facts": [
+        {
+          "attribute": "blueprints/attribution/attributes/role",
+          "value": "attributed_to"
+        },
+        {
+          "attribute": "blueprints/attribution/attributes/rationale",
+          "value": "Fictional stylistic comparison; competing view."
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/attribution/attributes/object",
+          "targets": [
+            "sample-records/vase"
+          ]
+        },
+        {
+          "attribute": "blueprints/attribution/attributes/creator",
+          "targets": [
+            "sample-records/potter-b"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/provenance",
+      "blueprint": "blueprints/provenance-event",
+      "facts": [
+        {
+          "attribute": "blueprints/provenance-event/attributes/event_type",
+          "value": "gift"
+        },
+        {
+          "attribute": "blueprints/provenance-event/attributes/narrative",
+          "value": "Fictional gift from the sample donor estate."
+        },
+        {
+          "attribute": "blueprints/provenance-event/attributes/date_text",
+          "value": "2026"
+        },
+        {
+          "attribute": "blueprints/provenance-event/attributes/date_precision",
+          "value": "year"
+        },
+        {
+          "attribute": "blueprints/provenance-event/attributes/certainty",
+          "value": "documented"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/provenance-event/attributes/object",
+          "targets": [
+            "sample-records/vase"
+          ]
+        },
+        {
+          "attribute": "blueprints/provenance-event/attributes/from_party",
+          "targets": [
+            "sample-records/donor"
+          ]
+        },
+        {
+          "attribute": "blueprints/provenance-event/attributes/to_party",
+          "targets": [
+            "sample-records/museum-team"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/exhibition",
+      "blueprint": "blueprints/exhibition",
+      "facts": [
+        {
+          "attribute": "blueprints/exhibition/attributes/exhibition_code",
+          "value": "EXH-100"
+        },
+        {
+          "attribute": "blueprints/exhibition/attributes/title",
+          "value": "Sample Coastal Ceramics"
+        },
+        {
+          "attribute": "blueprints/exhibition/attributes/start_date",
+          "value": "2026-09-21"
+        },
+        {
+          "attribute": "blueprints/exhibition/attributes/end_date",
+          "value": "2027-01-31"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/exhibition/attributes/venue",
+          "targets": [
+            "sample-records/gallery"
+          ]
+        },
+        {
+          "attribute": "blueprints/exhibition/attributes/organizer",
+          "targets": [
+            "sample-records/borrower"
+          ]
+        },
+        {
+          "attribute": "blueprints/exhibition/attributes/objects",
+          "targets": [
+            "sample-records/vase"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/loan",
+      "blueprint": "blueprints/loan",
+      "facts": [
+        {
+          "attribute": "blueprints/loan/attributes/loan_number",
+          "value": "LN-100"
+        },
+        {
+          "attribute": "blueprints/loan/attributes/direction",
+          "value": "outgoing"
+        },
+        {
+          "attribute": "blueprints/loan/attributes/expected_start",
+          "value": "2026-09-14"
+        },
+        {
+          "attribute": "blueprints/loan/attributes/expected_end",
+          "value": "2027-02-07"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/loan/attributes/objects",
+          "targets": [
+            "sample-records/vase"
+          ]
+        },
+        {
+          "attribute": "blueprints/loan/attributes/lender",
+          "targets": [
+            "sample-records/museum-team"
+          ]
+        },
+        {
+          "attribute": "blueprints/loan/attributes/borrower",
+          "targets": [
+            "sample-records/borrower"
+          ]
+        },
+        {
+          "attribute": "blueprints/loan/attributes/responsible",
+          "targets": [
+            "sample-records/museum-team"
+          ]
+        },
+        {
+          "attribute": "blueprints/loan/attributes/destination",
+          "targets": [
+            "sample-records/gallery"
+          ]
+        },
+        {
+          "attribute": "blueprints/loan/attributes/exhibition",
+          "targets": [
+            "sample-records/exhibition"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/incoming-loan",
+      "blueprint": "blueprints/loan",
+      "facts": [
+        {
+          "attribute": "blueprints/loan/attributes/loan_number",
+          "value": "LN-101"
+        },
+        {
+          "attribute": "blueprints/loan/attributes/direction",
+          "value": "incoming"
+        },
+        {
+          "attribute": "blueprints/loan/attributes/expected_start",
+          "value": "2026-09-01"
+        },
+        {
+          "attribute": "blueprints/loan/attributes/expected_end",
+          "value": "2027-03-01"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/loan/attributes/objects",
+          "targets": [
+            "sample-records/bowl"
+          ]
+        },
+        {
+          "attribute": "blueprints/loan/attributes/lender",
+          "targets": [
+            "sample-records/lender"
+          ]
+        },
+        {
+          "attribute": "blueprints/loan/attributes/borrower",
+          "targets": [
+            "sample-records/museum-team"
+          ]
+        },
+        {
+          "attribute": "blueprints/loan/attributes/responsible",
+          "targets": [
+            "sample-records/museum-team"
+          ]
+        },
+        {
+          "attribute": "blueprints/loan/attributes/destination",
+          "targets": [
+            "sample-records/store"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/report",
+      "blueprint": "blueprints/condition-report",
+      "facts": [
+        {
+          "attribute": "blueprints/condition-report/attributes/report_number",
+          "value": "CND-26-001"
+        },
+        {
+          "attribute": "blueprints/condition-report/attributes/condition_grade",
+          "value": "good"
+        },
+        {
+          "attribute": "blueprints/condition-report/attributes/findings",
+          "value": "Fictional pre-loan inspection notes."
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/condition-report/attributes/object",
+          "targets": [
+            "sample-records/vase"
+          ]
+        },
+        {
+          "attribute": "blueprints/condition-report/attributes/loan",
+          "targets": [
+            "sample-records/loan"
+          ]
+        },
+        {
+          "attribute": "blueprints/condition-report/attributes/location",
+          "targets": [
+            "sample-records/store"
+          ]
+        }
+      ]
+    }
+  ]
+}

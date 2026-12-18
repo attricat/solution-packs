@@ -1,0 +1,33 @@
+{
+  "orders": { "blueprint": "dm_customer_order", "open_statuses": ["new", "accepted"] },
+  "order_lines": { "blueprint": "dm_customer_order_line" },
+  "bars": {
+    "pieces": [{ "blueprint": "dm_product", "via": "spec" }],
+    "stock": ["dm_profile"],
+    "section": ["section", "grade"],
+    "weight": "unit_weight_kg"
+  },
+  "sheets": {
+    "pieces": [{ "blueprint": "dm_cut_element" }],
+    "stock": ["dm_sheet"],
+    "match": ["grade", "thickness_mm"],
+    "weight": "unit_weight_kg",
+    "density": { "via": "grade", "attribute": "density" },
+    "rotate": "rotation_allowed",
+    "shaped": "shaped"
+  },
+  "remnants": {
+    "blueprint": "dm_remnant",
+    "source": "material",
+    "weight": "unit_weight_kg",
+    "copy": ["section", "grade", "thickness_mm"]
+  },
+  "stock_levels": { "blueprint": "dm_stock_item" },
+  "machines": { "blueprint": "dm_machine" },
+  "production": {
+    "order": { "blueprint": "dm_production_order", "customer_orders": "customer_order", "plan": "cutting_plan", "notes": "note", "unplaced_lines": "unplaced_lines" },
+    "material": { "blueprint": "dm_production_material" },
+    "output": { "blueprint": "dm_production_output", "kind": { "product": "product", "scrap": "scrap", "remnant": "remnant" } },
+    "scrap_item": { "blueprint": "dm_scrap", "attribute": "code", "value": "ZLOM-ST" }
+  }
+}

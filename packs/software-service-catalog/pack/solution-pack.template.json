@@ -1,0 +1,138 @@
+{
+  "manifest_version": 1,
+  "id": "attricat.software-service-catalog",
+  "name": "Software and Service Catalog",
+  "version": "0.1.0",
+  "description": "Applications, services and APIs with owning teams, links, license review and typed directional dependencies.",
+  "attricat": {
+    "host_api": ">=1.0.0, <2.0.0"
+  },
+  "documentation": {
+    "readme": {
+      "path": "README.md"
+    },
+    "release_notes": {
+      "path": "RELEASE_NOTES.md"
+    },
+    "setup_checklist": {
+      "path": "setup/checklist.json"
+    }
+  },
+  "checks": {
+    "path": "checks/checks.json"
+  },
+  "resources": {
+    "blueprints": [
+      {
+        "key": "blueprints/owning-team",
+        "path": "blueprints/owning-team.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/license",
+        "path": "blueprints/license.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/software-application",
+        "path": "blueprints/software-application.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/software-service",
+        "path": "blueprints/software-service.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/api",
+        "path": "blueprints/api.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/dependency",
+        "path": "blueprints/dependency.yaml",
+        "required": true
+      }
+    ],
+    "workspace_settings": [
+      {
+        "key": "workspace/explore-navigation",
+        "path": "workspace/explore-navigation.json",
+        "required": true
+      },
+      {
+        "key": "workspace/lexicon",
+        "path": "workspace/lexicon.json",
+        "required": true
+      }
+    ],
+    "rules": [
+      {
+        "key": "rules/unowned-applications",
+        "path": "rules/unowned-applications.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/unowned-services",
+        "path": "rules/unowned-services.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/unknown-licenses",
+        "path": "rules/unknown-licenses.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/stale-dependencies",
+        "path": "rules/stale-dependencies.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/retired-targets",
+        "path": "rules/retired-targets.yaml",
+        "required": true
+      }
+    ],
+    "saved_searches": [
+      {
+        "key": "saved-searches/unowned-applications",
+        "path": "saved-searches/unowned-applications.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/unowned-services",
+        "path": "saved-searches/unowned-services.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/unknown-licenses",
+        "path": "saved-searches/unknown-licenses.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/deprecated-applications",
+        "path": "saved-searches/deprecated-applications.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/deprecated-services",
+        "path": "saved-searches/deprecated-services.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/unverified-dependencies",
+        "path": "saved-searches/unverified-dependencies.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/production-dependencies",
+        "path": "saved-searches/production-dependencies.json",
+        "required": true
+      }
+    ],
+    "sample_data": {
+      "key": "sample-data/default",
+      "path": "sample-data/sample-data.json"
+    }
+  }
+}

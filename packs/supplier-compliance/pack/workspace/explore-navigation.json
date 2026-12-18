@@ -1,0 +1,58 @@
+{
+  "format_version": 1,
+  "kind": "explore_navigation",
+  "entries": [
+    {
+      "blueprint": "blueprints/product",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/product_revision",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/material",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/supplier",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/bom",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/bom_item",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/manufacturer",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/part",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/facility",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/certificate",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/declaration",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/requirement",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/assessment",
+      "visible_to_role_codes": []
+    }
+  ]
+}

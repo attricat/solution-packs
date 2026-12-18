@@ -1,0 +1,89 @@
+format_version: 1
+code: facility
+name: "{{Facility}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["facility_code", "name", "supplier", "operational_status"],
+    "properties": {"supplier": {"type": "array", "minItems": 1}}
+  }
+
+attributes:
+  - code: facility_code
+    name: "{{Facility Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: location_description
+    name: "{{Location Description}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: supplier
+    name: "{{Supplier}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/supplier
+
+  - code: operational_status
+    name: "{{Operational Status}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["active", "inactive"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "active", "label": "{{Active|status}}", "tone": "default"},
+            {"code": "inactive", "label": "{{Inactive|status}}", "tone": "success"}
+          ]
+        }
+      }
+    default_value: active
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: facility_code
+      - type: field
+        field: name
+      - type: field
+        field: location_description
+      - type: relationship_list
+        field: supplier
+      - type: field
+        field: operational_status
+      - type: incoming_relationship_list
+        label: "{{Facility certificates}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/certificate
+            field: facility
+  table:
+    type: table
+    columns:
+      - field: facility_code
+      - field: name
+      - field: location_description
+      - field: operational_status
+
+unique_keys:
+  - code: facility-code
+    attributes: [facility_code]

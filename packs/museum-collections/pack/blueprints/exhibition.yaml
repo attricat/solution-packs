@@ -1,0 +1,190 @@
+format_version: 1
+code: exhibition
+name: "{{Exhibition}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["exhibition_code", "title", "exhibition_state"],
+    "properties": {"objects": {"type": "array", "maxItems": 500}},
+    "x-attricat-checks": [
+      {
+        "code": "date-order",
+        "predicate": {
+          "type": "compare",
+          "attribute_code": "start_date",
+          "op": "lte",
+          "other_attribute_code": "end_date"
+        },
+        "message": "The exhibition cannot end before it starts."
+      }
+    ]
+  }
+
+attributes:
+  - code: exhibition_code
+    name: "{{Exhibition Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: title
+    name: "{{Title}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: start_date
+    name: "{{Start Date}}"
+    value_type: date
+    context_editable: default
+
+  - code: end_date
+    name: "{{End Date}}"
+    value_type: date
+    context_editable: default
+
+  - code: venue
+    name: "{{Venue}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/collection-location
+
+  - code: organizer
+    name: "{{Organizer}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/party
+
+  - code: objects
+    name: "{{Objects}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: many
+    target_blueprint: blueprints/collection-object
+
+  - code: notes
+    name: "{{Notes}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+  - code: exhibition_state
+    name: "{{Exhibition State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["draft", "scheduled", "open", "closed", "cancelled"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "draft", "label": "{{Draft|status}}", "tone": "default"},
+            {"code": "scheduled", "label": "{{Scheduled|status}}", "tone": "info"},
+            {"code": "open", "label": "{{Open|status}}", "tone": "success"},
+            {"code": "closed", "label": "{{Closed|status}}", "tone": "default", "lock": "all"},
+            {"code": "cancelled", "label": "{{Cancelled|status}}", "tone": "default", "lock": "all"}
+          ],
+          "transitions": [
+            {"from": null, "to": "draft"},
+            {
+              "from": "draft",
+              "to": "scheduled",
+              "code": "schedule",
+              "conditions": [
+                {
+                  "code": "required-start_date",
+                  "predicate": {"type": "required", "attribute_code": "start_date"},
+                  "message": "Record start date before this transition."
+                },
+                {
+                  "code": "required-end_date",
+                  "predicate": {"type": "required", "attribute_code": "end_date"},
+                  "message": "Record end date before this transition."
+                },
+                {
+                  "code": "required-venue",
+                  "predicate": {"type": "required", "attribute_code": "venue"},
+                  "message": "Record venue before this transition."
+                },
+                {
+                  "code": "required-organizer",
+                  "predicate": {"type": "required", "attribute_code": "organizer"},
+                  "message": "Record organizer before this transition."
+                }
+              ]
+            },
+            {
+              "from": "scheduled",
+              "to": "open",
+              "code": "open",
+              "conditions": [
+                {
+                  "code": "opened-not-future",
+                  "predicate": {
+                    "type": "relative_date",
+                    "attribute_code": "start_date",
+                    "op": "lte",
+                    "offset_days": 0
+                  },
+                  "message": "Open the exhibition on or after its start date."
+                }
+              ]
+            },
+            {"from": "open", "to": "closed", "code": "close"},
+            {"from": "draft", "to": "cancelled", "code": "cancel"},
+            {"from": "scheduled", "to": "cancelled", "code": "cancel-scheduled"}
+          ]
+        }
+      }
+    default_value: draft
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [exhibition_code, title]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: exhibition_code
+      - type: field
+        field: title
+      - type: field
+        field: start_date
+      - type: field
+        field: end_date
+      - type: relationship_list
+        field: venue
+      - type: relationship_list
+        field: organizer
+      - type: relationship_list
+        field: objects
+      - type: field
+        field: notes
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: exhibition_state
+      - type: incoming_relationship_list
+        label: "{{Loans}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/loan
+            field: exhibition
+  table:
+    type: table
+    columns:
+      - field: exhibition_code
+      - field: title
+      - field: start_date
+      - field: end_date
+      - field: exhibition_state
+
+unique_keys:
+  - code: exhibition-code
+    attributes: [exhibition_code]

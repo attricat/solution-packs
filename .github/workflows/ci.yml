@@ -1,0 +1,80 @@
+name: Validate and package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    name: Find changed packs
+    runs-on: ubuntu-latest
+    outputs:
+      packs: ${{ steps.list.outputs.packs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: list
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          all=$(ls -d template packs/*/ | sed 's#/$##')
+          base=""
+          case "$EVENT" in
+            pull_request) base="$PR_BASE" ;;
+            push) base="$PUSH_BEFORE" ;;
+          esac
+          if [ -z "$base" ] || [ "$base" = 0000000000000000000000000000000000000000 ] \
+            || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            changed="$all"
+          else
+            files=$(git diff --name-only "$base" HEAD)
+            if printf '%s\n' "$files" | grep -q '^\.github/'; then
+              changed="$all"
+            else
+              changed=$(for pack in $all; do
+                printf '%s\n' "$files" | grep -q "^$pack/" && echo "$pack"
+              done || true)
+            fi
+          fi
+          echo "packs=$(printf '%s\n' $changed | jq -R . | jq -sc 'map(select(. != ""))')" >> "$GITHUB_OUTPUT"
+
+  verify:
+    name: ${{ matrix.pack }}
+    needs: changes
+    if: needs.changes.outputs.packs != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pack: ${{ fromJSON(needs.changes.outputs.packs) }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.pack }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ${{ matrix.pack }}/.node-version
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: ${{ matrix.pack }}/package.json
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify
+      - id: artifact
+        env:
+          PACK: ${{ matrix.pack }}
+        run: echo "name=solution-pack-${PACK//\//-}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: ${{ matrix.pack }}/dist/*
+          if-no-files-found: error
+          retention-days: 14

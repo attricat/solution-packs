@@ -1,0 +1,611 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_sample_data",
+  "classification": "synthetic",
+  "records": [
+    {
+      "key": "sample-records/alder",
+      "blueprint": "blueprints/supplier",
+      "facts": [
+        {
+          "attribute": "blueprints/supplier/attributes/supplier_code",
+          "value": "COM-SUP-200"
+        },
+        {
+          "attribute": "blueprints/supplier/attributes/name",
+          "value": "Sample Compliance Alder Supplier"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/north",
+      "blueprint": "blueprints/facility",
+      "facts": [
+        {
+          "attribute": "blueprints/facility/attributes/facility_code",
+          "value": "COM-FAC-N"
+        },
+        {
+          "attribute": "blueprints/facility/attributes/name",
+          "value": "Sample North Facility"
+        },
+        {
+          "attribute": "blueprints/facility/attributes/location_description",
+          "value": "Fictional northern site"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/facility/attributes/supplier",
+          "targets": [
+            "sample-records/alder"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/south",
+      "blueprint": "blueprints/facility",
+      "facts": [
+        {
+          "attribute": "blueprints/facility/attributes/facility_code",
+          "value": "COM-FAC-S"
+        },
+        {
+          "attribute": "blueprints/facility/attributes/name",
+          "value": "Sample South Facility"
+        },
+        {
+          "attribute": "blueprints/facility/attributes/location_description",
+          "value": "Fictional southern site"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/facility/attributes/supplier",
+          "targets": [
+            "sample-records/alder"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/product",
+      "blueprint": "blueprints/product",
+      "facts": [
+        {
+          "attribute": "blueprints/product/attributes/product_code",
+          "value": "COM-PROD-200"
+        },
+        {
+          "attribute": "blueprints/product/attributes/name",
+          "value": "Sample Compliance Bracket"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/req-site",
+      "blueprint": "blueprints/requirement",
+      "facts": [
+        {
+          "attribute": "blueprints/requirement/attributes/requirement_code",
+          "value": "COM-REQ-SITE"
+        },
+        {
+          "attribute": "blueprints/requirement/attributes/revision_label",
+          "value": "A"
+        },
+        {
+          "attribute": "blueprints/requirement/attributes/name",
+          "value": "Sample site evidence requirement"
+        },
+        {
+          "attribute": "blueprints/requirement/attributes/scope_kind",
+          "value": "facility"
+        },
+        {
+          "attribute": "blueprints/requirement/attributes/expected_evidence_kind",
+          "value": "certificate"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/req-product",
+      "blueprint": "blueprints/requirement",
+      "facts": [
+        {
+          "attribute": "blueprints/requirement/attributes/requirement_code",
+          "value": "COM-REQ-PROD"
+        },
+        {
+          "attribute": "blueprints/requirement/attributes/revision_label",
+          "value": "A"
+        },
+        {
+          "attribute": "blueprints/requirement/attributes/name",
+          "value": "Sample product declaration requirement"
+        },
+        {
+          "attribute": "blueprints/requirement/attributes/scope_kind",
+          "value": "subject"
+        },
+        {
+          "attribute": "blueprints/requirement/attributes/expected_evidence_kind",
+          "value": "declaration"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/cert-current",
+      "blueprint": "blueprints/certificate",
+      "facts": [
+        {
+          "attribute": "blueprints/certificate/attributes/evidence_code",
+          "value": "COM-CERT-CURRENT"
+        },
+        {
+          "attribute": "blueprints/certificate/attributes/name",
+          "value": "Sample current site certificate"
+        },
+        {
+          "attribute": "blueprints/certificate/attributes/issuer",
+          "value": "Sample Review Institute"
+        },
+        {
+          "attribute": "blueprints/certificate/attributes/evidence_type",
+          "value": "Fictional site certificate"
+        },
+        {
+          "attribute": "blueprints/certificate/attributes/scope_kind",
+          "value": "facility"
+        },
+        {
+          "attribute": "blueprints/certificate/attributes/valid_from",
+          "value": "2026-01-01"
+        },
+        {
+          "attribute": "blueprints/certificate/attributes/valid_until",
+          "value": "2027-12-31"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/certificate/attributes/supplier",
+          "targets": [
+            "sample-records/alder"
+          ]
+        },
+        {
+          "attribute": "blueprints/certificate/attributes/facility",
+          "targets": [
+            "sample-records/north"
+          ]
+        },
+        {
+          "attribute": "blueprints/certificate/attributes/requirements",
+          "targets": [
+            "sample-records/req-site"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "attribute": "blueprints/certificate/attributes/supporting_files",
+          "files": [
+            {
+              "path": "sample-data/files/evidence.txt",
+              "filename": "Sample evidence.txt",
+              "media_type": "text/plain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/cert-expired",
+      "blueprint": "blueprints/certificate",
+      "facts": [
+        {
+          "attribute": "blueprints/certificate/attributes/evidence_code",
+          "value": "COM-CERT-EXPIRED"
+        },
+        {
+          "attribute": "blueprints/certificate/attributes/name",
+          "value": "Sample expired site certificate"
+        },
+        {
+          "attribute": "blueprints/certificate/attributes/issuer",
+          "value": "Sample Review Institute"
+        },
+        {
+          "attribute": "blueprints/certificate/attributes/evidence_type",
+          "value": "Fictional site certificate"
+        },
+        {
+          "attribute": "blueprints/certificate/attributes/scope_kind",
+          "value": "facility"
+        },
+        {
+          "attribute": "blueprints/certificate/attributes/valid_from",
+          "value": "2025-01-01"
+        },
+        {
+          "attribute": "blueprints/certificate/attributes/valid_until",
+          "value": "2025-12-31"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/certificate/attributes/supplier",
+          "targets": [
+            "sample-records/alder"
+          ]
+        },
+        {
+          "attribute": "blueprints/certificate/attributes/facility",
+          "targets": [
+            "sample-records/north"
+          ]
+        },
+        {
+          "attribute": "blueprints/certificate/attributes/requirements",
+          "targets": [
+            "sample-records/req-site"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "attribute": "blueprints/certificate/attributes/supporting_files",
+          "files": [
+            {
+              "path": "sample-data/files/evidence.txt",
+              "filename": "Sample evidence.txt",
+              "media_type": "text/plain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/declaration",
+      "blueprint": "blueprints/declaration",
+      "facts": [
+        {
+          "attribute": "blueprints/declaration/attributes/evidence_code",
+          "value": "COM-DECL-PROD"
+        },
+        {
+          "attribute": "blueprints/declaration/attributes/name",
+          "value": "Sample bracket declaration"
+        },
+        {
+          "attribute": "blueprints/declaration/attributes/issuer",
+          "value": "Sample Alder Team"
+        },
+        {
+          "attribute": "blueprints/declaration/attributes/evidence_type",
+          "value": "Fictional product declaration"
+        },
+        {
+          "attribute": "blueprints/declaration/attributes/statement",
+          "value": "Fictional declared composition for review demonstration"
+        },
+        {
+          "attribute": "blueprints/declaration/attributes/scope_kind",
+          "value": "subject"
+        },
+        {
+          "attribute": "blueprints/declaration/attributes/valid_from",
+          "value": "2026-01-01"
+        },
+        {
+          "attribute": "blueprints/declaration/attributes/valid_until",
+          "value": "2027-12-31"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/declaration/attributes/supplier",
+          "targets": [
+            "sample-records/alder"
+          ]
+        },
+        {
+          "attribute": "blueprints/declaration/attributes/subject",
+          "targets": [
+            "sample-records/product"
+          ]
+        },
+        {
+          "attribute": "blueprints/declaration/attributes/requirements",
+          "targets": [
+            "sample-records/req-product"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "attribute": "blueprints/declaration/attributes/supporting_files",
+          "files": [
+            {
+              "path": "sample-data/files/evidence.txt",
+              "filename": "Sample evidence.txt",
+              "media_type": "text/plain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/assessment-current",
+      "blueprint": "blueprints/assessment",
+      "facts": [
+        {
+          "attribute": "blueprints/assessment/attributes/assessment_code",
+          "value": "COM-ASSESS-CURRENT"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/name",
+          "value": "Sample current facility assessment"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/scope_kind",
+          "value": "facility"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/scope_description",
+          "value": "Single fictional facility review"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/evidence_kind",
+          "value": "certificate"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/evidence_finding",
+          "value": "current"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/outcome",
+          "value": "compliant"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/assessment_date",
+          "value": "2026-10-01"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/rationale",
+          "value": "Fictional as of date evidence review"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/assessment/attributes/supplier",
+          "targets": [
+            "sample-records/alder"
+          ]
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/facility",
+          "targets": [
+            "sample-records/north"
+          ]
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/compliance_requirement",
+          "targets": [
+            "sample-records/req-site"
+          ]
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/compliance_certificates",
+          "targets": [
+            "sample-records/cert-current"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/assessment-missing",
+      "blueprint": "blueprints/assessment",
+      "facts": [
+        {
+          "attribute": "blueprints/assessment/attributes/assessment_code",
+          "value": "COM-ASSESS-MISSING"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/name",
+          "value": "Sample missing facility assessment"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/scope_kind",
+          "value": "facility"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/scope_description",
+          "value": "Single fictional facility review"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/evidence_kind",
+          "value": "none"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/evidence_finding",
+          "value": "missing"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/outcome",
+          "value": "noncompliant"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/assessment_date",
+          "value": "2026-10-01"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/rationale",
+          "value": "Fictional as of date evidence review"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/assessment/attributes/supplier",
+          "targets": [
+            "sample-records/alder"
+          ]
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/facility",
+          "targets": [
+            "sample-records/south"
+          ]
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/compliance_requirement",
+          "targets": [
+            "sample-records/req-site"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/assessment-expired",
+      "blueprint": "blueprints/assessment",
+      "facts": [
+        {
+          "attribute": "blueprints/assessment/attributes/assessment_code",
+          "value": "COM-ASSESS-EXPIRED"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/name",
+          "value": "Sample expired facility assessment"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/scope_kind",
+          "value": "facility"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/scope_description",
+          "value": "Single fictional facility review"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/evidence_kind",
+          "value": "certificate"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/evidence_finding",
+          "value": "expired"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/outcome",
+          "value": "noncompliant"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/assessment_date",
+          "value": "2026-10-01"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/rationale",
+          "value": "Fictional as of date evidence review"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/assessment/attributes/supplier",
+          "targets": [
+            "sample-records/alder"
+          ]
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/facility",
+          "targets": [
+            "sample-records/north"
+          ]
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/compliance_requirement",
+          "targets": [
+            "sample-records/req-site"
+          ]
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/compliance_certificates",
+          "targets": [
+            "sample-records/cert-expired"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/assessment-product",
+      "blueprint": "blueprints/assessment",
+      "facts": [
+        {
+          "attribute": "blueprints/assessment/attributes/assessment_code",
+          "value": "COM-ASSESS-PROD"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/name",
+          "value": "Sample product declaration assessment"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/scope_kind",
+          "value": "subject"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/scope_description",
+          "value": "One fictional product"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/evidence_kind",
+          "value": "declaration"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/evidence_finding",
+          "value": "current"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/outcome",
+          "value": "compliant"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/assessment_date",
+          "value": "2026-10-01"
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/rationale",
+          "value": "Fictional product declaration review"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/assessment/attributes/supplier",
+          "targets": [
+            "sample-records/alder"
+          ]
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/subject",
+          "targets": [
+            "sample-records/product"
+          ]
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/compliance_requirement",
+          "targets": [
+            "sample-records/req-product"
+          ]
+        },
+        {
+          "attribute": "blueprints/assessment/attributes/compliance_declarations",
+          "targets": [
+            "sample-records/declaration"
+          ]
+        }
+      ]
+    }
+  ]
+}

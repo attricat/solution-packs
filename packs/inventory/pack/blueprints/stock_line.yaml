@@ -1,0 +1,53 @@
+format_version: 1
+code: stock_line
+name: "{{Stock line}}"
+description: "{{What a stock movement moves: the item, its quantity and unit conversion, and the stock item and base quantity the movement sets.}}"
+kind: mixin
+
+attributes:
+  - code: item
+    name: "{{Item}}"
+    value_type: relationship
+    target_blueprints: [blueprints/product, blueprints/material]
+    cardinality: one
+    context_editable: default
+
+  - code: quantity
+    name: "{{Quantity}}"
+    description: "{{In the item's base unit, or in the selected unit conversion.}}"
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'
+
+  - code: conversion
+    name: "{{Unit conversion}}"
+    description: "{{Leave empty when the quantity is in the item's base unit.}}"
+    value_type: relationship
+    target_blueprint: blueprints/unit_conversion
+    cardinality: one
+    context_editable: default
+    target_scope: {attribute: item, equals: item}
+
+  - code: base_quantity
+    name: "{{Quantity in base units}}"
+    value_type: number
+
+  - code: stock_item
+    name: "{{Stock item}}"
+    value_type: relationship
+    target_blueprint: blueprints/stock_item
+    cardinality: one
+
+  - code: unit_cost
+    name: "{{Unit cost}}"
+    description: "{{Cost per base unit, set by stock valuation.}}"
+    value_type: number
+    context_editable: default
+    readonly: true
+
+  - code: value
+    name: "{{Value}}"
+    description: "{{What the movement moved at cost, set by stock valuation.}}"
+    value_type: number
+    context_editable: default
+    readonly: true

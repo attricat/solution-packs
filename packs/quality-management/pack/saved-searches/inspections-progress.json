@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Quality: inspections in progress",
+  "state": {
+    "blueprint": "blueprints/inspection",
+    "attributeFilters": [
+      {
+        "field": "inspection_state",
+        "operator": "eq",
+        "value": "in_progress"
+      }
+    ]
+  }
+}

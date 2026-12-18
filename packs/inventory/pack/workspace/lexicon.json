@@ -1,0 +1,1098 @@
+{
+  "format_version": 1,
+  "kind": "lexicon",
+  "languages": [
+    {
+      "language": "en",
+      "entries": [
+        {
+          "key": "Unit",
+          "plural_category": "one",
+          "text": "Unit"
+        },
+        {
+          "key": "Unit",
+          "plural_category": "other",
+          "text": "Units"
+        },
+        {
+          "key": "Product",
+          "plural_category": "one",
+          "text": "Product"
+        },
+        {
+          "key": "Product",
+          "plural_category": "other",
+          "text": "Products"
+        },
+        {
+          "key": "Unit conversion",
+          "plural_category": "one",
+          "text": "Unit conversion"
+        },
+        {
+          "key": "Unit conversion",
+          "plural_category": "other",
+          "text": "Unit conversions"
+        },
+        {
+          "key": "Stock item",
+          "plural_category": "one",
+          "text": "Stock item"
+        },
+        {
+          "key": "Stock item",
+          "plural_category": "other",
+          "text": "Stock items"
+        },
+        {
+          "key": "Goods receipt",
+          "plural_category": "one",
+          "text": "Goods receipt"
+        },
+        {
+          "key": "Goods receipt",
+          "plural_category": "other",
+          "text": "Goods receipts"
+        },
+        {
+          "key": "Goods receipt line",
+          "plural_category": "one",
+          "text": "Goods receipt line"
+        },
+        {
+          "key": "Goods receipt line",
+          "plural_category": "other",
+          "text": "Goods receipt lines"
+        },
+        {
+          "key": "Goods issue",
+          "plural_category": "one",
+          "text": "Goods issue"
+        },
+        {
+          "key": "Goods issue",
+          "plural_category": "other",
+          "text": "Goods issues"
+        },
+        {
+          "key": "Goods issue line",
+          "plural_category": "one",
+          "text": "Goods issue line"
+        },
+        {
+          "key": "Goods issue line",
+          "plural_category": "other",
+          "text": "Goods issue lines"
+        },
+        {
+          "key": "Internal receipt",
+          "plural_category": "one",
+          "text": "Internal receipt"
+        },
+        {
+          "key": "Internal receipt",
+          "plural_category": "other",
+          "text": "Internal receipts"
+        },
+        {
+          "key": "Internal receipt line",
+          "plural_category": "one",
+          "text": "Internal receipt line"
+        },
+        {
+          "key": "Internal receipt line",
+          "plural_category": "other",
+          "text": "Internal receipt lines"
+        },
+        {
+          "key": "Internal issue",
+          "plural_category": "one",
+          "text": "Internal issue"
+        },
+        {
+          "key": "Internal issue",
+          "plural_category": "other",
+          "text": "Internal issues"
+        },
+        {
+          "key": "Internal issue line",
+          "plural_category": "one",
+          "text": "Internal issue line"
+        },
+        {
+          "key": "Internal issue line",
+          "plural_category": "other",
+          "text": "Internal issue lines"
+        },
+        {
+          "key": "Goods receipt correction",
+          "plural_category": "one",
+          "text": "Goods receipt correction"
+        },
+        {
+          "key": "Goods receipt correction",
+          "plural_category": "other",
+          "text": "Goods receipt corrections"
+        },
+        {
+          "key": "Goods receipt correction line",
+          "plural_category": "one",
+          "text": "Goods receipt correction line"
+        },
+        {
+          "key": "Goods receipt correction line",
+          "plural_category": "other",
+          "text": "Goods receipt correction lines"
+        },
+        {
+          "key": "Goods issue correction",
+          "plural_category": "one",
+          "text": "Goods issue correction"
+        },
+        {
+          "key": "Goods issue correction",
+          "plural_category": "other",
+          "text": "Goods issue corrections"
+        },
+        {
+          "key": "Goods issue correction line",
+          "plural_category": "one",
+          "text": "Goods issue correction line"
+        },
+        {
+          "key": "Goods issue correction line",
+          "plural_category": "other",
+          "text": "Goods issue correction lines"
+        },
+        {
+          "key": "Material",
+          "plural_category": "one",
+          "text": "Material"
+        },
+        {
+          "key": "Material",
+          "plural_category": "other",
+          "text": "Materials"
+        },
+        {
+          "key": "Production order",
+          "plural_category": "one",
+          "text": "Production order"
+        },
+        {
+          "key": "Production order",
+          "plural_category": "other",
+          "text": "Production orders"
+        },
+        {
+          "key": "Production material",
+          "plural_category": "one",
+          "text": "Production material"
+        },
+        {
+          "key": "Production material",
+          "plural_category": "other",
+          "text": "Production materials"
+        },
+        {
+          "key": "Production output",
+          "plural_category": "one",
+          "text": "Production output"
+        },
+        {
+          "key": "Production output",
+          "plural_category": "other",
+          "text": "Production outputs"
+        },
+        {
+          "key": "Stock line",
+          "plural_category": "one",
+          "text": "Stock line"
+        },
+        {
+          "key": "Stock line",
+          "plural_category": "other",
+          "text": "Stock lines"
+        }
+      ]
+    },
+    {
+      "language": "pl",
+      "entries": [
+        {
+          "key": "Unit",
+          "plural_category": "one",
+          "text": "Jednostka"
+        },
+        {
+          "key": "Unit",
+          "plural_category": "few",
+          "text": "Jednostki"
+        },
+        {
+          "key": "Unit",
+          "plural_category": "many",
+          "text": "Jednostek"
+        },
+        {
+          "key": "Unit",
+          "plural_category": "other",
+          "text": "Jednostki"
+        },
+        {
+          "key": "Product",
+          "plural_category": "one",
+          "text": "Produkt"
+        },
+        {
+          "key": "Product",
+          "plural_category": "few",
+          "text": "Produkty"
+        },
+        {
+          "key": "Product",
+          "plural_category": "many",
+          "text": "Produktów"
+        },
+        {
+          "key": "Product",
+          "plural_category": "other",
+          "text": "Produktu"
+        },
+        {
+          "key": "Unit conversion",
+          "plural_category": "one",
+          "text": "Przelicznik jednostek"
+        },
+        {
+          "key": "Unit conversion",
+          "plural_category": "few",
+          "text": "Przeliczniki jednostek"
+        },
+        {
+          "key": "Unit conversion",
+          "plural_category": "many",
+          "text": "Przeliczników jednostek"
+        },
+        {
+          "key": "Unit conversion",
+          "plural_category": "other",
+          "text": "Przelicznika jednostek"
+        },
+        {
+          "key": "Stock item",
+          "plural_category": "one",
+          "text": "Stan magazynowy"
+        },
+        {
+          "key": "Stock item",
+          "plural_category": "few",
+          "text": "Stany magazynowe"
+        },
+        {
+          "key": "Stock item",
+          "plural_category": "many",
+          "text": "Stanów magazynowych"
+        },
+        {
+          "key": "Stock item",
+          "plural_category": "other",
+          "text": "Stanu magazynowego"
+        },
+        {
+          "key": "Goods receipt",
+          "plural_category": "one",
+          "text": "Przyjęcie towaru (PZ)"
+        },
+        {
+          "key": "Goods receipt",
+          "plural_category": "few",
+          "text": "Przyjęcia towaru (PZ)"
+        },
+        {
+          "key": "Goods receipt",
+          "plural_category": "many",
+          "text": "Przyjęć towaru (PZ)"
+        },
+        {
+          "key": "Goods receipt",
+          "plural_category": "other",
+          "text": "Przyjęcia towaru (PZ)"
+        },
+        {
+          "key": "Goods receipt line",
+          "plural_category": "one",
+          "text": "Pozycja przyjęcia (PZ)"
+        },
+        {
+          "key": "Goods receipt line",
+          "plural_category": "few",
+          "text": "Pozycje przyjęcia (PZ)"
+        },
+        {
+          "key": "Goods receipt line",
+          "plural_category": "many",
+          "text": "Pozycji przyjęcia (PZ)"
+        },
+        {
+          "key": "Goods receipt line",
+          "plural_category": "other",
+          "text": "Pozycji przyjęcia (PZ)"
+        },
+        {
+          "key": "Goods issue",
+          "plural_category": "one",
+          "text": "Wydanie towaru (WZ)"
+        },
+        {
+          "key": "Goods issue",
+          "plural_category": "few",
+          "text": "Wydania towaru (WZ)"
+        },
+        {
+          "key": "Goods issue",
+          "plural_category": "many",
+          "text": "Wydań towaru (WZ)"
+        },
+        {
+          "key": "Goods issue",
+          "plural_category": "other",
+          "text": "Wydania towaru (WZ)"
+        },
+        {
+          "key": "Goods issue line",
+          "plural_category": "one",
+          "text": "Pozycja wydania (WZ)"
+        },
+        {
+          "key": "Goods issue line",
+          "plural_category": "few",
+          "text": "Pozycje wydania (WZ)"
+        },
+        {
+          "key": "Goods issue line",
+          "plural_category": "many",
+          "text": "Pozycji wydania (WZ)"
+        },
+        {
+          "key": "Goods issue line",
+          "plural_category": "other",
+          "text": "Pozycji wydania (WZ)"
+        },
+        {
+          "key": "Internal receipt",
+          "plural_category": "one",
+          "text": "Przyjęcie wewnętrzne (PW)"
+        },
+        {
+          "key": "Internal receipt",
+          "plural_category": "few",
+          "text": "Przyjęcia wewnętrzne (PW)"
+        },
+        {
+          "key": "Internal receipt",
+          "plural_category": "many",
+          "text": "Przyjęć wewnętrznych (PW)"
+        },
+        {
+          "key": "Internal receipt",
+          "plural_category": "other",
+          "text": "Przyjęcia wewnętrznego (PW)"
+        },
+        {
+          "key": "Internal receipt line",
+          "plural_category": "one",
+          "text": "Pozycja przyjęcia wewnętrznego (PW)"
+        },
+        {
+          "key": "Internal receipt line",
+          "plural_category": "few",
+          "text": "Pozycje przyjęcia wewnętrznego (PW)"
+        },
+        {
+          "key": "Internal receipt line",
+          "plural_category": "many",
+          "text": "Pozycji przyjęcia wewnętrznego (PW)"
+        },
+        {
+          "key": "Internal receipt line",
+          "plural_category": "other",
+          "text": "Pozycji przyjęcia wewnętrznego (PW)"
+        },
+        {
+          "key": "Internal issue",
+          "plural_category": "one",
+          "text": "Rozchód wewnętrzny (RW)"
+        },
+        {
+          "key": "Internal issue",
+          "plural_category": "few",
+          "text": "Rozchody wewnętrzne (RW)"
+        },
+        {
+          "key": "Internal issue",
+          "plural_category": "many",
+          "text": "Rozchodów wewnętrznych (RW)"
+        },
+        {
+          "key": "Internal issue",
+          "plural_category": "other",
+          "text": "Rozchodu wewnętrznego (RW)"
+        },
+        {
+          "key": "Internal issue line",
+          "plural_category": "one",
+          "text": "Pozycja rozchodu wewnętrznego (RW)"
+        },
+        {
+          "key": "Internal issue line",
+          "plural_category": "few",
+          "text": "Pozycje rozchodu wewnętrznego (RW)"
+        },
+        {
+          "key": "Internal issue line",
+          "plural_category": "many",
+          "text": "Pozycji rozchodu wewnętrznego (RW)"
+        },
+        {
+          "key": "Internal issue line",
+          "plural_category": "other",
+          "text": "Pozycji rozchodu wewnętrznego (RW)"
+        },
+        {
+          "key": "Goods receipt correction",
+          "plural_category": "one",
+          "text": "Korekta przyjęcia (PZk)"
+        },
+        {
+          "key": "Goods receipt correction",
+          "plural_category": "few",
+          "text": "Korekty przyjęcia (PZk)"
+        },
+        {
+          "key": "Goods receipt correction",
+          "plural_category": "many",
+          "text": "Korekt przyjęcia (PZk)"
+        },
+        {
+          "key": "Goods receipt correction",
+          "plural_category": "other",
+          "text": "Korekty przyjęcia (PZk)"
+        },
+        {
+          "key": "Goods receipt correction line",
+          "plural_category": "one",
+          "text": "Pozycja korekty przyjęcia (PZk)"
+        },
+        {
+          "key": "Goods receipt correction line",
+          "plural_category": "few",
+          "text": "Pozycje korekty przyjęcia (PZk)"
+        },
+        {
+          "key": "Goods receipt correction line",
+          "plural_category": "many",
+          "text": "Pozycji korekty przyjęcia (PZk)"
+        },
+        {
+          "key": "Goods receipt correction line",
+          "plural_category": "other",
+          "text": "Pozycji korekty przyjęcia (PZk)"
+        },
+        {
+          "key": "Goods issue correction",
+          "plural_category": "one",
+          "text": "Korekta wydania (WZk)"
+        },
+        {
+          "key": "Goods issue correction",
+          "plural_category": "few",
+          "text": "Korekty wydania (WZk)"
+        },
+        {
+          "key": "Goods issue correction",
+          "plural_category": "many",
+          "text": "Korekt wydania (WZk)"
+        },
+        {
+          "key": "Goods issue correction",
+          "plural_category": "other",
+          "text": "Korekty wydania (WZk)"
+        },
+        {
+          "key": "Goods issue correction line",
+          "plural_category": "one",
+          "text": "Pozycja korekty wydania (WZk)"
+        },
+        {
+          "key": "Goods issue correction line",
+          "plural_category": "few",
+          "text": "Pozycje korekty wydania (WZk)"
+        },
+        {
+          "key": "Goods issue correction line",
+          "plural_category": "many",
+          "text": "Pozycji korekty wydania (WZk)"
+        },
+        {
+          "key": "Goods issue correction line",
+          "plural_category": "other",
+          "text": "Pozycji korekty wydania (WZk)"
+        },
+        {
+          "key": "A unit of measure, such as pieces, kilograms or metres.",
+          "text": "Jednostka miary, np. sztuki, kilogramy lub metry."
+        },
+        {
+          "key": "An item kept in stock, counted in its base unit.",
+          "text": "Towar trzymany w magazynie, liczony w swojej jednostce podstawowej."
+        },
+        {
+          "key": "Base unit",
+          "text": "Jednostka podstawowa"
+        },
+        {
+          "key": "Base units per unit",
+          "text": "Jednostek podstawowych w jednostce"
+        },
+        {
+          "key": "Description",
+          "text": "Opis"
+        },
+        {
+          "key": "Document date",
+          "text": "Data dokumentu"
+        },
+        {
+          "key": "Document number",
+          "text": "Numer dokumentu"
+        },
+        {
+          "key": "Goods issues",
+          "text": "Wydania towaru (WZ)"
+        },
+        {
+          "key": "Goods receipts",
+          "text": "Przyjęcia towaru (PZ)"
+        },
+        {
+          "key": "How many base units of an item one other unit holds, such as a box of 12 pieces.",
+          "text": "Ile jednostek podstawowych towaru mieści inna jednostka, np. karton 12 sztuk."
+        },
+        {
+          "key": "How many of the item's base units one unit holds. Must be greater than zero.",
+          "text": "Ile jednostek podstawowych towaru mieści jedna jednostka. Musi być większe od zera."
+        },
+        {
+          "key": "How the conversion is offered on receipts and issues, such as Box (12 pcs).",
+          "text": "Nazwa przelicznika na przyjęciach i wydaniach, np. Karton (12 szt.)."
+        },
+        {
+          "key": "In the item's base unit, or in the selected unit conversion.",
+          "text": "W jednostce podstawowej towaru albo w wybranym przeliczniku jednostek."
+        },
+        {
+          "key": "In the item's base unit.",
+          "text": "W jednostce podstawowej towaru."
+        },
+        {
+          "key": "Label",
+          "text": "Nazwa"
+        },
+        {
+          "key": "Leave empty when the quantity is in the item's base unit.",
+          "text": "Zostaw puste, gdy ilość jest w jednostce podstawowej towaru."
+        },
+        {
+          "key": "Name",
+          "text": "Nazwa"
+        },
+        {
+          "key": "Note",
+          "text": "Uwagi"
+        },
+        {
+          "key": "Number",
+          "text": "Numer"
+        },
+        {
+          "key": "Quantity in base units",
+          "text": "Ilość w jednostkach podstawowych"
+        },
+        {
+          "key": "Quantity in stock",
+          "text": "Ilość na stanie"
+        },
+        {
+          "key": "Quantity",
+          "text": "Ilość"
+        },
+        {
+          "key": "Recipient",
+          "text": "Odbiorca"
+        },
+        {
+          "key": "SKU",
+          "text": "Indeks"
+        },
+        {
+          "key": "Stock levels of the product are kept in this unit.",
+          "text": "W tej jednostce prowadzony jest stan magazynowy produktu."
+        },
+        {
+          "key": "Supplier",
+          "text": "Dostawca"
+        },
+        {
+          "key": "Symbol",
+          "text": "Symbol"
+        },
+        {
+          "key": "The short symbol shown next to quantities, such as pcs or kg.",
+          "text": "Krótki symbol wyświetlany przy ilościach, np. szt. lub kg."
+        },
+        {
+          "key": "The stock keeping unit code, unique per product.",
+          "text": "Kod magazynowy, unikalny dla każdego produktu."
+        },
+        {
+          "key": "The stock level of one product or material. Receipts raise it and issues lower it; nobody edits it directly.",
+          "text": "Stan magazynowy jednego produktu lub materiału. Przyjęcia go zwiększają, a wydania i rozchody zmniejszają; nikt nie edytuje go bezpośrednio."
+        },
+        {
+          "key": "The unit conversion must belong to the selected item",
+          "text": "Przelicznik jednostek musi należeć do wybranego towaru"
+        },
+        {
+          "key": "Item",
+          "text": "Towar"
+        },
+        {
+          "key": "Material code",
+          "text": "Kod materiału"
+        },
+        {
+          "key": "The material's code, unique per material.",
+          "text": "Kod materiału, unikalny dla każdego materiału."
+        },
+        {
+          "key": "Stock levels of the material are kept in this unit.",
+          "text": "W tej jednostce prowadzony jest stan magazynowy materiału."
+        },
+        {
+          "key": "A raw material or bulk good kept in stock, such as wire, cable or cement, counted in its base unit.",
+          "text": "Surowiec lub towar luzem trzymany w magazynie, np. drut, kabel lub cement, liczony w swojej jednostce podstawowej."
+        },
+        {
+          "key": "Material",
+          "plural_category": "one",
+          "text": "Materiał"
+        },
+        {
+          "key": "Material",
+          "plural_category": "few",
+          "text": "Materiały"
+        },
+        {
+          "key": "Material",
+          "plural_category": "many",
+          "text": "Materiałów"
+        },
+        {
+          "key": "Material",
+          "plural_category": "other",
+          "text": "Materiału"
+        },
+        {
+          "key": "Production order",
+          "plural_category": "one",
+          "text": "Zlecenie produkcyjne"
+        },
+        {
+          "key": "Production order",
+          "plural_category": "few",
+          "text": "Zlecenia produkcyjne"
+        },
+        {
+          "key": "Production order",
+          "plural_category": "many",
+          "text": "Zleceń produkcyjnych"
+        },
+        {
+          "key": "Production order",
+          "plural_category": "other",
+          "text": "Zlecenia produkcyjnego"
+        },
+        {
+          "key": "Production material",
+          "plural_category": "one",
+          "text": "Materiał zlecenia"
+        },
+        {
+          "key": "Production material",
+          "plural_category": "few",
+          "text": "Materiały zlecenia"
+        },
+        {
+          "key": "Production material",
+          "plural_category": "many",
+          "text": "Materiałów zlecenia"
+        },
+        {
+          "key": "Production material",
+          "plural_category": "other",
+          "text": "Materiału zlecenia"
+        },
+        {
+          "key": "Production output",
+          "plural_category": "one",
+          "text": "Wyrób zlecenia"
+        },
+        {
+          "key": "Production output",
+          "plural_category": "few",
+          "text": "Wyroby zlecenia"
+        },
+        {
+          "key": "Production output",
+          "plural_category": "many",
+          "text": "Wyrobów zlecenia"
+        },
+        {
+          "key": "Production output",
+          "plural_category": "other",
+          "text": "Wyrobu zlecenia"
+        },
+        {
+          "key": "Production of finished goods from materials. Approving it reserves the materials of its material lines; completing it takes them out of stock and receives its output lines.",
+          "text": "Produkcja wyrobów z materiałów. Zatwierdzenie rezerwuje materiały zlecenia, a zakończenie zdejmuje je ze stanu i przyjmuje na stan wyroby."
+        },
+        {
+          "key": "A material a production order uses. The order's approval reserves it, completion takes it out of stock, and cancellation releases the reservation.",
+          "text": "Materiał zużywany przez zlecenie produkcyjne. Zatwierdzenie zlecenia go rezerwuje, zakończenie zdejmuje ze stanu, a anulowanie zwalnia rezerwację."
+        },
+        {
+          "key": "What a production order makes: the finished product, a remnant or scrap. Completing the order receives it into stock.",
+          "text": "To, co powstaje w zleceniu produkcyjnym: wyrób gotowy, pozostałość lub złom. Zakończenie zlecenia przyjmuje go na stan."
+        },
+        {
+          "key": "Approve the order to reserve its materials; complete it to post the materials and the output.",
+          "text": "Zatwierdź zlecenie, aby zarezerwować materiały; zakończ je, aby zaksięgować zużycie materiałów i przyjęcie wyrobów."
+        },
+        {
+          "key": "Held for approved production orders. Issues can take only the quantity in stock minus this.",
+          "text": "Ilość zarezerwowana dla zatwierdzonych zleceń produkcyjnych. Wydania mogą zabrać tylko stan pomniejszony o tę ilość."
+        },
+        {
+          "key": "Materials",
+          "text": "Materiały"
+        },
+        {
+          "key": "Output",
+          "text": "Wyroby"
+        },
+        {
+          "key": "Order number",
+          "text": "Numer zlecenia"
+        },
+        {
+          "key": "Status",
+          "text": "Status"
+        },
+        {
+          "key": "Draft",
+          "text": "Wersja robocza"
+        },
+        {
+          "key": "Approved",
+          "text": "Zatwierdzone"
+        },
+        {
+          "key": "Completed",
+          "text": "Zakończone"
+        },
+        {
+          "key": "Cancelled",
+          "text": "Anulowane"
+        },
+        {
+          "key": "Planned date",
+          "text": "Planowana data"
+        },
+        {
+          "key": "Kind",
+          "text": "Rodzaj"
+        },
+        {
+          "key": "Finished product",
+          "text": "Wyrób gotowy"
+        },
+        {
+          "key": "Remnant",
+          "text": "Pozostałość"
+        },
+        {
+          "key": "Scrap",
+          "text": "Złom"
+        },
+        {
+          "key": "Reserved",
+          "text": "Zarezerwowano na produkcję"
+        },
+        {
+          "key": "Used in production",
+          "text": "Zużyte w produkcji"
+        },
+        {
+          "key": "Produced",
+          "text": "Wyprodukowane"
+        },
+        {
+          "key": "Stock line",
+          "plural_category": "one",
+          "text": "Pozycja przesunięcia"
+        },
+        {
+          "key": "Stock line",
+          "plural_category": "few",
+          "text": "Pozycje przesunięcia"
+        },
+        {
+          "key": "Stock line",
+          "plural_category": "many",
+          "text": "Pozycji przesunięcia"
+        },
+        {
+          "key": "Stock line",
+          "plural_category": "other",
+          "text": "Pozycji przesunięcia"
+        },
+        {
+          "key": "What a stock movement moves: the item, its quantity and unit conversion, and the stock item and base quantity the movement sets.",
+          "text": "Co przesuwa przesunięcie magazynowe: towar, jego ilość i przelicznik jednostek oraz stan magazynowy i ilość w jednostkach podstawowych, które przesunięcie ustawia."
+        },
+        {
+          "key": "Unit cost",
+          "text": "Koszt jednostkowy"
+        },
+        {
+          "key": "Cost per base unit, set by stock valuation.",
+          "text": "Koszt jednej jednostki podstawowej, ustalany przez wycenę magazynu."
+        },
+        {
+          "key": "Value",
+          "text": "Wartość"
+        },
+        {
+          "key": "What the movement moved at cost, set by stock valuation.",
+          "text": "Wartość przesunięcia według kosztu, ustalana przez wycenę magazynu."
+        },
+        {
+          "key": "Unit price (net)",
+          "text": "Cena jednostkowa netto"
+        },
+        {
+          "key": "Net purchase price per unit of the quantity, from the invoice. It can be entered after the receipt is posted.",
+          "text": "Cena zakupu netto za jednostkę ilości, z faktury. Można ją wpisać po zaksięgowaniu przyjęcia."
+        },
+        {
+          "key": "The stock's value at cost, set by stock valuation.",
+          "text": "Wartość zapasu według kosztu, ustalana przez wycenę magazynu."
+        },
+        {
+          "key": "Average cost",
+          "text": "Średni koszt"
+        },
+        {
+          "key": "Value per base unit, set by stock valuation.",
+          "text": "Wartość jednej jednostki podstawowej, ustalana przez wycenę magazynu."
+        },
+        {
+          "key": "Scrap price",
+          "text": "Cena złomu"
+        },
+        {
+          "key": "What scrap of this material is worth per base unit, such as its buy-back price.",
+          "text": "Wartość złomu z tego materiału za jednostkę podstawową, np. cena skupu."
+        },
+        {
+          "key": "Material cost",
+          "text": "Koszt materiałów"
+        },
+        {
+          "key": "What the consumed materials cost, set by stock valuation.",
+          "text": "Koszt zużytych materiałów, ustalany przez wycenę magazynu."
+        },
+        {
+          "key": "Production cost",
+          "text": "Koszt wytworzenia"
+        },
+        {
+          "key": "What the finished products cost: the material cost less scrap and remnants, set by stock valuation.",
+          "text": "Koszt wyrobów gotowych: koszt materiałów pomniejszony o złom i pozostałości, ustalany przez wycenę magazynu."
+        },
+        {
+          "key": "Costs",
+          "text": "Koszty"
+        },
+        {
+          "key": "Goods taken out of stock (WZ), one line per item. Posting it lowers the stock levels of all its lines at once; none can go below zero.",
+          "text": "Towar wydany z magazynu (WZ), jedna pozycja na towar. Zaksięgowanie obniża naraz stany magazynowe wszystkich pozycji; żaden nie może spaść poniżej zera."
+        },
+        {
+          "key": "A received delivery (PZ), one line per item. Posting it adds every line to its item's stock level, creating the stock item on the item's first receipt.",
+          "text": "Przyjęta dostawa (PZ), jedna pozycja na towar. Zaksięgowanie dodaje każdą pozycję do stanu magazynowego towaru, a przy pierwszym przyjęciu towaru tworzy ten stan."
+        },
+        {
+          "key": "Post the document to take its lines out of stock. Until then its lines can change; once posted, they cannot.",
+          "text": "Zaksięguj dokument, aby zdjąć jego pozycje ze stanu. Do tego czasu pozycje można zmieniać; po zaksięgowaniu już nie."
+        },
+        {
+          "key": "Post the document to add its lines to stock. Until then its lines can change; once posted, only their prices can.",
+          "text": "Zaksięguj dokument, aby przyjąć jego pozycje na stan. Do tego czasu pozycje można zmieniać; po zaksięgowaniu tylko ich ceny."
+        },
+        {
+          "key": "One item of a goods issue. Posting the issue takes its quantity out of stock.",
+          "text": "Jeden towar wydania (WZ). Zaksięgowanie wydania zdejmuje jego ilość ze stanu."
+        },
+        {
+          "key": "One item of a goods receipt. Posting the receipt adds its quantity to stock, creating the item's stock item on its first receipt.",
+          "text": "Jeden towar przyjęcia (PZ). Zaksięgowanie przyjęcia dodaje jego ilość do stanu, a przy pierwszym przyjęciu towaru tworzy jego stan magazynowy."
+        },
+        {
+          "key": "Lines",
+          "text": "Pozycje"
+        },
+        {
+          "key": "Document",
+          "text": "Dokument"
+        },
+        {
+          "key": "Posted",
+          "text": "Zaksięgowane"
+        },
+        {
+          "key": "Stock taken out for internal use (RW), such as own use or a stocktake shortage, one line per item. Posting it lowers all its lines' stock levels at once; none can go below zero.",
+          "text": "Towar rozchodowany na potrzeby wewnętrzne (RW), np. zużycie własne lub niedobór z inwentaryzacji, jedna pozycja na towar. Zaksięgowanie obniża naraz stany wszystkich pozycji; żaden nie może spaść poniżej zera."
+        },
+        {
+          "key": "Stock taken in without a supplier (PW), such as a stocktake surplus, one line per item. Posting it adds every line to stock, creating an item's stock item on its first receipt.",
+          "text": "Towar przyjęty bez dostawcy (PW), np. nadwyżka z inwentaryzacji, jedna pozycja na towar. Zaksięgowanie dodaje każdą pozycję do stanu, a przy pierwszym przyjęciu towaru tworzy jego stan."
+        },
+        {
+          "key": "Purpose",
+          "text": "Cel"
+        },
+        {
+          "key": "Why the stock is taken out, such as own use, samples or a stocktake shortage.",
+          "text": "Dlaczego towar jest rozchodowany, np. zużycie własne, próbki lub niedobór z inwentaryzacji."
+        },
+        {
+          "key": "Why the stock is taken in, such as a return from own use or a stocktake surplus.",
+          "text": "Dlaczego towar jest przyjmowany, np. zwrot ze zużycia własnego lub nadwyżka z inwentaryzacji."
+        },
+        {
+          "key": "One item of an internal issue. Posting the issue takes its quantity out of stock.",
+          "text": "Jeden towar rozchodu wewnętrznego (RW). Zaksięgowanie rozchodu zdejmuje jego ilość ze stanu."
+        },
+        {
+          "key": "One item of an internal receipt. Posting the receipt adds its quantity to stock, creating the item's stock item on its first receipt.",
+          "text": "Jeden towar przyjęcia wewnętrznego (PW). Zaksięgowanie przyjęcia dodaje jego ilość do stanu, a przy pierwszym przyjęciu towaru tworzy jego stan magazynowy."
+        },
+        {
+          "key": "Net cost per unit of the quantity, such as the item's purchase price. Without it the line is valued at zero. It can be entered after the receipt is posted.",
+          "text": "Koszt netto za jednostkę ilości, np. cena zakupu towaru. Bez niego pozycja jest wyceniana na zero. Można go wpisać po zaksięgowaniu przyjęcia."
+        },
+        {
+          "key": "Internal receipts",
+          "text": "Przyjęcia wewnętrzne (PW)"
+        },
+        {
+          "key": "Internal issues",
+          "text": "Rozchody wewnętrzne (RW)"
+        },
+        {
+          "key": "Corrects a posted goods issue (WZk): its lines change the issued quantities. Posting it changes the stock levels of all its lines at once; none can go below zero.",
+          "text": "Korekta zaksięgowanego wydania (WZk): jej pozycje zmieniają wydane ilości. Zaksięgowanie zmienia naraz stany wszystkich pozycji; żaden nie może spaść poniżej zera."
+        },
+        {
+          "key": "Corrects a posted goods receipt (PZk): its lines change quantities, prices or both. Posting it changes the stock levels of all its lines at once.",
+          "text": "Korekta zaksięgowanego przyjęcia (PZk): jej pozycje zmieniają ilości, ceny lub jedno i drugie. Zaksięgowanie zmienia naraz stany wszystkich pozycji."
+        },
+        {
+          "key": "Post the correction to apply its lines' quantity changes. Until then its lines can change; once posted, they cannot.",
+          "text": "Zaksięguj korektę, aby zastosować zmiany ilości jej pozycji. Do tego czasu pozycje można zmieniać; po zaksięgowaniu już nie."
+        },
+        {
+          "key": "Post the correction to apply its lines' quantity and price changes. Until then its lines can change; once posted, they cannot.",
+          "text": "Zaksięguj korektę, aby zastosować zmiany ilości i cen jej pozycji. Do tego czasu pozycje można zmieniać; po zaksięgowaniu już nie."
+        },
+        {
+          "key": "Corrected document",
+          "text": "Korygowany dokument"
+        },
+        {
+          "key": "Reason",
+          "text": "Przyczyna"
+        },
+        {
+          "key": "Why the document is corrected, such as goods returned by the customer or a counting mistake.",
+          "text": "Dlaczego dokument jest korygowany, np. zwrot towaru przez odbiorcę lub pomyłka w liczeniu."
+        },
+        {
+          "key": "Why the document is corrected, such as goods returned to the supplier or a corrected invoice.",
+          "text": "Dlaczego dokument jest korygowany, np. zwrot towaru do dostawcy lub korekta faktury."
+        },
+        {
+          "key": "Changes one line of a goods issue: a positive quantity change issues more, a negative one takes stock back. Posting the correction applies it.",
+          "text": "Zmienia jedną pozycję wydania: dodatnia zmiana ilości wydaje więcej, ujemna przyjmuje towar z powrotem. Zaksięgowanie korekty ją stosuje."
+        },
+        {
+          "key": "Changes one line of a goods receipt: a positive quantity change adds stock, a negative one takes it back, and a price replaces the line's price. Posting the correction applies it.",
+          "text": "Zmienia jedną pozycję przyjęcia: dodatnia zmiana ilości dodaje towar, ujemna go zdejmuje, a cena zastępuje cenę pozycji. Zaksięgowanie korekty ją stosuje."
+        },
+        {
+          "key": "The unit conversion must be the corrected line's",
+          "text": "Przelicznik jednostek musi być taki jak w korygowanej pozycji"
+        },
+        {
+          "key": "The item must be the corrected line's item",
+          "text": "Towar musi być taki jak w korygowanej pozycji"
+        },
+        {
+          "key": "Corrected line",
+          "text": "Korygowana pozycja"
+        },
+        {
+          "key": "Quantity change",
+          "text": "Zmiana ilości"
+        },
+        {
+          "key": "How much the issued quantity changes, in the corrected line's unit: positive for more, negative for less.",
+          "text": "O ile zmienia się wydana ilość, w jednostce korygowanej pozycji: dodatnio, gdy więcej, ujemnie, gdy mniej."
+        },
+        {
+          "key": "How much the received quantity changes, in the corrected line's unit: positive for more, negative for less, empty when only the price changes.",
+          "text": "O ile zmienia się przyjęta ilość, w jednostce korygowanej pozycji: dodatnio, gdy więcej, ujemnie, gdy mniej, puste, gdy zmienia się tylko cena."
+        },
+        {
+          "key": "Change in base units",
+          "text": "Zmiana w jednostkach podstawowych"
+        },
+        {
+          "key": "Corrected unit price (net)",
+          "text": "Skorygowana cena jednostkowa netto"
+        },
+        {
+          "key": "The corrected net price per unit of the corrected line's quantity. Leave empty to keep the price.",
+          "text": "Skorygowana cena netto za jednostkę ilości korygowanej pozycji. Zostaw puste, aby zachować cenę."
+        },
+        {
+          "key": "Corrections",
+          "text": "Korekty"
+        }
+      ]
+    }
+  ]
+}

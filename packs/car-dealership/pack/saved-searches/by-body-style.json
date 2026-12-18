@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Browse vehicles by body style",
+  "description": "Vehicles by body style, sorted by brand",
+  "state": {
+    "blueprint": "blueprints/vehicle",
+    "relationshipFacets": [{"field": "body_type", "targetBlueprint": "blueprints/body_type"}],
+    "sort": {"field": "model.brand.name", "direction": "asc"}
+  }
+}

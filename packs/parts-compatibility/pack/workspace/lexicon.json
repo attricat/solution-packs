@@ -1,0 +1,239 @@
+{
+  "format_version": 1,
+  "kind": "lexicon",
+  "languages": [
+    {
+      "language": "en",
+      "entries": [
+        {
+          "key": "Manufacturer Code",
+          "text": "Manufacturer Code"
+        },
+        {
+          "key": "Name",
+          "text": "Name"
+        },
+        {
+          "key": "Description",
+          "text": "Description"
+        },
+        {
+          "key": "Part Number",
+          "text": "Part Number"
+        },
+        {
+          "key": "Lifecycle",
+          "text": "Lifecycle"
+        },
+        {
+          "key": "Active",
+          "context": "status",
+          "text": "Active"
+        },
+        {
+          "key": "Discontinued",
+          "context": "status",
+          "text": "Discontinued"
+        },
+        {
+          "key": "Specification Code",
+          "text": "Specification Code"
+        },
+        {
+          "key": "Value Kind",
+          "text": "Value Kind"
+        },
+        {
+          "key": "Numeric Value",
+          "text": "Numeric Value"
+        },
+        {
+          "key": "Text Value",
+          "text": "Text Value"
+        },
+        {
+          "key": "Unit",
+          "text": "Unit"
+        },
+        {
+          "key": "Evidence Reference",
+          "text": "Evidence Reference"
+        },
+        {
+          "key": "Model Code",
+          "text": "Model Code"
+        },
+        {
+          "key": "Equipment applications",
+          "text": "Equipment applications"
+        },
+        {
+          "key": "Application Code",
+          "text": "Application Code"
+        },
+        {
+          "key": "Position",
+          "text": "Position"
+        },
+        {
+          "key": "Variant",
+          "text": "Variant"
+        },
+        {
+          "key": "Qualifiers",
+          "text": "Qualifiers"
+        },
+        {
+          "key": "All fitment assertions",
+          "text": "All fitment assertions"
+        },
+        {
+          "key": "Fitment Code",
+          "text": "Fitment Code"
+        },
+        {
+          "key": "Application",
+          "text": "Application"
+        },
+        {
+          "key": "Equipment model",
+          "text": "Equipment model"
+        },
+        {
+          "key": "Reviewed specifications",
+          "text": "Reviewed specifications"
+        },
+        {
+          "key": "Evidence Summary",
+          "text": "Evidence Summary"
+        },
+        {
+          "key": "Review Date",
+          "text": "Review Date"
+        },
+        {
+          "key": "Review required",
+          "text": "Review required"
+        },
+        {
+          "key": "Qualification State",
+          "text": "Qualification State"
+        },
+        {
+          "key": "Unverified",
+          "context": "status",
+          "text": "Unverified"
+        },
+        {
+          "key": "Validated",
+          "context": "status",
+          "text": "Validated"
+        },
+        {
+          "key": "Rejected",
+          "context": "status",
+          "text": "Rejected"
+        },
+        {
+          "key": "Withdrawn",
+          "context": "status",
+          "text": "Withdrawn"
+        },
+        {
+          "key": "Assertions supported by this fitment",
+          "text": "Assertions supported by this fitment"
+        },
+        {
+          "key": "Assertion Code",
+          "text": "Assertion Code"
+        },
+        {
+          "key": "Original part",
+          "text": "Original part"
+        },
+        {
+          "key": "Candidate replacement",
+          "text": "Candidate replacement"
+        },
+        {
+          "key": "Relation Kind",
+          "text": "Relation Kind"
+        },
+        {
+          "key": "Supporting candidate fitment",
+          "text": "Supporting candidate fitment"
+        },
+        {
+          "key": "Manufacturer",
+          "plural_category": "one",
+          "text": "Manufacturer"
+        },
+        {
+          "key": "Manufacturer",
+          "plural_category": "other",
+          "text": "Manufacturers"
+        },
+        {
+          "key": "Part",
+          "plural_category": "one",
+          "text": "Part"
+        },
+        {
+          "key": "Part",
+          "plural_category": "other",
+          "text": "Parts"
+        },
+        {
+          "key": "Part Specification",
+          "plural_category": "one",
+          "text": "Part Specification"
+        },
+        {
+          "key": "Part Specification",
+          "plural_category": "other",
+          "text": "Part Specifications"
+        },
+        {
+          "key": "Equipment Model",
+          "plural_category": "one",
+          "text": "Equipment Model"
+        },
+        {
+          "key": "Equipment Model",
+          "plural_category": "other",
+          "text": "Equipment Models"
+        },
+        {
+          "key": "Equipment Application",
+          "plural_category": "one",
+          "text": "Equipment Application"
+        },
+        {
+          "key": "Equipment Application",
+          "plural_category": "other",
+          "text": "Equipment Applications"
+        },
+        {
+          "key": "Fitment",
+          "plural_category": "one",
+          "text": "Fitment"
+        },
+        {
+          "key": "Fitment",
+          "plural_category": "other",
+          "text": "Fitments"
+        },
+        {
+          "key": "Substitute",
+          "plural_category": "one",
+          "text": "Substitute"
+        },
+        {
+          "key": "Substitute",
+          "plural_category": "other",
+          "text": "Substitutes"
+        }
+      ]
+    }
+  ]
+}

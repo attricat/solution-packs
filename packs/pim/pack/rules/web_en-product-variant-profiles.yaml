@@ -1,0 +1,24 @@
+format_version: 1
+code: web_en-product-variant-profiles
+name: "Web US: Every variant matches the product profile"
+blueprint: blueprints/product_information
+context: contexts/web_en
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: referenced_by
+  blueprint_code: variant
+  relationship_code: product
+  max: 0
+  predicate:
+    type: compare
+    attribute_code: attribute_profile
+    op: ne
+    subject_attribute_code: attribute_profile

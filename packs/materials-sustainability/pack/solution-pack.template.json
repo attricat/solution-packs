@@ -1,0 +1,155 @@
+{
+  "manifest_version": 1,
+  "id": "attricat.materials-sustainability",
+  "name": "Materials and Sustainability",
+  "version": "0.1.0",
+  "description": "Structured material composition and dated environmental evidence review without unsupported footprint claims.",
+  "attricat": {
+    "host_api": ">=1.0.0, <2.0.0"
+  },
+  "documentation": {
+    "readme": {
+      "path": "README.md"
+    },
+    "release_notes": {
+      "path": "RELEASE_NOTES.md"
+    },
+    "setup_checklist": {
+      "path": "setup/checklist.json"
+    }
+  },
+  "checks": {
+    "path": "checks/checks.json"
+  },
+  "resources": {
+    "blueprints": [
+      {
+        "key": "blueprints/material",
+        "path": "blueprints/material.yaml",
+        "required": true,
+        "reuse": {
+          "prerequisite": "prerequisites/plm",
+          "blueprint": "blueprints/material"
+        }
+      },
+      {
+        "key": "blueprints/supplier",
+        "path": "blueprints/supplier.yaml",
+        "required": true,
+        "reuse": {
+          "prerequisite": "prerequisites/plm",
+          "blueprint": "blueprints/supplier"
+        }
+      },
+      {
+        "key": "blueprints/substance",
+        "path": "blueprints/substance.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/material-specification",
+        "path": "blueprints/material-specification.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/composition",
+        "path": "blueprints/composition.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/environmental-declaration",
+        "path": "blueprints/environmental-declaration.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/material-assessment",
+        "path": "blueprints/material-assessment.yaml",
+        "required": true
+      }
+    ],
+    "workspace_settings": [
+      {
+        "key": "workspace/explore-navigation",
+        "path": "workspace/explore-navigation.json",
+        "required": true
+      },
+      {
+        "key": "workspace/lexicon",
+        "path": "workspace/lexicon.json",
+        "required": true
+      }
+    ],
+    "rules": [
+      {
+        "key": "rules/source-present",
+        "path": "rules/source-present.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/evidence-current",
+        "path": "rules/evidence-current.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/composition-complete",
+        "path": "rules/composition-complete.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/comparison-supported",
+        "path": "rules/comparison-supported.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/review-current",
+        "path": "rules/review-current.yaml",
+        "required": true
+      }
+    ],
+    "saved_searches": [
+      {
+        "key": "saved-searches/awaiting-review",
+        "path": "saved-searches/awaiting-review.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/incomplete",
+        "path": "saved-searches/incomplete.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/missing",
+        "path": "saved-searches/missing.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/incompatible",
+        "path": "saved-searches/incompatible.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/re-review",
+        "path": "saved-searches/re-review.json",
+        "required": true
+      }
+    ],
+    "workflows": [
+      {
+        "key": "workflows/review-selected-evidence",
+        "path": "workflows/review-selected-evidence.yaml",
+        "required": true
+      }
+    ],
+    "sample_data": {
+      "key": "sample-data/default",
+      "path": "sample-data/sample-data.json"
+    }
+  },
+  "prerequisites": [
+    {
+      "key": "prerequisites/plm",
+      "id": "attricat.plm",
+      "version": ">=0.1.0, <0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,570 @@
+{
+  "format_version": 1,
+  "kind": "lexicon",
+  "languages": [
+    {
+      "language": "en",
+      "entries": [
+        {
+          "key": "Name",
+          "text": "Name"
+        },
+        {
+          "key": "Party Type",
+          "text": "Party Type"
+        },
+        {
+          "key": "Notes",
+          "text": "Notes"
+        },
+        {
+          "key": "Location Code",
+          "text": "Location Code"
+        },
+        {
+          "key": "Location Kind",
+          "text": "Location Kind"
+        },
+        {
+          "key": "Objects here",
+          "text": "Objects here"
+        },
+        {
+          "key": "Term Code",
+          "text": "Term Code"
+        },
+        {
+          "key": "Term",
+          "text": "Term"
+        },
+        {
+          "key": "Scheme",
+          "text": "Scheme"
+        },
+        {
+          "key": "Objects",
+          "text": "Objects"
+        },
+        {
+          "key": "Creator Type",
+          "text": "Creator Type"
+        },
+        {
+          "key": "Active Dates",
+          "text": "Active Dates"
+        },
+        {
+          "key": "Biography",
+          "text": "Biography"
+        },
+        {
+          "key": "Attributions",
+          "text": "Attributions"
+        },
+        {
+          "key": "Accession Number",
+          "text": "Accession Number"
+        },
+        {
+          "key": "Acquisition Date",
+          "text": "Acquisition Date"
+        },
+        {
+          "key": "Acquisition Method",
+          "text": "Acquisition Method"
+        },
+        {
+          "key": "Legal Basis",
+          "text": "Legal Basis"
+        },
+        {
+          "key": "Evidence",
+          "text": "Evidence"
+        },
+        {
+          "key": "Evidence Files",
+          "text": "Evidence Files"
+        },
+        {
+          "key": "Source",
+          "text": "Source"
+        },
+        {
+          "key": "Responsible",
+          "text": "Responsible"
+        },
+        {
+          "key": "Correction Note",
+          "text": "Correction Note"
+        },
+        {
+          "key": "Accession State",
+          "text": "Accession State"
+        },
+        {
+          "key": "Draft",
+          "context": "status",
+          "text": "Draft"
+        },
+        {
+          "key": "Recorded",
+          "context": "status",
+          "text": "Recorded"
+        },
+        {
+          "key": "Cancelled",
+          "context": "status",
+          "text": "Cancelled"
+        },
+        {
+          "key": "Accessioned objects",
+          "text": "Accessioned objects"
+        },
+        {
+          "key": "Object Number",
+          "text": "Object Number"
+        },
+        {
+          "key": "Title",
+          "text": "Title"
+        },
+        {
+          "key": "Object Name",
+          "text": "Object Name"
+        },
+        {
+          "key": "Materials",
+          "text": "Materials"
+        },
+        {
+          "key": "Technique",
+          "text": "Technique"
+        },
+        {
+          "key": "Dimensions",
+          "text": "Dimensions"
+        },
+        {
+          "key": "Description",
+          "text": "Description"
+        },
+        {
+          "key": "Custody",
+          "text": "Custody"
+        },
+        {
+          "key": "Classifications",
+          "text": "Classifications"
+        },
+        {
+          "key": "Current Location",
+          "text": "Current Location"
+        },
+        {
+          "key": "Photographs",
+          "text": "Photographs"
+        },
+        {
+          "key": "Deaccession Reason",
+          "text": "Deaccession Reason"
+        },
+        {
+          "key": "Object State",
+          "text": "Object State"
+        },
+        {
+          "key": "Registered",
+          "context": "status",
+          "text": "Registered"
+        },
+        {
+          "key": "Accessioned",
+          "context": "status",
+          "text": "Accessioned"
+        },
+        {
+          "key": "Deaccessioned",
+          "context": "status",
+          "text": "Deaccessioned"
+        },
+        {
+          "key": "Provenance",
+          "text": "Provenance"
+        },
+        {
+          "key": "Movements",
+          "text": "Movements"
+        },
+        {
+          "key": "Condition reports",
+          "text": "Condition reports"
+        },
+        {
+          "key": "Loans",
+          "text": "Loans"
+        },
+        {
+          "key": "Exhibitions",
+          "text": "Exhibitions"
+        },
+        {
+          "key": "Object",
+          "text": "Object"
+        },
+        {
+          "key": "Role",
+          "text": "Role"
+        },
+        {
+          "key": "Assessment",
+          "text": "Assessment"
+        },
+        {
+          "key": "Possible",
+          "context": "status",
+          "text": "Possible"
+        },
+        {
+          "key": "Probable",
+          "context": "status",
+          "text": "Probable"
+        },
+        {
+          "key": "Established",
+          "context": "status",
+          "text": "Established"
+        },
+        {
+          "key": "Disputed",
+          "context": "status",
+          "text": "Disputed"
+        },
+        {
+          "key": "Rejected",
+          "context": "status",
+          "text": "Rejected"
+        },
+        {
+          "key": "Rationale",
+          "text": "Rationale"
+        },
+        {
+          "key": "Assessed On",
+          "text": "Assessed On"
+        },
+        {
+          "key": "Assessor",
+          "text": "Assessor"
+        },
+        {
+          "key": "Event Type",
+          "text": "Event Type"
+        },
+        {
+          "key": "Narrative",
+          "text": "Narrative"
+        },
+        {
+          "key": "Date Text",
+          "text": "Date Text"
+        },
+        {
+          "key": "Earliest Date",
+          "text": "Earliest Date"
+        },
+        {
+          "key": "Latest Date",
+          "text": "Latest Date"
+        },
+        {
+          "key": "Date Precision",
+          "text": "Date Precision"
+        },
+        {
+          "key": "Certainty",
+          "text": "Certainty"
+        },
+        {
+          "key": "From Party",
+          "text": "From Party"
+        },
+        {
+          "key": "To Party",
+          "text": "To Party"
+        },
+        {
+          "key": "Event State",
+          "text": "Event State"
+        },
+        {
+          "key": "Verified",
+          "context": "status",
+          "text": "Verified"
+        },
+        {
+          "key": "Exhibition Code",
+          "text": "Exhibition Code"
+        },
+        {
+          "key": "Start Date",
+          "text": "Start Date"
+        },
+        {
+          "key": "End Date",
+          "text": "End Date"
+        },
+        {
+          "key": "Venue",
+          "text": "Venue"
+        },
+        {
+          "key": "Organizer",
+          "text": "Organizer"
+        },
+        {
+          "key": "Exhibition State",
+          "text": "Exhibition State"
+        },
+        {
+          "key": "Scheduled",
+          "context": "status",
+          "text": "Scheduled"
+        },
+        {
+          "key": "Open",
+          "context": "status",
+          "text": "Open"
+        },
+        {
+          "key": "Closed",
+          "context": "status",
+          "text": "Closed"
+        },
+        {
+          "key": "Loan Number",
+          "text": "Loan Number"
+        },
+        {
+          "key": "Direction",
+          "text": "Direction"
+        },
+        {
+          "key": "Lender",
+          "text": "Lender"
+        },
+        {
+          "key": "Borrower",
+          "text": "Borrower"
+        },
+        {
+          "key": "Destination",
+          "text": "Destination"
+        },
+        {
+          "key": "Expected Start",
+          "text": "Expected Start"
+        },
+        {
+          "key": "Expected End",
+          "text": "Expected End"
+        },
+        {
+          "key": "Actual Return",
+          "text": "Actual Return"
+        },
+        {
+          "key": "Loan State",
+          "text": "Loan State"
+        },
+        {
+          "key": "Active",
+          "context": "status",
+          "text": "Active"
+        },
+        {
+          "key": "Returned",
+          "context": "status",
+          "text": "Returned"
+        },
+        {
+          "key": "Origin",
+          "text": "Origin"
+        },
+        {
+          "key": "Moved At",
+          "text": "Moved At"
+        },
+        {
+          "key": "Reason",
+          "text": "Reason"
+        },
+        {
+          "key": "Receipt Evidence",
+          "text": "Receipt Evidence"
+        },
+        {
+          "key": "Movement State",
+          "text": "Movement State"
+        },
+        {
+          "key": "Planned",
+          "context": "status",
+          "text": "Planned"
+        },
+        {
+          "key": "Completed",
+          "context": "status",
+          "text": "Completed"
+        },
+        {
+          "key": "Report Number",
+          "text": "Report Number"
+        },
+        {
+          "key": "Condition Grade",
+          "text": "Condition Grade"
+        },
+        {
+          "key": "Findings",
+          "text": "Findings"
+        },
+        {
+          "key": "Conservation Notes",
+          "text": "Conservation Notes"
+        },
+        {
+          "key": "Recommendations",
+          "text": "Recommendations"
+        },
+        {
+          "key": "Location",
+          "text": "Location"
+        },
+        {
+          "key": "Report State",
+          "text": "Report State"
+        },
+        {
+          "key": "Party",
+          "plural_category": "one",
+          "text": "Party"
+        },
+        {
+          "key": "Party",
+          "plural_category": "other",
+          "text": "Parties"
+        },
+        {
+          "key": "Collection location",
+          "plural_category": "one",
+          "text": "Collection location"
+        },
+        {
+          "key": "Collection location",
+          "plural_category": "other",
+          "text": "Collection locations"
+        },
+        {
+          "key": "Classification",
+          "plural_category": "one",
+          "text": "Classification"
+        },
+        {
+          "key": "Classification",
+          "plural_category": "other",
+          "text": "Classifications"
+        },
+        {
+          "key": "Creator",
+          "plural_category": "one",
+          "text": "Creator"
+        },
+        {
+          "key": "Creator",
+          "plural_category": "other",
+          "text": "Creators"
+        },
+        {
+          "key": "Accession",
+          "plural_category": "one",
+          "text": "Accession"
+        },
+        {
+          "key": "Accession",
+          "plural_category": "other",
+          "text": "Accessions"
+        },
+        {
+          "key": "Collection object",
+          "plural_category": "one",
+          "text": "Collection object"
+        },
+        {
+          "key": "Collection object",
+          "plural_category": "other",
+          "text": "Collection objects"
+        },
+        {
+          "key": "Attribution",
+          "plural_category": "one",
+          "text": "Attribution"
+        },
+        {
+          "key": "Attribution",
+          "plural_category": "other",
+          "text": "Attributions"
+        },
+        {
+          "key": "Provenance event",
+          "plural_category": "one",
+          "text": "Provenance event"
+        },
+        {
+          "key": "Provenance event",
+          "plural_category": "other",
+          "text": "Provenance events"
+        },
+        {
+          "key": "Exhibition",
+          "plural_category": "one",
+          "text": "Exhibition"
+        },
+        {
+          "key": "Exhibition",
+          "plural_category": "other",
+          "text": "Exhibitions"
+        },
+        {
+          "key": "Loan",
+          "plural_category": "one",
+          "text": "Loan"
+        },
+        {
+          "key": "Loan",
+          "plural_category": "other",
+          "text": "Loans"
+        },
+        {
+          "key": "Movement",
+          "plural_category": "one",
+          "text": "Movement"
+        },
+        {
+          "key": "Movement",
+          "plural_category": "other",
+          "text": "Movements"
+        },
+        {
+          "key": "Condition report",
+          "plural_category": "one",
+          "text": "Condition report"
+        },
+        {
+          "key": "Condition report",
+          "plural_category": "other",
+          "text": "Condition reports"
+        }
+      ]
+    }
+  ]
+}

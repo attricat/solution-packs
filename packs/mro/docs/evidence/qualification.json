@@ -1,0 +1,190 @@
+{
+  "pack": "attricat.mro",
+  "version": "0.1.0",
+  "archive_sha256": "078a27299c39807bd5be0339728eef71fcaf494c8030351a3e8ee317b49801a0",
+  "plan_id": "bec34630-50d6-4d42-a486-76e41851402a",
+  "application_id": "da05c38d-b59c-428d-a05a-de954990aef9",
+  "prefix": "mroqualified",
+  "runtime": {
+    "api": "77ccaf175d8374c7a2d951e882784727d5134ebb",
+    "web": "cdf6a82fea223a1b561a790956d6a75c182ece19",
+    "cli": "cc46767f1f03bfb2616a7129e7705333a9c6327c"
+  },
+  "supporting_web_review": "https://github.com/attricat/attricat/pull/382",
+  "offline_tests": 24,
+  "business": {
+    "pack": "attricat.mro",
+    "archive_sha256": "078a27299c39807bd5be0339728eef71fcaf494c8030351a3e8ee317b49801a0",
+    "passed": 12,
+    "tests": [
+      "seven standalone models install self-referencing trees, incoming views and eight safe samples",
+      "identifiers normalize case and whitespace; concurrent duplicate registration has one winner",
+      "physical trees reject self, indirect and concurrent cycles and a second parent",
+      "required metadata, relationship targets and directly linked assets are enforced",
+      "workspace assignments are required at activation and start, without publisher-only permissions",
+      "work status edges, 428 and 409 preconditions reject invalid decisions atomically",
+      "part usage records positive quantities and agreeing units, not stock balances",
+      "completion validates dates and summary; terminal records remain editable operational history",
+      "inspection can follow completion and remains an outcome rather than an approval",
+      "later source changes create live consistency findings without silently rewriting history",
+      "overdue work produces findings; cancellation requires a reason and resolves the finding",
+      "asset service states and plan retirement use the declared ordinary transition graphs"
+    ]
+  },
+  "additional": {
+    "pack": "attricat.mro",
+    "archive_sha256": "078a27299c39807bd5be0339728eef71fcaf494c8030351a3e8ee317b49801a0",
+    "passed": 10,
+    "tests": [
+      "user and team assignments resolve @me for each caller and track team membership",
+      "hierarchy checks cover raw appends and restoration of an old cyclic edge",
+      "unique identifiers and chronology are revalidated by append and history paths",
+      "default-only physical facts and initial state graphs cannot be bypassed",
+      "later work-order asset changes surface on inspections without rewriting them",
+      "a fresh ordinary-operator asset to plan to work to inspection scenario uses no precompleted seed",
+      "the ordinary batch endpoint cannot bypass MRO checks and rolls back earlier operations",
+      "a manually created migration fixture must satisfy the MRO target constraints",
+      "an ordinary operator may add native evidence to completed editable work; unsupported files fail",
+      "read-only and no-read callers cannot mutate or disclose related records, files or administration"
+    ]
+  },
+  "installation": [
+    "PASS no-sample install, original-plan retry and unrelated navigation preservation",
+    "PASS existing-code collisions block without overwrite",
+    "PASS exact reuse and preservation of workspace-authored lexicon entries",
+    "PASS incompatible explicit map blocks",
+    "PASS interrupted-request original-plan recovery",
+    "PASS concurrent application converges without duplicate resources",
+    "PASS stale plan refuses an unreviewed existing target",
+    "PASS all publication/navigation post-apply checks",
+    "PASS the same release and exact blueprint mappings cannot reserve duplicate samples in a new plan",
+    "PASS original sample plan retries preserve identities and subsequent business edits",
+    "PASS another seed refreshes a shared pack-origin term but preserves a qualified workspace override"
+  ],
+  "setup_checks": {
+    "passed": 14,
+    "total": 14
+  },
+  "english_lexicon": {
+    "composed_references": 290,
+    "translated": 290,
+    "missing": 0
+  },
+  "native_ui": {
+    "native_principal_picker": true,
+    "unavailable_completed_edge_disabled": true,
+    "native_status_selector": true,
+    "optimistic_precondition_sent": true,
+    "stored_state": "in_progress",
+    "page_errors": []
+  },
+  "saved_queues": [
+    {
+      "key": "open-orders",
+      "count": 5,
+      "filter_field": "order_state",
+      "filter_value": "open",
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "in-progress",
+      "count": 2,
+      "filter_field": "order_state",
+      "filter_value": "in_progress",
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "my-work",
+      "count": 6,
+      "filter_field": "assignee",
+      "filter_value": "@me",
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "completed",
+      "count": 2,
+      "filter_field": "order_state",
+      "filter_value": "completed",
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "failed-inspections",
+      "count": 1,
+      "filter_field": "outcome",
+      "filter_value": "fail",
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "inconclusive-inspections",
+      "count": 1,
+      "filter_field": "outcome",
+      "filter_value": "inconclusive",
+      "expected_record_present": true,
+      "page_errors": []
+    }
+  ],
+  "scheduled_runs": [
+    {
+      "key": "rules/inspection-order-asset",
+      "run_id": "6e82eba0-c8f5-42fd-a3ef-1906ca30c75e",
+      "created_at": "2026-10-05T22:00:00.222879Z",
+      "candidates_evaluated": 3,
+      "findings_created": 0,
+      "findings_resolved": 1
+    },
+    {
+      "key": "rules/inspection-result",
+      "run_id": "1e7d4016-d62e-44ee-9741-29ae5a345754",
+      "created_at": "2026-10-05T22:00:00.222879Z",
+      "candidates_evaluated": 3,
+      "findings_created": 0,
+      "findings_resolved": 0
+    },
+    {
+      "key": "rules/part-usage-unit",
+      "run_id": "5a98ba33-318d-414a-be6e-eb06f5a2c4df",
+      "created_at": "2026-10-05T22:00:00.222879Z",
+      "candidates_evaluated": 2,
+      "findings_created": 0,
+      "findings_resolved": 0
+    },
+    {
+      "key": "rules/work-order-due",
+      "run_id": "015b65fc-ffd8-40fe-a9b1-2c804a7b0cee",
+      "created_at": "2026-10-05T22:00:00.222879Z",
+      "candidates_evaluated": 9,
+      "findings_created": 6,
+      "findings_resolved": 0
+    },
+    {
+      "key": "rules/work-order-plan-asset",
+      "run_id": "5f0f554e-8d73-4ce9-b2e7-86c818e4570e",
+      "created_at": "2026-10-05T22:00:00.222879Z",
+      "candidates_evaluated": 9,
+      "findings_created": 0,
+      "findings_resolved": 0
+    }
+  ],
+  "json_representation": {
+    "order_state": "completed",
+    "presentation_label_not_serialized": true
+  },
+  "screenshots": [
+    "asset-history-light.png",
+    "asset-history-dark.png",
+    "completed-light.png",
+    "completed-dark.png",
+    "inspection-light.png",
+    "inspection-dark.png",
+    "editor-light.png",
+    "editor-dark.png",
+    "polish-fallback-light.png",
+    "polish-fallback-dark.png"
+  ],
+  "scope": "Disposable composed workspace only. UI-created records and existing context tabs are not seeded resources. No production apply, immutable release publication, extension grant or optional controlled-operation feature."
+}

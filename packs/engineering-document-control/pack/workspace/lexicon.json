@@ -1,0 +1,290 @@
+{
+  "format_version": 1,
+  "kind": "lexicon",
+  "languages": [
+    {
+      "language": "en",
+      "entries": [
+        {
+          "key": "Document Number",
+          "text": "Document Number"
+        },
+        {
+          "key": "Title",
+          "text": "Title"
+        },
+        {
+          "key": "Document Type",
+          "text": "Document Type"
+        },
+        {
+          "key": "Discipline",
+          "text": "Discipline"
+        },
+        {
+          "key": "Description",
+          "text": "Description"
+        },
+        {
+          "key": "Revisions",
+          "text": "Revisions"
+        },
+        {
+          "key": "Current release",
+          "text": "Current release"
+        },
+        {
+          "key": "Change requests",
+          "text": "Change requests"
+        },
+        {
+          "key": "Revision Label",
+          "text": "Revision Label"
+        },
+        {
+          "key": "Change Summary",
+          "text": "Change Summary"
+        },
+        {
+          "key": "Predecessor",
+          "text": "Predecessor"
+        },
+        {
+          "key": "Change Request",
+          "text": "Change Request"
+        },
+        {
+          "key": "Principal File",
+          "text": "Principal File"
+        },
+        {
+          "key": "Released On",
+          "text": "Released On"
+        },
+        {
+          "key": "Current Release Of",
+          "text": "Current Release Of"
+        },
+        {
+          "key": "Revision State",
+          "text": "Revision State"
+        },
+        {
+          "key": "Draft",
+          "context": "status",
+          "text": "Draft"
+        },
+        {
+          "key": "In Review",
+          "context": "status",
+          "text": "In Review"
+        },
+        {
+          "key": "Approved",
+          "context": "status",
+          "text": "Approved"
+        },
+        {
+          "key": "Released",
+          "context": "status",
+          "text": "Released"
+        },
+        {
+          "key": "Superseded",
+          "context": "status",
+          "text": "Superseded"
+        },
+        {
+          "key": "Successor revisions",
+          "text": "Successor revisions"
+        },
+        {
+          "key": "Review records",
+          "text": "Review records"
+        },
+        {
+          "key": "Transmittals",
+          "text": "Transmittals"
+        },
+        {
+          "key": "Request Number",
+          "text": "Request Number"
+        },
+        {
+          "key": "Rationale",
+          "text": "Rationale"
+        },
+        {
+          "key": "Requested On",
+          "text": "Requested On"
+        },
+        {
+          "key": "Requested By",
+          "text": "Requested By"
+        },
+        {
+          "key": "Affected Revisions",
+          "text": "Affected Revisions"
+        },
+        {
+          "key": "Decision Notes",
+          "text": "Decision Notes"
+        },
+        {
+          "key": "Cr State",
+          "text": "Cr State"
+        },
+        {
+          "key": "Open",
+          "context": "status",
+          "text": "Open"
+        },
+        {
+          "key": "Under Review",
+          "context": "status",
+          "text": "Under Review"
+        },
+        {
+          "key": "Accepted",
+          "context": "status",
+          "text": "Accepted"
+        },
+        {
+          "key": "Rejected",
+          "context": "status",
+          "text": "Rejected"
+        },
+        {
+          "key": "Implemented",
+          "context": "status",
+          "text": "Implemented"
+        },
+        {
+          "key": "Implementing revisions",
+          "text": "Implementing revisions"
+        },
+        {
+          "key": "Record Number",
+          "text": "Record Number"
+        },
+        {
+          "key": "Revision",
+          "text": "Revision"
+        },
+        {
+          "key": "Stage",
+          "text": "Stage"
+        },
+        {
+          "key": "Reviewer",
+          "text": "Reviewer"
+        },
+        {
+          "key": "Decided On",
+          "text": "Decided On"
+        },
+        {
+          "key": "Comments",
+          "text": "Comments"
+        },
+        {
+          "key": "Decision",
+          "text": "Decision"
+        },
+        {
+          "key": "Pending",
+          "context": "status",
+          "text": "Pending"
+        },
+        {
+          "key": "Transmittal Number",
+          "text": "Transmittal Number"
+        },
+        {
+          "key": "Purpose",
+          "text": "Purpose"
+        },
+        {
+          "key": "Recipient",
+          "text": "Recipient"
+        },
+        {
+          "key": "Sent On",
+          "text": "Sent On"
+        },
+        {
+          "key": "Notes",
+          "text": "Notes"
+        },
+        {
+          "key": "Cancellation Reason",
+          "text": "Cancellation Reason"
+        },
+        {
+          "key": "Transmittal State",
+          "text": "Transmittal State"
+        },
+        {
+          "key": "Sent",
+          "context": "status",
+          "text": "Sent"
+        },
+        {
+          "key": "Cancelled",
+          "context": "status",
+          "text": "Cancelled"
+        },
+        {
+          "key": "Document",
+          "plural_category": "one",
+          "text": "Document"
+        },
+        {
+          "key": "Document",
+          "plural_category": "other",
+          "text": "Documents"
+        },
+        {
+          "key": "Document revision",
+          "plural_category": "one",
+          "text": "Document revision"
+        },
+        {
+          "key": "Document revision",
+          "plural_category": "other",
+          "text": "Document revisions"
+        },
+        {
+          "key": "Change request",
+          "plural_category": "one",
+          "text": "Change request"
+        },
+        {
+          "key": "Change request",
+          "plural_category": "other",
+          "text": "Change requests"
+        },
+        {
+          "key": "Review record",
+          "plural_category": "one",
+          "text": "Review record"
+        },
+        {
+          "key": "Review record",
+          "plural_category": "other",
+          "text": "Review records"
+        },
+        {
+          "key": "Transmittal",
+          "plural_category": "one",
+          "text": "Transmittal"
+        },
+        {
+          "key": "Transmittal",
+          "plural_category": "other",
+          "text": "Transmittals"
+        }
+      ]
+    }
+  ]
+}

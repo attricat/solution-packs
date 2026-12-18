@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Documents: open change requests",
+  "state": {
+    "blueprint": "blueprints/change-request",
+    "attributeFilters": [
+      {
+        "field": "cr_state",
+        "operator": "eq",
+        "value": "open"
+      }
+    ]
+  }
+}

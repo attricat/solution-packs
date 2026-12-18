@@ -1,0 +1,35 @@
+format_version: 1
+code: released-bom
+name: Released revisions retain one released BOM
+blueprint: blueprints/product_revision
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: any_of
+  predicates:
+    - type: one_of
+      attribute_code: revision_state
+      values: [DRAFT, REVIEW]
+    - type: all_of
+      predicates:
+        - type: referenced_by
+          blueprint_code: bom
+          relationship_code: product_revision
+          min: 1
+          max: 1
+        - type: referenced_by
+          blueprint_code: bom
+          relationship_code: product_revision
+          max: 0
+          predicate:
+            type: compare
+            attribute_code: bom_state
+            op: ne
+            value: RELEASED

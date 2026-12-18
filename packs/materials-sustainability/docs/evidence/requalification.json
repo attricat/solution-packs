@@ -1,0 +1,85 @@
+{
+  "kind": "requalification after file-policy fix",
+  "pack": "attricat.materials-sustainability",
+  "archive_sha256": "957dac89e653d072929eb4666c8ea1656af1b1d1bf0d89f8e95ca3b9026b68e6",
+  "previous_archive_sha256": "06de08c96ea5ebec2e49f6357bbe01026fdedc85bb67922a1646fe1c10a0a5b1",
+  "change": "allowed_mime_groups \"document\" → \"application/pdf\"; Core matches only exact MIME types or top-level families, so PDFs were previously refused with 415.",
+  "instance": {
+    "kind": "fresh disposable instance with its own database, object-store bucket, ports and Redis index; nothing else installed beforehand",
+    "runtime": {
+      "api": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+      "web": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+      "cli": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+      "branch": "main"
+    }
+  },
+  "prerequisites": [
+    {
+      "pack": "attricat.plm",
+      "archive_sha256": "d320c746bce859bcbcfd4fdc093ecf3aa30b69509bac43a3c7cba6c19877260c",
+      "prefix": "plm",
+      "samples": false,
+      "application_id": "0f159ad3-92ea-4168-81a1-4ede4d93499c",
+      "state": "completed"
+    }
+  ],
+  "plan_id": "f4806adc-0b6b-4d7f-8b4a-4a08a2b9c8c5",
+  "application_id": "fb6ef64d-5da4-4a47-a5ad-31efbfd59fcb",
+  "prefix": "sustainabilityfinal",
+  "steps": {
+    "completed": 37,
+    "total": 37
+  },
+  "sample_records": 16,
+  "suites": {
+    "acceptance": [
+      "seven blueprints reuse exact PLM masters; sixteen samples record genuine incomplete composition",
+      "positive amounts, fraction bounds, mode, basis and source specification are enforced",
+      "constituent identity is unique per specification, including concurrent writes",
+      "date ordering and incomplete provenance block review, not useful draft evidence",
+      "reviewed metadata and current as-of evidence permit ordinary technical review",
+      "recorded totals and comparison profile cannot claim known mismatches are complete or compatible",
+      "review remains editable; a local content change invalidates the review marker",
+      "composition edits require explicit manual impact review, never an assumed cascade",
+      "selected declaration scalar append directly reopens dependent assessments",
+      "history restore reopens directly reviewed assessments without transitive claims",
+      "stale writes and reader-only actors cannot change a technical review",
+      "real findings expose incomplete recorded composition, unsupported comparisons and missing source"
+    ],
+    "additional-acceptance": [
+      "quantity and percentage composition enforce their specification mode and unit",
+      "actual date-relative findings flag expired environmental evidence",
+      "date integrity applies to scalar append and history restore",
+      "review state cannot be cleared, initialized reviewed or bypass metadata requirements",
+      "ordinary read boundaries protect records, related labels and administration"
+    ],
+    "prerequisite-acceptance": [
+      "unavailable prerequisite version blocks the actual host plan (temporary negative variant; not applied)"
+    ],
+    "file-policy-acceptance": [
+      "environmental-declaration file attributes accept every advertised type and refuse unsupported bytes"
+    ],
+    "install-acceptance": [
+      "no-sample install, original-plan retry and unrelated navigation preservation",
+      "existing-code collisions block without overwrite",
+      "explicit overrides of prerequisite reuse are rejected",
+      "exact reuse and preservation of workspace-authored lexicon entries",
+      "incompatible explicit map blocks",
+      "interrupted-request original-plan recovery",
+      "concurrent application converges without duplicate resources",
+      "stale plan refuses an unreviewed existing target",
+      "all publication/navigation post-apply checks"
+    ]
+  },
+  "setup_checks": {
+    "passed": 14,
+    "total": 14
+  },
+  "composed_english_lexicon": {
+    "references": 227,
+    "translated": 227,
+    "untranslated": 0,
+    "missing_plural_categories": 0
+  },
+  "scheduled_runs_note": "Not repeated for this archive: disposable hosts were stopped at the maintainer's request before the next hourly run; rule definitions are unchanged from the original qualification."
+}

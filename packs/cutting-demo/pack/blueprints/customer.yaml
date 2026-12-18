@@ -1,0 +1,17 @@
+format_version: 1
+code: customer
+name: Klient
+kind: record
+record_schema: '{"type": "object", "required": ["name"]}'
+views:
+  dropdown_option: {type: dropdown_option, fields: [name]}
+  table:
+    type: table
+    columns: [{field: name}, {field: city}]
+attributes:
+  - code: name
+    name: Nazwa
+    value_type: string
+  - code: city
+    name: Miejscowość
+    value_type: string

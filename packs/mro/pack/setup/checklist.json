@@ -1,0 +1,36 @@
+{
+  "format_version": 1,
+  "items": [
+    {
+      "key": "checklist/published",
+      "title": "Confirm published blueprints",
+      "markdown": "Review the installed blueprints and Explore navigation.",
+      "check": "checks/location-published"
+    },
+    {
+      "key": "checklist/identities",
+      "title": "Review identifiers and physical hierarchies",
+      "markdown": "Identifiers are unique per blueprint family after trimming, whitespace collapse and lowercasing. Parent assets and locations are single-parent acyclic trees. Locations are physical records, not operating contexts."
+    },
+    {
+      "key": "checklist/assignment",
+      "title": "Assign actual workspace users or teams",
+      "markdown": "Draft plans and open orders may be unassigned. Choose an active workspace user or non-deleted team before activating a plan or starting work. Assignment is not notification or permission; ordinary record authorization applies."
+    },
+    {
+      "key": "checklist/history",
+      "title": "Review editable operational history",
+      "markdown": "Completion requires a start, assignee, completion date and summary; cancellation requires a reason. Terminal statuses cannot reopen, but other fields remain editable. No controlled approval, record lock or immutable snapshot is claimed. Record an inspection after completing work if appropriate."
+    },
+    {
+      "key": "checklist/findings",
+      "title": "Review overdue and consistency findings",
+      "markdown": "Five hourly warning rules report overdue work, linked asset disagreement, inspection outcomes and unit drift. Shared queues are literal filters, not a moving-date overdue search. Findings do not generate recurring orders or repair related records."
+    },
+    {
+      "key": "checklist/files",
+      "title": "Inspect fictional technical documentation",
+      "markdown": "The optional sample attachment is a harmless training text, not a released technical instruction. Native technical and evidence uploads follow ordinary permissions. Part usage is a positive quantity record with matching units, not inventory accounting or a fitment guarantee."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+format_version: 1
+code: supplier
+name: "{{Supplier}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["supplier_code", "name", "operational_status"],
+    "properties": {}
+  }
+
+attributes:
+  - code: supplier_code
+    name: "{{Supplier Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: description
+    name: "{{Description}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: operational_status
+    name: "{{Operational Status}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["active", "inactive"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "active", "label": "{{Active|status}}", "tone": "default"},
+            {"code": "inactive", "label": "{{Inactive|status}}", "tone": "success"}
+          ]
+        }
+      }
+    default_value: active
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: supplier_code
+      - type: field
+        field: name
+      - type: field
+        field: description
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: operational_status
+  table:
+    type: table
+    columns:
+      - field: supplier_code
+      - field: name
+      - field: description
+      - field: operational_status
+
+unique_keys:
+  - code: supplier-code
+    attributes: [supplier_code]

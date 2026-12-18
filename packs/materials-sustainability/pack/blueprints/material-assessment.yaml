@@ -1,0 +1,623 @@
+format_version: 1
+code: material-assessment
+name: "{{Material Assessment}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": [
+      "assessment_code", "name", "sustainability_specification", "intended_use_reference",
+      "composition_mode", "recorded_total", "composition_finding", "evidence_finding",
+      "comparison_finding", "sustainability_review_required", "review_state"
+    ],
+    "properties": {"sustainability_specification": {"type": "array", "minItems": 1}},
+    "x-attricat-checks": [
+      {
+        "code": "specification-mode",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "sustainability_specification",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "composition_mode",
+            "op": "eq",
+            "subject_attribute_code": "composition_mode"
+          }
+        }
+      },
+      {
+        "code": "declarations-belong-to-specification",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "sustainability_declarations",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "specification",
+            "op": "eq",
+            "subject_attribute_code": "sustainability_specification"
+          }
+        }
+      },
+      {
+        "code": "recorded-quantity-total",
+        "predicate": {
+          "type": "any_of",
+          "predicates": [
+            {
+              "type": "compare",
+              "attribute_code": "composition_finding",
+              "op": "ne",
+              "value": "complete"
+            },
+            {
+              "type": "compare",
+              "attribute_code": "composition_mode",
+              "op": "ne",
+              "value": "quantity"
+            },
+            {
+              "type": "linked",
+              "relationship_code": "sustainability_specification",
+              "predicate": {
+                "type": "compare",
+                "attribute_code": "reference_quantity",
+                "op": "eq",
+                "subject_attribute_code": "recorded_total"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "composition_finding": {"const": "complete"},
+            "composition_mode": {"const": "fraction"}
+          }
+        },
+        "then": {"properties": {"recorded_total": {"const": 1}}}
+      },
+      {
+        "if": {
+          "properties": {
+            "composition_finding": {"const": "complete"},
+            "composition_mode": {"const": "percentage"}
+          }
+        },
+        "then": {"properties": {"recorded_total": {"const": 100}}}
+      },
+      {
+        "if": {"properties": {"evidence_finding": {"const": "missing"}}},
+        "then": {"properties": {"sustainability_declarations": {"maxItems": 0}}}
+      },
+      {
+        "if": {"properties": {"evidence_finding": {"enum": ["current", "expired", "not_yet_valid"]}}},
+        "then": {
+          "required": ["sustainability_declarations"],
+          "properties": {"sustainability_declarations": {"minItems": 1}}
+        }
+      },
+      {
+        "if": {"properties": {"comparison_finding": {"const": "compatible"}}},
+        "then": {
+          "required": [
+            "comparison_methodology", "comparison_methodology_version", "comparison_system_boundary",
+            "comparison_geography", "comparison_period_from", "comparison_period_until",
+            "comparison_declared_quantity", "comparison_declared_unit"
+          ],
+          "properties": {"evidence_finding": {"const": "current"}}
+        }
+      }
+    ]
+  }
+
+attributes:
+  - code: assessment_code
+    name: "{{Assessment Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: sustainability_specification
+    name: "{{Material Specification}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/material-specification
+
+  - code: sustainability_declarations
+    name: "{{Selected declarations}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: many
+    target_blueprint: blueprints/environmental-declaration
+
+  - code: intended_use_reference
+    name: "{{Intended Use Reference}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: assessment_date
+    name: "{{Assessment Date}}"
+    value_type: date
+    context_editable: default
+
+  - code: reviewer_reference
+    name: "{{Reviewer Reference}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: composition_mode
+    name: "{{Composition Mode}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["fraction", "percentage", "quantity"]}'
+
+  - code: recorded_total
+    name: "{{Recorded Total}}"
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "minimum": 0}'
+
+  - code: composition_finding
+    name: "{{Composition Finding}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["unchecked", "complete", "incomplete"]}'
+    default_value: unchecked
+
+  - code: composition_review_note
+    name: "{{Composition Review Note}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: evidence_finding
+    name: "{{Evidence Finding}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["unchecked", "current", "missing", "expired", "not_yet_valid"]
+      }
+    default_value: unchecked
+
+  - code: comparison_finding
+    name: "{{Comparison Finding}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["unchecked", "compatible", "incompatible", "not_applicable"]
+      }
+    default_value: unchecked
+
+  - code: comparison_methodology
+    name: "{{Comparison Methodology}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: comparison_methodology_version
+    name: "{{Comparison Methodology Version}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: comparison_system_boundary
+    name: "{{Comparison System Boundary}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: comparison_geography
+    name: "{{Comparison Geography}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: comparison_period_from
+    name: "{{Comparison Period From}}"
+    value_type: date
+    context_editable: default
+
+  - code: comparison_period_until
+    name: "{{Comparison Period Until}}"
+    value_type: date
+    context_editable: default
+
+  - code: comparison_declared_quantity
+    name: "{{Comparison Declared Quantity}}"
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'
+
+  - code: comparison_declared_unit
+    name: "{{Comparison Declared Unit}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: comparison_review_note
+    name: "{{Comparison Review Note}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: rationale
+    name: "{{Rationale}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: limitations
+    name: "{{Limitations}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: sustainability_review_required
+    name: "{{Review required}}"
+    value_type: boolean
+    context_editable: default
+    default_value: false
+
+  - code: review_state
+    name: "{{Review State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["draft", "reviewed", "superseded"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "draft", "label": "{{Draft|status}}", "tone": "default"},
+            {
+              "code": "reviewed",
+              "label": "{{Reviewed|status}}",
+              "tone": "info",
+              "approval": {"covers": "all", "void_to": "draft"}
+            },
+            {"code": "superseded", "label": "{{Superseded|status}}", "tone": "default"}
+          ],
+          "transitions": [
+            {"from": null, "to": "draft"},
+            {
+              "from": "draft",
+              "to": "reviewed",
+              "code": "record_review",
+              "conditions": [
+                {
+                  "code": "dated-review",
+                  "predicate": {
+                    "type": "all_of",
+                    "predicates": [
+                      {"type": "required", "attribute_code": "assessment_date"},
+                      {"type": "required", "attribute_code": "reviewer_reference"},
+                      {"type": "required", "attribute_code": "composition_review_note"},
+                      {"type": "required", "attribute_code": "comparison_review_note"},
+                      {"type": "required", "attribute_code": "rationale"},
+                      {"type": "required", "attribute_code": "limitations"}
+                    ]
+                  }
+                },
+                {
+                  "code": "composition-recorded",
+                  "predicate": {
+                    "type": "one_of",
+                    "attribute_code": "composition_finding",
+                    "values": ["complete", "incomplete"]
+                  }
+                },
+                {
+                  "code": "evidence-recorded",
+                  "predicate": {
+                    "type": "one_of",
+                    "attribute_code": "evidence_finding",
+                    "values": ["current", "missing", "expired", "not_yet_valid"]
+                  }
+                },
+                {
+                  "code": "comparison-recorded",
+                  "predicate": {
+                    "type": "one_of",
+                    "attribute_code": "comparison_finding",
+                    "values": ["compatible", "incompatible", "not_applicable"]
+                  }
+                },
+                {
+                  "code": "review-acknowledged",
+                  "predicate": {
+                    "type": "compare",
+                    "attribute_code": "sustainability_review_required",
+                    "op": "eq",
+                    "value": false
+                  }
+                },
+                {
+                  "code": "complete-specification-reviewed",
+                  "predicate": {
+                    "type": "any_of",
+                    "predicates": [
+                      {
+                        "type": "compare",
+                        "attribute_code": "composition_finding",
+                        "op": "ne",
+                        "value": "complete"
+                      },
+                      {
+                        "type": "linked",
+                        "relationship_code": "sustainability_specification",
+                        "predicate": {
+                          "type": "compare",
+                          "attribute_code": "review_state",
+                          "op": "eq",
+                          "value": "reviewed"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "code": "current-dated-evidence",
+                  "predicate": {
+                    "type": "any_of",
+                    "predicates": [
+                      {
+                        "type": "compare",
+                        "attribute_code": "evidence_finding",
+                        "op": "ne",
+                        "value": "current"
+                      },
+                      {
+                        "type": "linked",
+                        "relationship_code": "sustainability_declarations",
+                        "predicate": {
+                          "type": "all_of",
+                          "predicates": [
+                            {
+                              "type": "compare",
+                              "attribute_code": "review_state",
+                              "op": "eq",
+                              "value": "reviewed"
+                            },
+                            {
+                              "type": "compare",
+                              "attribute_code": "valid_from",
+                              "op": "lte",
+                              "subject_attribute_code": "assessment_date"
+                            },
+                            {
+                              "type": "compare",
+                              "attribute_code": "valid_until",
+                              "op": "gte",
+                              "subject_attribute_code": "assessment_date"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "code": "expired-evidence",
+                  "predicate": {
+                    "type": "any_of",
+                    "predicates": [
+                      {
+                        "type": "compare",
+                        "attribute_code": "evidence_finding",
+                        "op": "ne",
+                        "value": "expired"
+                      },
+                      {
+                        "type": "linked",
+                        "relationship_code": "sustainability_declarations",
+                        "predicate": {
+                          "type": "compare",
+                          "attribute_code": "valid_until",
+                          "op": "lt",
+                          "subject_attribute_code": "assessment_date"
+                        },
+                        "quantifier": "any"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "code": "future-evidence",
+                  "predicate": {
+                    "type": "any_of",
+                    "predicates": [
+                      {
+                        "type": "compare",
+                        "attribute_code": "evidence_finding",
+                        "op": "ne",
+                        "value": "not_yet_valid"
+                      },
+                      {
+                        "type": "linked",
+                        "relationship_code": "sustainability_declarations",
+                        "predicate": {
+                          "type": "compare",
+                          "attribute_code": "valid_from",
+                          "op": "gt",
+                          "subject_attribute_code": "assessment_date"
+                        },
+                        "quantifier": "any"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "code": "matching-declared-profile",
+                  "predicate": {
+                    "type": "any_of",
+                    "predicates": [
+                      {
+                        "type": "compare",
+                        "attribute_code": "comparison_finding",
+                        "op": "ne",
+                        "value": "compatible"
+                      },
+                      {
+                        "type": "linked",
+                        "relationship_code": "sustainability_declarations",
+                        "predicate": {
+                          "type": "all_of",
+                          "predicates": [
+                            {
+                              "type": "compare",
+                              "attribute_code": "methodology",
+                              "op": "eq",
+                              "subject_attribute_code": "comparison_methodology"
+                            },
+                            {
+                              "type": "compare",
+                              "attribute_code": "methodology_version",
+                              "op": "eq",
+                              "subject_attribute_code": "comparison_methodology_version"
+                            },
+                            {
+                              "type": "compare",
+                              "attribute_code": "system_boundary",
+                              "op": "eq",
+                              "subject_attribute_code": "comparison_system_boundary"
+                            },
+                            {
+                              "type": "compare",
+                              "attribute_code": "geography",
+                              "op": "eq",
+                              "subject_attribute_code": "comparison_geography"
+                            },
+                            {
+                              "type": "compare",
+                              "attribute_code": "period_from",
+                              "op": "eq",
+                              "subject_attribute_code": "comparison_period_from"
+                            },
+                            {
+                              "type": "compare",
+                              "attribute_code": "period_until",
+                              "op": "eq",
+                              "subject_attribute_code": "comparison_period_until"
+                            },
+                            {
+                              "type": "compare",
+                              "attribute_code": "declared_quantity",
+                              "op": "eq",
+                              "subject_attribute_code": "comparison_declared_quantity"
+                            },
+                            {
+                              "type": "compare",
+                              "attribute_code": "declared_unit",
+                              "op": "eq",
+                              "subject_attribute_code": "comparison_declared_unit"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {"from": "reviewed", "to": "draft"},
+            {"from": "draft", "to": "superseded"},
+            {"from": "reviewed", "to": "superseded"}
+          ]
+        }
+      }
+    default_value: draft
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: assessment_code
+      - type: field
+        field: name
+      - type: relationship_list
+        field: sustainability_specification
+      - type: relationship_list
+        field: sustainability_declarations
+      - type: field
+        field: intended_use_reference
+      - type: field
+        field: assessment_date
+      - type: field
+        field: reviewer_reference
+      - type: field
+        field: composition_mode
+      - type: field
+        field: recorded_total
+      - type: field
+        field: composition_finding
+      - type: field
+        field: composition_review_note
+      - type: field
+        field: evidence_finding
+      - type: field
+        field: comparison_finding
+      - type: field
+        field: comparison_methodology
+      - type: field
+        field: comparison_methodology_version
+      - type: field
+        field: comparison_system_boundary
+      - type: field
+        field: comparison_geography
+      - type: field
+        field: comparison_period_from
+      - type: field
+        field: comparison_period_until
+      - type: field
+        field: comparison_declared_quantity
+      - type: field
+        field: comparison_declared_unit
+      - type: field
+        field: comparison_review_note
+      - type: field
+        field: rationale
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: limitations
+      - type: field
+        field: sustainability_review_required
+      - type: field
+        field: review_state
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: sustainability_specification.name
+      - field: composition_finding
+      - field: evidence_finding
+      - field: comparison_finding
+      - field: assessment_date
+      - field: review_state
+      - field: sustainability_review_required
+
+unique_keys:
+  - code: assessment-code
+    attributes: [assessment_code]

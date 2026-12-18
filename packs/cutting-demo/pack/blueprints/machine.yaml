@@ -1,0 +1,56 @@
+format_version: 1
+code: machine
+name: Maszyna
+kind: record
+record_schema: '{"type": "object", "required": ["name", "code", "process"]}'
+views:
+  dropdown_option: {type: dropdown_option, fields: [name]}
+  table:
+    type: table
+    columns: [{field: name}, {field: code}, {field: process}, {field: kerf_mm}, {field: edge_trim_mm}, {field: max_length_mm}]
+unique_keys:
+  - {code: code, attributes: [code]}
+attributes:
+  - code: name
+    name: Nazwa
+    value_type: string
+  - code: code
+    name: Kod
+    value_type: string
+  - code: process
+    name: Proces
+    value_type: string
+    value_schema: |-
+      {"type": "string", "enum": ["saw", "guillotine", "laser", "plasma", "other"],
+       "x-attricat-enum-labels": {"saw": "Piła", "guillotine": "Gilotyna", "laser": "Laser", "plasma": "Plazma", "other": "Inna"}}
+  - code: kerf_mm
+    name: Szerokość rzazu [mm]
+    value_type: number
+    value_schema: '{"type": "number", "minimum": 0}'
+  - code: part_spacing_mm
+    name: Odstęp między detalami [mm]
+    value_type: number
+    value_schema: '{"type": "number", "minimum": 0}'
+  - code: edge_trim_mm
+    name: Obcięcie krawędzi [mm]
+    value_type: number
+    value_schema: '{"type": "number", "minimum": 0}'
+  - code: guillotine_only
+    name: Tylko cięcia gilotynowe
+    value_type: boolean
+  - code: min_thickness_mm
+    name: Min. grubość [mm]
+    value_type: number
+    value_schema: '{"type": "number", "minimum": 0}'
+  - code: max_thickness_mm
+    name: Maks. grubość [mm]
+    value_type: number
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'
+  - code: max_width_mm
+    name: Maks. szerokość [mm]
+    value_type: number
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'
+  - code: max_length_mm
+    name: Maks. długość [mm]
+    value_type: number
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'

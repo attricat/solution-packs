@@ -1,0 +1,28 @@
+format_version: 1
+code: orphaned-reviews
+name: A pending review refers to a revision that is not In Review.
+blueprint: blueprints/approval
+enabled: true
+severity: warning
+
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: decision
+      op: ne
+      value: pending
+    - type: linked
+      relationship_code: revision
+      predicate:
+        type: compare
+        attribute_code: revision_state
+        op: eq
+        value: in_review
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

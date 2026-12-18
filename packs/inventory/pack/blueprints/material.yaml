@@ -1,0 +1,55 @@
+format_version: 1
+code: material
+name: "{{Material}}"
+description: "{{A raw material or bulk good kept in stock, such as wire, cable or cement, counted in its base unit.}}"
+kind: record
+record_schema: '{"type": "object", "required": ["name", "code", "base_unit"]}'
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name, code]
+  table:
+    type: table
+    columns:
+      - {field: name}
+      - {field: code}
+      - {field: base_unit.code}
+      - {field: scrap_price}
+
+unique_keys:
+  - code: code
+    attributes: [code]
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    tags: [searchable, "search:fuzzy"]
+
+  - code: code
+    name: "{{Material code}}"
+    description: "{{The material's code, unique per material.}}"
+    value_type: string
+    context_editable: default
+    tags: [searchable]
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 40}'
+
+  - code: base_unit
+    name: "{{Base unit}}"
+    description: "{{Stock levels of the material are kept in this unit.}}"
+    value_type: relationship
+    target_blueprint: blueprints/unit
+    cardinality: one
+    context_editable: default
+
+  - code: description
+    name: "{{Description}}"
+    value_type: string
+
+  - code: scrap_price
+    name: "{{Scrap price}}"
+    description: "{{What scrap of this material is worth per base unit, such as its buy-back price.}}"
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "minimum": 0}'

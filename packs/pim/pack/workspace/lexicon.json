@@ -1,0 +1,391 @@
+{
+  "format_version": 1,
+  "kind": "lexicon",
+  "languages": [
+    {
+      "language": "en",
+      "entries": [
+        {
+          "key": "Product Code",
+          "text": "Product Code"
+        },
+        {
+          "key": "Name",
+          "text": "Name"
+        },
+        {
+          "key": "Description",
+          "text": "Description"
+        },
+        {
+          "key": "Master Product",
+          "text": "Master Product"
+        },
+        {
+          "key": "Attribute Profile",
+          "text": "Attribute Profile"
+        },
+        {
+          "key": "Title",
+          "text": "Title"
+        },
+        {
+          "key": "Editorial State",
+          "text": "Editorial State"
+        },
+        {
+          "key": "Draft",
+          "context": "status",
+          "text": "Draft"
+        },
+        {
+          "key": "Enriching",
+          "context": "status",
+          "text": "Enriching"
+        },
+        {
+          "key": "Reviewed",
+          "context": "status",
+          "text": "Reviewed"
+        },
+        {
+          "key": "Retired",
+          "context": "status",
+          "text": "Retired"
+        },
+        {
+          "key": "Variants",
+          "text": "Variants"
+        },
+        {
+          "key": "Sku",
+          "text": "Sku"
+        },
+        {
+          "key": "Color Name",
+          "text": "Color Name"
+        },
+        {
+          "key": "Color Hex",
+          "text": "Color Hex"
+        },
+        {
+          "key": "Size",
+          "text": "Size"
+        },
+        {
+          "key": "Capacity in millilitres",
+          "text": "Capacity in millilitres"
+        },
+        {
+          "key": "Brand Code",
+          "text": "Brand Code"
+        },
+        {
+          "key": "Category Code",
+          "text": "Category Code"
+        },
+        {
+          "key": "Channel Code",
+          "text": "Channel Code"
+        },
+        {
+          "key": "Readiness Profile",
+          "text": "Readiness Profile"
+        },
+        {
+          "key": "Export Profile",
+          "text": "Export Profile"
+        },
+        {
+          "key": "Market Code",
+          "text": "Market Code"
+        },
+        {
+          "key": "Locale",
+          "text": "Locale"
+        },
+        {
+          "key": "Product",
+          "plural_category": "one",
+          "text": "Product"
+        },
+        {
+          "key": "Product",
+          "plural_category": "other",
+          "text": "Products"
+        },
+        {
+          "key": "Product Information",
+          "plural_category": "one",
+          "text": "Product Information"
+        },
+        {
+          "key": "Product Information",
+          "plural_category": "other",
+          "text": "Product Informations"
+        },
+        {
+          "key": "Variant",
+          "plural_category": "one",
+          "text": "Variant"
+        },
+        {
+          "key": "Variant",
+          "plural_category": "other",
+          "text": "Variants"
+        },
+        {
+          "key": "Brand",
+          "plural_category": "one",
+          "text": "Brand"
+        },
+        {
+          "key": "Brand",
+          "plural_category": "other",
+          "text": "Brands"
+        },
+        {
+          "key": "Category",
+          "plural_category": "one",
+          "text": "Category"
+        },
+        {
+          "key": "Category",
+          "plural_category": "other",
+          "text": "Categories"
+        },
+        {
+          "key": "Channel",
+          "plural_category": "one",
+          "text": "Channel"
+        },
+        {
+          "key": "Channel",
+          "plural_category": "other",
+          "text": "Channels"
+        },
+        {
+          "key": "Market",
+          "plural_category": "one",
+          "text": "Market"
+        },
+        {
+          "key": "Market",
+          "plural_category": "other",
+          "text": "Markets"
+        }
+      ]
+    },
+    {
+      "language": "fr",
+      "entries": [
+        {
+          "key": "Product Code",
+          "text": "Code produit"
+        },
+        {
+          "key": "Name",
+          "text": "Nom"
+        },
+        {
+          "key": "Description",
+          "text": "Description"
+        },
+        {
+          "key": "Master Product",
+          "text": "Produit de référence"
+        },
+        {
+          "key": "Attribute Profile",
+          "text": "Profil d’attributs"
+        },
+        {
+          "key": "Title",
+          "text": "Titre"
+        },
+        {
+          "key": "Editorial State",
+          "text": "État éditorial"
+        },
+        {
+          "key": "Draft",
+          "context": "status",
+          "text": "Brouillon"
+        },
+        {
+          "key": "Enriching",
+          "context": "status",
+          "text": "Enrichissement"
+        },
+        {
+          "key": "Reviewed",
+          "context": "status",
+          "text": "Relu"
+        },
+        {
+          "key": "Retired",
+          "context": "status",
+          "text": "Retiré"
+        },
+        {
+          "key": "Variants",
+          "text": "Variantes"
+        },
+        {
+          "key": "Sku",
+          "text": "Référence SKU"
+        },
+        {
+          "key": "Color Name",
+          "text": "Nom de couleur"
+        },
+        {
+          "key": "Color Hex",
+          "text": "Couleur hexadécimale"
+        },
+        {
+          "key": "Size",
+          "text": "Taille"
+        },
+        {
+          "key": "Capacity in millilitres",
+          "text": "Capacité en millilitres"
+        },
+        {
+          "key": "Brand Code",
+          "text": "Code marque"
+        },
+        {
+          "key": "Category Code",
+          "text": "Code catégorie"
+        },
+        {
+          "key": "Channel Code",
+          "text": "Code canal"
+        },
+        {
+          "key": "Readiness Profile",
+          "text": "Profil de préparation"
+        },
+        {
+          "key": "Export Profile",
+          "text": "Profil d’export"
+        },
+        {
+          "key": "Market Code",
+          "text": "Code marché"
+        },
+        {
+          "key": "Locale",
+          "text": "Paramètres régionaux"
+        },
+        {
+          "key": "Product",
+          "plural_category": "one",
+          "text": "Produit"
+        },
+        {
+          "key": "Product",
+          "plural_category": "other",
+          "text": "Produits"
+        },
+        {
+          "key": "Product Information",
+          "plural_category": "one",
+          "text": "Fiche produit"
+        },
+        {
+          "key": "Product Information",
+          "plural_category": "other",
+          "text": "Fiches produit"
+        },
+        {
+          "key": "Variant",
+          "plural_category": "one",
+          "text": "Variante"
+        },
+        {
+          "key": "Variant",
+          "plural_category": "other",
+          "text": "Variantes"
+        },
+        {
+          "key": "Brand",
+          "plural_category": "one",
+          "text": "Marque"
+        },
+        {
+          "key": "Brand",
+          "plural_category": "other",
+          "text": "Marques"
+        },
+        {
+          "key": "Category",
+          "plural_category": "one",
+          "text": "Catégorie"
+        },
+        {
+          "key": "Category",
+          "plural_category": "other",
+          "text": "Catégories"
+        },
+        {
+          "key": "Channel",
+          "plural_category": "one",
+          "text": "Canal"
+        },
+        {
+          "key": "Channel",
+          "plural_category": "other",
+          "text": "Canaux"
+        },
+        {
+          "key": "Market",
+          "plural_category": "one",
+          "text": "Marché"
+        },
+        {
+          "key": "Market",
+          "plural_category": "other",
+          "text": "Marchés"
+        },
+        {
+          "key": "Product",
+          "plural_category": "many",
+          "text": "Produits"
+        },
+        {
+          "key": "Product Information",
+          "plural_category": "many",
+          "text": "Fiches produit"
+        },
+        {
+          "key": "Variant",
+          "plural_category": "many",
+          "text": "Variantes"
+        },
+        {
+          "key": "Brand",
+          "plural_category": "many",
+          "text": "Marques"
+        },
+        {
+          "key": "Category",
+          "plural_category": "many",
+          "text": "Catégories"
+        },
+        {
+          "key": "Channel",
+          "plural_category": "many",
+          "text": "Canaux"
+        },
+        {
+          "key": "Market",
+          "plural_category": "many",
+          "text": "Marchés"
+        }
+      ]
+    }
+  ]
+}

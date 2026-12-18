@@ -1,0 +1,168 @@
+format_version: 1
+code: transmittal
+name: "{{Transmittal}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["transmittal_number", "purpose", "recipient", "revision", "transmittal_state"],
+    "properties": {"revision": {"type": "array", "minItems": 1}}
+  }
+
+attributes:
+  - code: transmittal_number
+    name: "{{Transmittal Number}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: purpose
+    name: "{{Purpose}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["for_information", "for_review", "for_construction", "as_built"]
+      }
+
+  - code: recipient
+    name: "{{Recipient}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: revision
+    name: "{{Revision}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/document-revision
+
+  - code: sent_on
+    name: "{{Sent On}}"
+    value_type: date
+    context_editable: default
+
+  - code: notes
+    name: "{{Notes}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+  - code: cancellation_reason
+    name: "{{Cancellation Reason}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: transmittal_state
+    name: "{{Transmittal State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["draft", "sent", "cancelled"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "draft", "label": "{{Draft|status}}", "tone": "default"},
+            {"code": "sent", "label": "{{Sent|status}}", "tone": "success", "lock": "all"},
+            {"code": "cancelled", "label": "{{Cancelled|status}}", "tone": "default", "lock": "all"}
+          ],
+          "transitions": [
+            {"from": null, "to": "draft"},
+            {
+              "from": "draft",
+              "to": "sent",
+              "code": "send",
+              "conditions": [
+                {
+                  "code": "required-sent_on",
+                  "predicate": {"type": "required", "attribute_code": "sent_on"},
+                  "message": "Record sent on before this transition."
+                },
+                {
+                  "code": "sent-not-future",
+                  "predicate": {
+                    "type": "relative_date",
+                    "attribute_code": "sent_on",
+                    "op": "lte",
+                    "offset_days": 0
+                  },
+                  "message": "The sent date cannot be in the future."
+                },
+                {
+                  "code": "released-revision",
+                  "predicate": {
+                    "type": "linked",
+                    "relationship_code": "revision",
+                    "predicate": {
+                      "type": "compare",
+                      "attribute_code": "revision_state",
+                      "op": "eq",
+                      "value": "released"
+                    }
+                  },
+                  "message": "Send only a Released revision."
+                }
+              ],
+              "permission": "records.publish"
+            },
+            {
+              "from": "draft",
+              "to": "cancelled",
+              "code": "cancel",
+              "conditions": [
+                {
+                  "code": "required-cancellation_reason",
+                  "predicate": {"type": "required", "attribute_code": "cancellation_reason"},
+                  "message": "Record cancellation reason before this transition."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    default_value: draft
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [transmittal_number, recipient]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: transmittal_number
+      - type: field
+        field: purpose
+      - type: field
+        field: recipient
+      - type: relationship_list
+        field: revision
+      - type: field
+        field: sent_on
+      - type: field
+        field: notes
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: cancellation_reason
+      - type: field
+        field: transmittal_state
+  table:
+    type: table
+    columns:
+      - field: transmittal_number
+      - field: purpose
+      - field: recipient
+      - field: sent_on
+      - field: cancellation_reason
+      - field: transmittal_state
+
+unique_keys:
+  - code: transmittal-number
+    attributes: [transmittal_number]

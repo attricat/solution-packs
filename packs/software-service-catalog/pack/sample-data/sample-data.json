@@ -1,0 +1,311 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_sample_data",
+  "classification": "synthetic",
+  "records": [
+    {
+      "key": "sample-records/payments-team",
+      "blueprint": "blueprints/owning-team",
+      "facts": [
+        {
+          "attribute": "blueprints/owning-team/attributes/name",
+          "value": "Sample Payments Team"
+        },
+        {
+          "attribute": "blueprints/owning-team/attributes/team_status",
+          "value": "active"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/platform-team",
+      "blueprint": "blueprints/owning-team",
+      "facts": [
+        {
+          "attribute": "blueprints/owning-team/attributes/name",
+          "value": "Sample Platform Team"
+        },
+        {
+          "attribute": "blueprints/owning-team/attributes/team_status",
+          "value": "active"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/license",
+      "blueprint": "blueprints/license",
+      "facts": [
+        {
+          "attribute": "blueprints/license/attributes/name",
+          "value": "Sample Permissive License"
+        },
+        {
+          "attribute": "blueprints/license/attributes/identifier",
+          "value": "SAMPLE-PERMISSIVE"
+        },
+        {
+          "attribute": "blueprints/license/attributes/category",
+          "value": "permissive"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/checkout",
+      "blueprint": "blueprints/software-application",
+      "facts": [
+        {
+          "attribute": "blueprints/software-application/attributes/name",
+          "value": "Sample Checkout"
+        },
+        {
+          "attribute": "blueprints/software-application/attributes/catalog_id",
+          "value": "APP-100"
+        },
+        {
+          "attribute": "blueprints/software-application/attributes/ownership_status",
+          "value": "assigned"
+        },
+        {
+          "attribute": "blueprints/software-application/attributes/license_review",
+          "value": "recorded"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/software-application/attributes/owner",
+          "targets": [
+            "sample-records/payments-team"
+          ]
+        },
+        {
+          "attribute": "blueprints/software-application/attributes/licenses",
+          "targets": [
+            "sample-records/license"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/reporting",
+      "blueprint": "blueprints/software-application",
+      "facts": [
+        {
+          "attribute": "blueprints/software-application/attributes/name",
+          "value": "Sample Legacy Reporting"
+        },
+        {
+          "attribute": "blueprints/software-application/attributes/catalog_id",
+          "value": "APP-200"
+        },
+        {
+          "attribute": "blueprints/software-application/attributes/ownership_status",
+          "value": "unassigned"
+        },
+        {
+          "attribute": "blueprints/software-application/attributes/license_review",
+          "value": "unknown"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/pricing",
+      "blueprint": "blueprints/software-service",
+      "facts": [
+        {
+          "attribute": "blueprints/software-service/attributes/name",
+          "value": "Sample Pricing Service"
+        },
+        {
+          "attribute": "blueprints/software-service/attributes/catalog_id",
+          "value": "SVC-100"
+        },
+        {
+          "attribute": "blueprints/software-service/attributes/ownership_status",
+          "value": "assigned"
+        },
+        {
+          "attribute": "blueprints/software-service/attributes/license_review",
+          "value": "recorded"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/software-service/attributes/owner",
+          "targets": [
+            "sample-records/payments-team"
+          ]
+        },
+        {
+          "attribute": "blueprints/software-service/attributes/licenses",
+          "targets": [
+            "sample-records/license"
+          ]
+        },
+        {
+          "attribute": "blueprints/software-service/attributes/application",
+          "targets": [
+            "sample-records/checkout"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/identity",
+      "blueprint": "blueprints/software-service",
+      "facts": [
+        {
+          "attribute": "blueprints/software-service/attributes/name",
+          "value": "Sample Identity Service"
+        },
+        {
+          "attribute": "blueprints/software-service/attributes/catalog_id",
+          "value": "SVC-200"
+        },
+        {
+          "attribute": "blueprints/software-service/attributes/ownership_status",
+          "value": "assigned"
+        },
+        {
+          "attribute": "blueprints/software-service/attributes/license_review",
+          "value": "not_applicable"
+        },
+        {
+          "attribute": "blueprints/software-service/attributes/not_applicable_reason",
+          "value": "Fictional internally written service."
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/software-service/attributes/owner",
+          "targets": [
+            "sample-records/platform-team"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/identity-api",
+      "blueprint": "blueprints/api",
+      "facts": [
+        {
+          "attribute": "blueprints/api/attributes/name",
+          "value": "Sample Identity API"
+        },
+        {
+          "attribute": "blueprints/api/attributes/catalog_id",
+          "value": "API-100"
+        },
+        {
+          "attribute": "blueprints/api/attributes/protocol",
+          "value": "rest"
+        },
+        {
+          "attribute": "blueprints/api/attributes/ownership_status",
+          "value": "assigned"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/api/attributes/owner",
+          "targets": [
+            "sample-records/platform-team"
+          ]
+        },
+        {
+          "attribute": "blueprints/api/attributes/provider",
+          "targets": [
+            "sample-records/identity"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/checkout-pricing",
+      "blueprint": "blueprints/dependency",
+      "facts": [
+        {
+          "attribute": "blueprints/dependency/attributes/name",
+          "value": "Sample checkout calls pricing"
+        },
+        {
+          "attribute": "blueprints/dependency/attributes/dependency_type",
+          "value": "calls"
+        },
+        {
+          "attribute": "blueprints/dependency/attributes/environment",
+          "value": "production"
+        },
+        {
+          "attribute": "blueprints/dependency/attributes/evidence_source",
+          "value": "Sample architecture review"
+        },
+        {
+          "attribute": "blueprints/dependency/attributes/evidence",
+          "value": "Fictional review notes."
+        },
+        {
+          "attribute": "blueprints/dependency/attributes/verification",
+          "value": "verified"
+        },
+        {
+          "attribute": "blueprints/dependency/attributes/verified_on",
+          "value": "2026-09-15"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/dependency/attributes/source",
+          "targets": [
+            "sample-records/checkout"
+          ]
+        },
+        {
+          "attribute": "blueprints/dependency/attributes/target",
+          "targets": [
+            "sample-records/pricing"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/pricing-identity",
+      "blueprint": "blueprints/dependency",
+      "facts": [
+        {
+          "attribute": "blueprints/dependency/attributes/name",
+          "value": "Sample pricing requires identity"
+        },
+        {
+          "attribute": "blueprints/dependency/attributes/dependency_type",
+          "value": "requires"
+        },
+        {
+          "attribute": "blueprints/dependency/attributes/environment",
+          "value": "production"
+        },
+        {
+          "attribute": "blueprints/dependency/attributes/verification",
+          "value": "unverified"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/dependency/attributes/source",
+          "targets": [
+            "sample-records/pricing"
+          ]
+        },
+        {
+          "attribute": "blueprints/dependency/attributes/target",
+          "targets": [
+            "sample-records/identity-api"
+          ]
+        }
+      ]
+    }
+  ]
+}

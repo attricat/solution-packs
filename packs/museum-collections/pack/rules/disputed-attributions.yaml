@@ -1,0 +1,19 @@
+format_version: 1
+code: disputed-attributions
+name: An attribution is disputed and needs curatorial review.
+blueprint: blueprints/attribution
+enabled: true
+severity: warning
+
+predicate:
+  type: compare
+  attribute_code: assessment
+  op: ne
+  value: disputed
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

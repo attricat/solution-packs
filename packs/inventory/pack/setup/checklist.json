@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "items": [
+    {
+      "key": "checklist/blueprints",
+      "title": "Check the inventory blueprints",
+      "markdown": "Confirm that Stock items, Goods receipts and Goods issues are published.",
+      "check": "checks/stock_item-published"
+    },
+    {
+      "key": "checklist/units",
+      "title": "Add units, products and materials",
+      "markdown": "Create the units you count in, such as pcs, kg and m, then products and materials with their base unit.",
+      "check": "checks/product-navigation"
+    },
+    {
+      "key": "checklist/conversions",
+      "title": "Add unit conversions",
+      "markdown": "For each product or material received or issued in packs, add a unit conversion such as Box (12 pcs). Receipt and issue lines offer only the conversions of the selected item."
+    },
+    {
+      "key": "checklist/receive",
+      "title": "Receive the opening stock",
+      "markdown": "Record a goods receipt with a line for every item in stock, then post it. Posting creates each item's stock item on its first receipt."
+    },
+    {
+      "key": "checklist/corrections",
+      "title": "Correct with a correction document",
+      "markdown": "Posted receipts and issues cannot be changed or deleted; a draft can be cancelled. To correct a posted goods receipt or issue, post a goods receipt correction (PZk) or goods issue correction (WZk) whose lines change the corrected lines' quantities or prices."
+    }
+  ]
+}

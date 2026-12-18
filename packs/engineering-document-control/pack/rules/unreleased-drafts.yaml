@@ -1,0 +1,28 @@
+format_version: 1
+code: unreleased-drafts
+name: A draft transmittal refers to a revision that is not Released.
+blueprint: blueprints/transmittal
+enabled: true
+severity: warning
+
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: transmittal_state
+      op: ne
+      value: draft
+    - type: linked
+      relationship_code: revision
+      predicate:
+        type: compare
+        attribute_code: revision_state
+        op: eq
+        value: released
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

@@ -1,0 +1,366 @@
+{
+  "format_version": 1,
+  "kind": "lexicon",
+  "languages": [
+    {
+      "language": "en",
+      "entries": [
+        {
+          "key": "Material Code",
+          "text": "Material Code"
+        },
+        {
+          "key": "Name",
+          "text": "Name"
+        },
+        {
+          "key": "Description",
+          "text": "Description"
+        },
+        {
+          "key": "Supplier Code",
+          "text": "Supplier Code"
+        },
+        {
+          "key": "Operational Status",
+          "text": "Operational Status"
+        },
+        {
+          "key": "Active",
+          "context": "status",
+          "text": "Active"
+        },
+        {
+          "key": "Inactive",
+          "context": "status",
+          "text": "Inactive"
+        },
+        {
+          "key": "Substance Code",
+          "text": "Substance Code"
+        },
+        {
+          "key": "Specification Code",
+          "text": "Specification Code"
+        },
+        {
+          "key": "Revision Label",
+          "text": "Revision Label"
+        },
+        {
+          "key": "Composition Mode",
+          "text": "Composition Mode"
+        },
+        {
+          "key": "Composition Basis",
+          "text": "Composition Basis"
+        },
+        {
+          "key": "Reference Quantity",
+          "text": "Reference Quantity"
+        },
+        {
+          "key": "Reference Unit",
+          "text": "Reference Unit"
+        },
+        {
+          "key": "Source Reference",
+          "text": "Source Reference"
+        },
+        {
+          "key": "Provenance",
+          "text": "Provenance"
+        },
+        {
+          "key": "Review Date",
+          "text": "Review Date"
+        },
+        {
+          "key": "Reviewer Reference",
+          "text": "Reviewer Reference"
+        },
+        {
+          "key": "Review State",
+          "text": "Review State"
+        },
+        {
+          "key": "Draft",
+          "context": "status",
+          "text": "Draft"
+        },
+        {
+          "key": "Reviewed",
+          "context": "status",
+          "text": "Reviewed"
+        },
+        {
+          "key": "Superseded",
+          "context": "status",
+          "text": "Superseded"
+        },
+        {
+          "key": "Composition lines",
+          "text": "Composition lines"
+        },
+        {
+          "key": "Environmental declarations",
+          "text": "Environmental declarations"
+        },
+        {
+          "key": "Material assessments",
+          "text": "Material assessments"
+        },
+        {
+          "key": "Specification",
+          "text": "Specification"
+        },
+        {
+          "key": "Amount",
+          "text": "Amount"
+        },
+        {
+          "key": "Amount Mode",
+          "text": "Amount Mode"
+        },
+        {
+          "key": "Unit",
+          "text": "Unit"
+        },
+        {
+          "key": "Measurement Basis",
+          "text": "Measurement Basis"
+        },
+        {
+          "key": "Declaration",
+          "text": "Declaration"
+        },
+        {
+          "key": "Declaration Code",
+          "text": "Declaration Code"
+        },
+        {
+          "key": "Version Label",
+          "text": "Version Label"
+        },
+        {
+          "key": "Issuer",
+          "text": "Issuer"
+        },
+        {
+          "key": "Methodology",
+          "text": "Methodology"
+        },
+        {
+          "key": "Methodology Version",
+          "text": "Methodology Version"
+        },
+        {
+          "key": "System Boundary",
+          "text": "System Boundary"
+        },
+        {
+          "key": "Boundary Description",
+          "text": "Boundary Description"
+        },
+        {
+          "key": "Geography",
+          "text": "Geography"
+        },
+        {
+          "key": "Period From",
+          "text": "Period From"
+        },
+        {
+          "key": "Period Until",
+          "text": "Period Until"
+        },
+        {
+          "key": "Declared Quantity",
+          "text": "Declared Quantity"
+        },
+        {
+          "key": "Declared Unit",
+          "text": "Declared Unit"
+        },
+        {
+          "key": "Valid From",
+          "text": "Valid From"
+        },
+        {
+          "key": "Valid Until",
+          "text": "Valid Until"
+        },
+        {
+          "key": "Source Url",
+          "text": "Source Url"
+        },
+        {
+          "key": "Source files",
+          "text": "Source files"
+        },
+        {
+          "key": "Assumptions",
+          "text": "Assumptions"
+        },
+        {
+          "key": "Uncertainty",
+          "text": "Uncertainty"
+        },
+        {
+          "key": "Assessment Code",
+          "text": "Assessment Code"
+        },
+        {
+          "key": "Selected declarations",
+          "text": "Selected declarations"
+        },
+        {
+          "key": "Intended Use Reference",
+          "text": "Intended Use Reference"
+        },
+        {
+          "key": "Assessment Date",
+          "text": "Assessment Date"
+        },
+        {
+          "key": "Recorded Total",
+          "text": "Recorded Total"
+        },
+        {
+          "key": "Composition Finding",
+          "text": "Composition Finding"
+        },
+        {
+          "key": "Composition Review Note",
+          "text": "Composition Review Note"
+        },
+        {
+          "key": "Evidence Finding",
+          "text": "Evidence Finding"
+        },
+        {
+          "key": "Comparison Finding",
+          "text": "Comparison Finding"
+        },
+        {
+          "key": "Comparison Methodology",
+          "text": "Comparison Methodology"
+        },
+        {
+          "key": "Comparison Methodology Version",
+          "text": "Comparison Methodology Version"
+        },
+        {
+          "key": "Comparison System Boundary",
+          "text": "Comparison System Boundary"
+        },
+        {
+          "key": "Comparison Geography",
+          "text": "Comparison Geography"
+        },
+        {
+          "key": "Comparison Period From",
+          "text": "Comparison Period From"
+        },
+        {
+          "key": "Comparison Period Until",
+          "text": "Comparison Period Until"
+        },
+        {
+          "key": "Comparison Declared Quantity",
+          "text": "Comparison Declared Quantity"
+        },
+        {
+          "key": "Comparison Declared Unit",
+          "text": "Comparison Declared Unit"
+        },
+        {
+          "key": "Comparison Review Note",
+          "text": "Comparison Review Note"
+        },
+        {
+          "key": "Rationale",
+          "text": "Rationale"
+        },
+        {
+          "key": "Limitations",
+          "text": "Limitations"
+        },
+        {
+          "key": "Review required",
+          "text": "Review required"
+        },
+        {
+          "key": "Material",
+          "plural_category": "one",
+          "text": "Material"
+        },
+        {
+          "key": "Material",
+          "plural_category": "other",
+          "text": "Materials"
+        },
+        {
+          "key": "Supplier",
+          "plural_category": "one",
+          "text": "Supplier"
+        },
+        {
+          "key": "Supplier",
+          "plural_category": "other",
+          "text": "Suppliers"
+        },
+        {
+          "key": "Substance",
+          "plural_category": "one",
+          "text": "Substance"
+        },
+        {
+          "key": "Substance",
+          "plural_category": "other",
+          "text": "Substances"
+        },
+        {
+          "key": "Material Specification",
+          "plural_category": "one",
+          "text": "Material Specification"
+        },
+        {
+          "key": "Material Specification",
+          "plural_category": "other",
+          "text": "Material Specifications"
+        },
+        {
+          "key": "Composition",
+          "plural_category": "one",
+          "text": "Composition"
+        },
+        {
+          "key": "Composition",
+          "plural_category": "other",
+          "text": "Compositions"
+        },
+        {
+          "key": "Environmental Declaration",
+          "plural_category": "one",
+          "text": "Environmental Declaration"
+        },
+        {
+          "key": "Environmental Declaration",
+          "plural_category": "other",
+          "text": "Environmental Declarations"
+        },
+        {
+          "key": "Material Assessment",
+          "plural_category": "one",
+          "text": "Material Assessment"
+        },
+        {
+          "key": "Material Assessment",
+          "plural_category": "other",
+          "text": "Material Assessments"
+        }
+      ]
+    }
+  ]
+}

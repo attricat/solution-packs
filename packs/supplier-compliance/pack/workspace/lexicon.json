@@ -1,0 +1,440 @@
+{
+  "format_version": 1,
+  "kind": "lexicon",
+  "languages": [
+    {
+      "language": "en",
+      "entries": [
+        {
+          "key": "Product Code",
+          "text": "Product Code"
+        },
+        {
+          "key": "Name",
+          "text": "Name"
+        },
+        {
+          "key": "Description",
+          "text": "Description"
+        },
+        {
+          "key": "Revision Code",
+          "text": "Revision Code"
+        },
+        {
+          "key": "Revision State",
+          "text": "Revision State"
+        },
+        {
+          "key": "Draft",
+          "context": "status",
+          "text": "Draft"
+        },
+        {
+          "key": "Review",
+          "context": "status",
+          "text": "Review"
+        },
+        {
+          "key": "Released",
+          "context": "status",
+          "text": "Released"
+        },
+        {
+          "key": "Superseded",
+          "context": "status",
+          "text": "Superseded"
+        },
+        {
+          "key": "Target Cost",
+          "text": "Target Cost"
+        },
+        {
+          "key": "Assessed Cost",
+          "text": "Assessed Cost"
+        },
+        {
+          "key": "Currency",
+          "text": "Currency"
+        },
+        {
+          "key": "Change Summary",
+          "text": "Change Summary"
+        },
+        {
+          "key": "Reviewer",
+          "text": "Reviewer"
+        },
+        {
+          "key": "Bills of materials",
+          "text": "Bills of materials"
+        },
+        {
+          "key": "Material Code",
+          "text": "Material Code"
+        },
+        {
+          "key": "Supplier Code",
+          "text": "Supplier Code"
+        },
+        {
+          "key": "Operational Status",
+          "text": "Operational Status"
+        },
+        {
+          "key": "Active",
+          "context": "status",
+          "text": "Active"
+        },
+        {
+          "key": "Inactive",
+          "context": "status",
+          "text": "Inactive"
+        },
+        {
+          "key": "Bom Code",
+          "text": "Bom Code"
+        },
+        {
+          "key": "Bom State",
+          "text": "Bom State"
+        },
+        {
+          "key": "BOM lines",
+          "text": "BOM lines"
+        },
+        {
+          "key": "Bom",
+          "text": "Bom"
+        },
+        {
+          "key": "Line Number",
+          "text": "Line Number"
+        },
+        {
+          "key": "Quantity",
+          "text": "Quantity"
+        },
+        {
+          "key": "Unit",
+          "text": "Unit"
+        },
+        {
+          "key": "Waste Percentage",
+          "text": "Waste Percentage"
+        },
+        {
+          "key": "Unit Cost",
+          "text": "Unit Cost"
+        },
+        {
+          "key": "Material Code Snapshot",
+          "text": "Material Code Snapshot"
+        },
+        {
+          "key": "Material Name Snapshot",
+          "text": "Material Name Snapshot"
+        },
+        {
+          "key": "Supplier Code Snapshot",
+          "text": "Supplier Code Snapshot"
+        },
+        {
+          "key": "Supplier Name Snapshot",
+          "text": "Supplier Name Snapshot"
+        },
+        {
+          "key": "Line State",
+          "text": "Line State"
+        },
+        {
+          "key": "Manufacturer Code",
+          "text": "Manufacturer Code"
+        },
+        {
+          "key": "Part Number",
+          "text": "Part Number"
+        },
+        {
+          "key": "Lifecycle",
+          "text": "Lifecycle"
+        },
+        {
+          "key": "Discontinued",
+          "context": "status",
+          "text": "Discontinued"
+        },
+        {
+          "key": "Facility Code",
+          "text": "Facility Code"
+        },
+        {
+          "key": "Location Description",
+          "text": "Location Description"
+        },
+        {
+          "key": "Facility certificates",
+          "text": "Facility certificates"
+        },
+        {
+          "key": "Evidence Code",
+          "text": "Evidence Code"
+        },
+        {
+          "key": "Issuer",
+          "text": "Issuer"
+        },
+        {
+          "key": "Evidence Type",
+          "text": "Evidence Type"
+        },
+        {
+          "key": "Scope Kind",
+          "text": "Scope Kind"
+        },
+        {
+          "key": "Subject",
+          "text": "Subject"
+        },
+        {
+          "key": "Valid From",
+          "text": "Valid From"
+        },
+        {
+          "key": "Valid Until",
+          "text": "Valid Until"
+        },
+        {
+          "key": "Supporting files",
+          "text": "Supporting files"
+        },
+        {
+          "key": "Record State",
+          "text": "Record State"
+        },
+        {
+          "key": "Withdrawn",
+          "context": "status",
+          "text": "Withdrawn"
+        },
+        {
+          "key": "Statement",
+          "text": "Statement"
+        },
+        {
+          "key": "Requirement Code",
+          "text": "Requirement Code"
+        },
+        {
+          "key": "Revision Label",
+          "text": "Revision Label"
+        },
+        {
+          "key": "Expected Evidence Kind",
+          "text": "Expected Evidence Kind"
+        },
+        {
+          "key": "Requirement State",
+          "text": "Requirement State"
+        },
+        {
+          "key": "Retired",
+          "context": "status",
+          "text": "Retired"
+        },
+        {
+          "key": "Requirement assessments",
+          "text": "Requirement assessments"
+        },
+        {
+          "key": "Assessment Code",
+          "text": "Assessment Code"
+        },
+        {
+          "key": "Requirement",
+          "text": "Requirement"
+        },
+        {
+          "key": "Scope Description",
+          "text": "Scope Description"
+        },
+        {
+          "key": "Certificates",
+          "text": "Certificates"
+        },
+        {
+          "key": "Declarations",
+          "text": "Declarations"
+        },
+        {
+          "key": "Evidence Kind",
+          "text": "Evidence Kind"
+        },
+        {
+          "key": "Evidence Finding",
+          "text": "Evidence Finding"
+        },
+        {
+          "key": "Outcome",
+          "text": "Outcome"
+        },
+        {
+          "key": "Assessment Date",
+          "text": "Assessment Date"
+        },
+        {
+          "key": "Rationale",
+          "text": "Rationale"
+        },
+        {
+          "key": "Review required",
+          "text": "Review required"
+        },
+        {
+          "key": "Review State",
+          "text": "Review State"
+        },
+        {
+          "key": "In Review",
+          "context": "status",
+          "text": "In Review"
+        },
+        {
+          "key": "Finalized",
+          "context": "status",
+          "text": "Finalized"
+        },
+        {
+          "key": "Product",
+          "plural_category": "one",
+          "text": "Product"
+        },
+        {
+          "key": "Product",
+          "plural_category": "other",
+          "text": "Products"
+        },
+        {
+          "key": "Product Revision",
+          "plural_category": "one",
+          "text": "Product Revision"
+        },
+        {
+          "key": "Product Revision",
+          "plural_category": "other",
+          "text": "Product Revisions"
+        },
+        {
+          "key": "Material",
+          "plural_category": "one",
+          "text": "Material"
+        },
+        {
+          "key": "Material",
+          "plural_category": "other",
+          "text": "Materials"
+        },
+        {
+          "key": "Supplier",
+          "plural_category": "one",
+          "text": "Supplier"
+        },
+        {
+          "key": "Supplier",
+          "plural_category": "other",
+          "text": "Suppliers"
+        },
+        {
+          "key": "BOM",
+          "plural_category": "one",
+          "text": "BOM"
+        },
+        {
+          "key": "BOM",
+          "plural_category": "other",
+          "text": "BOMs"
+        },
+        {
+          "key": "BOM Item",
+          "plural_category": "one",
+          "text": "BOM Item"
+        },
+        {
+          "key": "BOM Item",
+          "plural_category": "other",
+          "text": "BOM Items"
+        },
+        {
+          "key": "Manufacturer",
+          "plural_category": "one",
+          "text": "Manufacturer"
+        },
+        {
+          "key": "Manufacturer",
+          "plural_category": "other",
+          "text": "Manufacturers"
+        },
+        {
+          "key": "Part",
+          "plural_category": "one",
+          "text": "Part"
+        },
+        {
+          "key": "Part",
+          "plural_category": "other",
+          "text": "Parts"
+        },
+        {
+          "key": "Facility",
+          "plural_category": "one",
+          "text": "Facility"
+        },
+        {
+          "key": "Facility",
+          "plural_category": "other",
+          "text": "Facilities"
+        },
+        {
+          "key": "Certificate",
+          "plural_category": "one",
+          "text": "Certificate"
+        },
+        {
+          "key": "Certificate",
+          "plural_category": "other",
+          "text": "Certificates"
+        },
+        {
+          "key": "Declaration",
+          "plural_category": "one",
+          "text": "Declaration"
+        },
+        {
+          "key": "Declaration",
+          "plural_category": "other",
+          "text": "Declarations"
+        },
+        {
+          "key": "Compliance Requirement",
+          "plural_category": "one",
+          "text": "Compliance Requirement"
+        },
+        {
+          "key": "Compliance Requirement",
+          "plural_category": "other",
+          "text": "Compliance Requirements"
+        },
+        {
+          "key": "Compliance Assessment",
+          "plural_category": "one",
+          "text": "Compliance Assessment"
+        },
+        {
+          "key": "Compliance Assessment",
+          "plural_category": "other",
+          "text": "Compliance Assessments"
+        }
+      ]
+    }
+  ]
+}

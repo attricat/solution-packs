@@ -1,0 +1,98 @@
+format_version: 1
+code: internal_receipt_line
+name: "{{Internal receipt line}}"
+description: "{{One item of an internal receipt. Posting the receipt adds its quantity to stock, creating the item's stock item on its first receipt.}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["document", "item", "quantity"],
+    "x-attricat-checks": [
+      {
+        "code": "conversion-of-item",
+        "message": "{{The unit conversion must belong to the selected item}}",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "conversion",
+          "predicate": {"type": "compare", "attribute_code": "item", "op": "eq", "subject_attribute_code": "item"}
+        }
+      }
+    ]
+  }
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [document.number, quantity]
+  # Lists Recalculate valuation; no children keeps the default layout.
+  detail:
+    type: stack
+    extensions: [attricat-stock-valuation/recalculate-valuation]
+  table:
+    type: table
+    columns:
+      - {field: document.number}
+      - {field: document.status}
+      - {field: document.document_date}
+      - {field: item}
+      - {field: quantity, suffix: [conversion.unit.code, item.base_unit.code]}
+      - {field: conversion}
+      - {field: unit_price_net}
+      - {field: base_quantity, suffix: [item.base_unit.code]}
+      - {field: unit_cost}
+      - {field: value}
+
+includes:
+  - alias: line
+    key: blueprints/stock_line
+
+attributes:
+  - code: document
+    name: "{{Document}}"
+    value_type: relationship
+    target_blueprint: blueprints/internal_receipt
+    cardinality: one
+    context_editable: default
+
+  - code: item
+    from: line.item
+
+  - code: quantity
+    from: line.quantity
+
+  - code: conversion
+    from: line.conversion
+
+  - code: base_quantity
+    from: line.base_quantity
+
+  - code: stock_item
+    from: line.stock_item
+
+  - code: unit_cost
+    from: line.unit_cost
+
+  - code: value
+    from: line.value
+
+  - code: unit_price_net
+    name: "{{Unit price (net)}}"
+    description: "{{Net cost per unit of the quantity, such as the item's purchase price. Without it the line is valued at zero. It can be entered after the receipt is posted.}}"
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "minimum": 0}'
+
+movements:
+  - code: stock
+    direction: in
+    quantity: quantity
+    factor: {relationship: conversion, attribute: factor}
+    result: base_quantity
+    target:
+      relationship: stock_item
+      blueprint: blueprints/stock_item
+      balance: quantity
+      key: item
+      values: {item: item}
+      create_missing: true
+    apply_on: [{relationship: document, attribute: status, to: posted}]

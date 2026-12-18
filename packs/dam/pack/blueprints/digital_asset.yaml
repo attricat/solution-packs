@@ -1,0 +1,243 @@
+format_version: 1
+code: digital_asset
+name: "{{Digital asset}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["title", "media_kind", "approval_state", "dam_review_required"],
+    "properties": {}
+  }
+
+attributes:
+  - code: title
+    name: "{{Title}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: description
+    name: "{{Description}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: keywords
+    name: "{{Keywords}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: media_kind
+    name: "{{Media Kind}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["image", "video", "audio", "document", "other"]}'
+
+  - code: original_file
+    name: "{{Original file}}"
+    value_type: file
+    context_editable: default
+    cardinality: one
+    max_bytes: 67108864
+
+  - code: collections
+    name: "{{Collections|dam}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: many
+    target_blueprint: blueprints/collection
+
+  - code: dam_licenses
+    name: "{{Licenses}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: many
+    target_blueprint: blueprints/license
+
+  - code: review_notes
+    name: "{{Review Notes}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: review_date
+    name: "{{Review Date}}"
+    value_type: date
+    context_editable: default
+
+  - code: dam_review_required
+    name: "{{Review required}}"
+    value_type: boolean
+    context_editable: default
+    default_value: false
+
+  - code: approval_state
+    name: "{{Approval State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["draft", "pending_review", "approved", "rejected", "retired"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "draft", "label": "{{Draft|status}}", "tone": "default"},
+            {"code": "pending_review", "label": "{{Pending Review|status}}", "tone": "warning"},
+            {
+              "code": "approved",
+              "label": "{{Approved|status}}",
+              "tone": "success",
+              "approval": {"covers": "all", "void_to": "pending_review"},
+              "lock": [
+                "title", "description", "keywords", "media_kind", "original_file", "collections",
+                "dam_licenses", "review_notes", "review_date"
+              ]
+            },
+            {"code": "rejected", "label": "{{Rejected|status}}", "tone": "error"},
+            {"code": "retired", "label": "{{Retired|status}}", "tone": "default", "lock": "all"}
+          ],
+          "transitions": [
+            {"from": null, "to": "draft"},
+            {"from": "draft", "to": "pending_review", "code": "submit"},
+            {
+              "from": "pending_review",
+              "to": "approved",
+              "code": "approve",
+              "permission": "records.publish",
+              "separate_from": ["submit"],
+              "conditions": [
+                {
+                  "code": "required-original_file",
+                  "predicate": {"type": "required", "attribute_code": "original_file"}
+                },
+                {
+                  "code": "required-description",
+                  "predicate": {"type": "required", "attribute_code": "description"}
+                },
+                {
+                  "code": "required-keywords",
+                  "predicate": {"type": "required", "attribute_code": "keywords"}
+                },
+                {
+                  "code": "required-dam_licenses",
+                  "predicate": {"type": "required", "attribute_code": "dam_licenses"}
+                },
+                {
+                  "code": "required-review_notes",
+                  "predicate": {"type": "required", "attribute_code": "review_notes"}
+                },
+                {
+                  "code": "required-review_date",
+                  "predicate": {"type": "required", "attribute_code": "review_date"}
+                },
+                {
+                  "code": "acknowledged-review",
+                  "predicate": {
+                    "type": "compare",
+                    "attribute_code": "dam_review_required",
+                    "op": "eq",
+                    "value": false
+                  }
+                },
+                {
+                  "code": "review-not-in-future",
+                  "predicate": {
+                    "type": "relative_date",
+                    "attribute_code": "review_date",
+                    "op": "lte",
+                    "offset_days": 0
+                  }
+                },
+                {
+                  "code": "reviewed-licenses",
+                  "predicate": {
+                    "type": "linked",
+                    "relationship_code": "dam_licenses",
+                    "predicate": {
+                      "type": "all_of",
+                      "predicates": [
+                        {
+                          "type": "compare",
+                          "attribute_code": "license_state",
+                          "op": "eq",
+                          "value": "reviewed"
+                        },
+                        {"type": "required", "attribute_code": "evidence_files"}
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "from": "pending_review",
+              "to": "rejected",
+              "code": "reject",
+              "permission": "records.publish"
+            },
+            {"from": "pending_review", "to": "draft"},
+            {"from": "rejected", "to": "draft"},
+            {
+              "from": "approved",
+              "to": "pending_review",
+              "code": "reopen",
+              "permission": "records.publish"
+            },
+            {"from": "approved", "to": "retired", "code": "retire", "permission": "records.publish"},
+            {"from": "retired", "to": "draft", "code": "restore", "permission": "records.publish"}
+          ]
+        }
+      }
+    default_value: draft
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [title]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: title
+      - type: field
+        field: description
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: keywords
+      - type: field
+        field: media_kind
+      - type: field
+        field: original_file
+      - type: relationship_list
+        field: collections
+      - type: relationship_list
+        field: dam_licenses
+      - type: field
+        field: review_notes
+      - type: field
+        field: review_date
+      - type: field
+        field: dam_review_required
+      - type: field
+        field: approval_state
+      - type: incoming_relationship_list
+        label: "{{Renditions}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/rendition
+            field: source_asset
+  table:
+    type: table
+    columns:
+      - field: title
+      - field: description
+      - field: keywords
+      - field: media_kind
+      - field: review_notes
+      - field: review_date
+      - field: dam_review_required
+      - field: approval_state

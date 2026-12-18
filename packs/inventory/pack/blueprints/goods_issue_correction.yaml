@@ -1,0 +1,96 @@
+format_version: 1
+code: goods_issue_correction
+name: "{{Goods issue correction}}"
+description: "{{Corrects a posted goods issue (WZk): its lines change the issued quantities. Posting it changes the stock levels of all its lines at once; none can go below zero.}}"
+kind: record
+record_schema: |-
+  {"type": "object", "required": ["corrected_document"]}
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [number]
+  detail:
+    type: stack
+    extensions: [attricat-stock-valuation/recalculate-valuation]
+    children:
+      - type: field
+        field: number
+      - type: field
+        field: status
+      - type: relationship_list
+        field: corrected_document
+      - type: field
+        field: document_date
+      - type: field
+        field: reason
+      - type: field
+        field: note
+      - {type: field, field: lines}
+  table:
+    type: table
+    columns:
+      - {field: number}
+      - {field: status}
+      - {field: corrected_document.number}
+      - {field: document_date}
+      - {field: reason}
+
+unique_keys:
+  - code: number
+    attributes: [number]
+
+attributes:
+  - code: number
+    name: "{{Document number}}"
+    value_type: string
+    generated:
+      format: 'WZk/{yyyy}/{n:05}'
+      reset: yearly
+      time_zone: Europe/Warsaw
+
+  - code: status
+    name: "{{Status}}"
+    description: "{{Post the correction to apply its lines' quantity changes. Until then its lines can change; once posted, they cannot.}}"
+    value_type: string
+    context_editable: default
+    default_value: draft
+    value_schema: |-
+      {"type": "string", "enum": ["draft", "posted", "cancelled"],
+       "x-attricat-status": {"version": 1,
+        "options": [
+          {"code": "draft", "label": "{{Draft}}"},
+          {"code": "posted", "label": "{{Posted}}", "tone": "success", "lock": ["number", "corrected_document", "document_date", "reason", "note"]},
+          {"code": "cancelled", "label": "{{Cancelled}}", "lock": ["number", "corrected_document", "document_date", "reason", "note"]}
+        ],
+        "transitions": [
+          {"from": null, "to": "draft"},
+          {"from": "draft", "to": "posted", "code": "post"},
+          {"from": "draft", "to": "cancelled", "code": "cancel"}
+        ]}}
+
+  - code: corrected_document
+    name: "{{Corrected document}}"
+    value_type: relationship
+    target_blueprint: blueprints/goods_issue
+    cardinality: one
+    context_editable: default
+
+  - code: document_date
+    name: "{{Document date}}"
+    value_type: date
+    context_editable: default
+
+  - code: reason
+    name: "{{Reason}}"
+    description: "{{Why the document is corrected, such as goods returned by the customer or a counting mistake.}}"
+    value_type: string
+
+  - code: note
+    name: "{{Note}}"
+    value_type: string
+  - code: lines
+    name: "{{Lines}}"
+    value_type: owned_records
+    blueprint: blueprints/goods_issue_correction_line
+    back_link: document

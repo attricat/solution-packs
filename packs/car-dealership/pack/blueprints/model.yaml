@@ -1,0 +1,212 @@
+format_version: 1
+code: model
+name: "{{Model}}"
+description: "{{Model line of a brand, such as Škoda Octavia, with its body styles, powertrains and dimensions.}}"
+kind: record
+record_schema: |-
+  {"type":"object","required":["name","brand","segment","body_types","fuel_types"],
+    "x-attricat-checks":[
+      {"code":"launch-after-brand","message":"A model cannot launch before its brand was founded",
+       "predicate":{"type":"linked","relationship_code":"brand",
+         "predicate":{"type":"compare","attribute_code":"founded_year","op":"lte","subject_attribute_code":"launch_year"}}}
+    ]}
+
+includes:
+  - alias: dimensions
+    key: blueprints/dimensions
+
+  - alias: seo
+    key: blueprints/seo
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 80}'
+
+  - code: brand
+    name: "{{Brand}}"
+    value_type: relationship
+    target_blueprint: blueprints/brand
+    cardinality: one
+    context_editable: default
+
+  - code: generation
+    name: "{{Generation}}"
+    description: "{{Manufacturer generation or platform code, such as Mk8 or G20.}}"
+    value_type: string
+    context_editable: default
+
+  - code: launch_year
+    name: "{{Launch year}}"
+    value_type: integer
+    context_editable: default
+    value_schema: '{"type": "integer", "minimum": 1950, "maximum": 2100}'
+
+  - code: segment
+    name: "{{Segment}}"
+    description: "{{European car segment.}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {"type":"string","enum":["A","B","C","D","E","F","J","M"],
+        "x-attricat-enum-labels":{"A":"{{A – city car}}","B":"{{B – small car}}","C":"{{C – compact}}","D":"{{D – large family car}}","E":"{{E – executive}}","F":"{{F – luxury}}","J":"{{J – SUV}}","M":"{{M – MPV}}"}}
+
+  - code: body_types
+    name: "{{Body styles}}"
+    description: "{{Body styles the model is offered in.}}"
+    value_type: relationship
+    target_blueprint: blueprints/body_type
+    context_editable: default
+
+  - code: fuel_types
+    name: "{{Fuel types}}"
+    description: "{{Powertrain fuel types the model is offered with.}}"
+    value_type: relationship
+    target_blueprint: blueprints/fuel_type
+    context_editable: default
+
+  - code: base_price
+    name: "{{Price from}}"
+    description: "{{Entry list price of the model in the market's currency.}}"
+    value_type: number
+    value_schema: '{"type": "number", "minimum": 0}'
+
+  - code: discontinued
+    name: "{{Discontinued}}"
+    description: "{{The model is no longer ordered from the manufacturer.}}"
+    value_type: boolean
+    context_editable: default
+    default_value: false
+
+  - code: description
+    name: "{{Model description}}"
+    value_type: string
+
+  - code: brochure
+    name: "{{Brochure}}"
+    value_type: file
+    allowed_mime_groups: [application]
+    allowed_extensions: [pdf]
+    max_bytes: 5242880
+
+  - code: length_mm
+    from: dimensions.length_mm
+
+  - code: width_mm
+    from: dimensions.width_mm
+
+  - code: height_mm
+    from: dimensions.height_mm
+
+  - code: wheelbase_mm
+    from: dimensions.wheelbase_mm
+
+  - code: boot_capacity_l
+    from: dimensions.boot_capacity_l
+
+  - code: kerb_weight_kg
+    from: dimensions.kerb_weight_kg
+
+  - code: meta_title
+    from: seo.meta_title
+
+  - code: meta_description
+    from: seo.meta_description
+
+unique_keys:
+  - code: brand-name
+    attributes: [brand, name]
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name, generation]
+    separator: " "
+  explorer:
+    type: explorer
+    browse_by: brand
+  detail:
+    type: stack
+    children:
+      - type: stack
+        component:
+          id: attricat.record_heading
+          version: 1
+        children:
+          - type: field
+            field: name
+          - type: field
+            field: generation
+      - type: tabs
+        tabs:
+          - label: "{{Overview}}"
+            children:
+              - type: grid
+                children:
+                  - type: field
+                    field: segment
+                  - type: field
+                    field: launch_year
+                  - type: field
+                    field: base_price
+                  - type: field
+                    field: discontinued
+              - type: relationship_list
+                field: brand
+              - type: relationship_list
+                field: body_types
+              - type: relationship_list
+                field: fuel_types
+              - type: incoming_relationship_list
+                label: "{{Vehicles of this model}}"
+                page_size: 10
+                relationships:
+                  - source_blueprint: blueprints/vehicle
+                    field: model
+                component:
+                  id: attricat.incoming_relationship_list_display
+                  version: 1
+          - label: "{{Dimensions}}"
+            children:
+              - type: grid
+                children:
+                  - type: field
+                    field: length_mm
+                  - type: field
+                    field: width_mm
+                  - type: field
+                    field: height_mm
+                  - type: field
+                    field: wheelbase_mm
+                  - type: field
+                    field: boot_capacity_l
+                  - type: field
+                    field: kerb_weight_kg
+          - label: "{{Marketing}}"
+            children:
+              - type: field
+                field: description
+                component:
+                  id: attricat.markdown_display
+                  version: 1
+              - type: field
+                field: brochure
+              - type: field
+                field: meta_title
+              - type: field
+                field: meta_description
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: brand.name
+        label: "{{Brand}}"
+      - field: brand.group.name
+        label: "{{Automotive group}}"
+      - field: generation
+      - field: segment
+      - field: launch_year
+      - field: base_price
+      - field: discontinued

@@ -1,0 +1,134 @@
+format_version: 1
+code: variant
+name: "{{Variant}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["sku", "name", "product", "attribute_profile"],
+    "properties": {"product": {"type": "array", "minItems": 1}},
+    "x-attricat-checks": [
+      {
+        "code": "parent-profile",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "product",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "attribute_profile",
+            "op": "eq",
+            "subject_attribute_code": "attribute_profile"
+          }
+        }
+      }
+    ],
+    "allOf": [
+      {
+        "if": {"properties": {"attribute_profile": {"const": "apparel"}}},
+        "then": {"not": {"required": ["capacity_ml"]}}
+      },
+      {
+        "if": {"properties": {"attribute_profile": {"const": "drinkware"}}},
+        "then": {"not": {"required": ["size"]}}
+      }
+    ]
+  }
+
+attributes:
+  - code: sku
+    name: "{{Sku}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"}'
+
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: product
+    name: "{{Product Information}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/product_information
+
+  - code: attribute_profile
+    name: "{{Attribute Profile}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["apparel", "drinkware"]}'
+
+  - code: color_name
+    name: "{{Color Name}}"
+    value_type: string
+    context_editable: all
+    value_schema: |-
+      {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000,
+        "pattern": "\\S",
+        "not": {"const": "__pim_missing__"}
+      }
+    context_fallback: none
+
+  - code: color_hex
+    name: "{{Color Hex}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}'
+
+  - code: size
+    name: "{{Size}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["XS", "S", "M", "L", "XL", "XXL"]}'
+
+  - code: capacity_ml
+    name: "{{Capacity in millilitres}}"
+    value_type: integer
+    context_editable: default
+    value_schema: '{"type": "integer", "minimum": 1, "maximum": 100000}'
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: sku
+      - type: field
+        field: name
+      - type: relationship_list
+        field: product
+      - type: field
+        field: attribute_profile
+      - type: field
+        field: color_name
+      - type: field
+        field: color_hex
+        component:
+          id: attricat.color_display
+          version: 1
+      - type: field
+        field: size
+      - type: field
+        field: capacity_ml
+  table:
+    type: table
+    columns:
+      - field: sku
+      - field: name
+      - field: product.name
+      - field: attribute_profile
+      - field: color_name
+      - field: size
+      - field: capacity_ml
+
+unique_keys:
+  - code: sku
+    attributes: [sku]

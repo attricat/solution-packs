@@ -1,0 +1,23 @@
+format_version: 1
+code: category
+name: Category
+kind: record
+record_schema: |
+  {"type":"object","required":["name"],"properties":{"name":{"type":"string","minLength":1}}}
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  table:
+    type: table
+    columns:
+      - field: name
+        label: Category
+
+attributes:
+  - code: name
+    value_type: string
+
+  - code: description
+    value_type: string

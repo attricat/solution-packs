@@ -1,0 +1,31 @@
+{
+  "source_repository": "https://github.com/attricat/solution-packs",
+  "source_path": "packs/plm",
+  "prerequisite": "attricat.plm",
+  "blueprints": [
+    {
+      "key": "blueprints/product",
+      "sha256": "799e2e4d2619696e60815875f8fa802dd08f00c65ca9b692448ba639d522abac"
+    },
+    {
+      "key": "blueprints/product_revision",
+      "sha256": "5b33febbe305f156c2e1e731fb82e27a5d6a1e595b140392376ba1d5cf5a876b"
+    },
+    {
+      "key": "blueprints/bom",
+      "sha256": "d4755cd4bce3c76bb66f250e669e2201f1723a7adb1e5ec7f6be0a3a070ba389"
+    },
+    {
+      "key": "blueprints/bom_item",
+      "sha256": "05bfae4850237fb0a6e5dd2938d7cb52ac23f82f46d08d778d2f3b745690e5d3"
+    },
+    {
+      "key": "blueprints/material",
+      "sha256": "575adfe06e0776337bf8863e7fcacc58f810d1a9afeafd3fd258acc90315880e"
+    },
+    {
+      "key": "blueprints/supplier",
+      "sha256": "276d156204eb1e8360d7e8e748a57678b588dff30f299be9379ff8406af9f1a5"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "manifest_version": 1,
+  "id": "attricat.cutting-demo",
+  "name": "Warsztat cięcia (demo)",
+  "version": "0.3.0",
+  "description": "Fikcyjny warsztat tnący kształtowniki na pile i blachy na gilotynie, laserze i plazmie: zamówienia klientów, magazyn z przyjęciami i pozostałościami, maszyny i zlecenia produkcyjne do rozwijania i testowania planera cięcia.",
+  "attricat": {
+    "host_api": ">=1.0.0, <2.0.0"
+  },
+  "resources": {
+    "blueprints": [
+      {
+        "key": "blueprints/material_grade",
+        "path": "blueprints/material_grade.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/machine",
+        "path": "blueprints/machine.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/profile",
+        "path": "blueprints/profile.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/sheet",
+        "path": "blueprints/sheet.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/remnant",
+        "path": "blueprints/remnant.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/product",
+        "path": "blueprints/product.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/cut_element",
+        "path": "blueprints/cut_element.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/scrap",
+        "path": "blueprints/scrap.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/customer",
+        "path": "blueprints/customer.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/customer_order",
+        "path": "blueprints/customer_order.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/customer_order_line",
+        "path": "blueprints/customer_order_line.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/stock_item",
+        "path": "blueprints/stock_item.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/stock_receipt",
+        "path": "blueprints/stock_receipt.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/production_order",
+        "path": "blueprints/production_order.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/production_material",
+        "path": "blueprints/production_material.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/production_output",
+        "path": "blueprints/production_output.yaml",
+        "required": true
+      }
+    ],
+    "workspace_settings": [
+      {
+        "key": "workspace/explore-navigation",
+        "path": "workspace/explore-navigation.json",
+        "required": true
+      }
+    ],
+    "sample_data": {
+      "key": "sample-data/default",
+      "path": "sample-data/sample-data.json"
+    }
+  },
+  "documentation": {
+    "readme": {
+      "path": "README.md"
+    },
+    "release_notes": {
+      "path": "RELEASE_NOTES.md"
+    },
+    "setup_checklist": {
+      "path": "setup/checklist.json"
+    }
+  },
+  "checks": {
+    "path": "checks/checks.json"
+  }
+}

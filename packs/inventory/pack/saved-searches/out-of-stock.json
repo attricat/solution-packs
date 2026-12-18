@@ -1,0 +1,16 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Out of stock",
+  "description": "Products whose stock level is zero",
+  "state": {
+    "blueprint": "blueprints/stock_item",
+    "attributeFilters": [
+      {
+        "field": "quantity",
+        "operator": "eq",
+        "value": 0
+      }
+    ]
+  }
+}

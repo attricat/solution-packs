@@ -1,0 +1,19 @@
+format_version: 1
+code: inspection-result
+name: Inspection outcome is recorded as pass
+blueprint: blueprints/inspection
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC
+
+predicate:
+  type: compare
+  attribute_code: outcome
+  op: eq
+  value: pass

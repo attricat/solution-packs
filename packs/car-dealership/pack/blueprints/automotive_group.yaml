@@ -1,0 +1,73 @@
+format_version: 1
+code: automotive_group
+name: "{{Automotive group}}"
+description: "{{Company that owns one or more car brands, such as Volkswagen Group or Stellantis.}}"
+kind: record
+record_schema: '{"type": "object", "required": ["name"]}'
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 120}'
+
+  - code: headquarters
+    name: "{{Headquarters}}"
+    value_type: string
+    context_editable: default
+
+  - code: website
+    name: "{{Website}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "pattern": "^https?://\\S+$",
+        "x-attricat-pattern-hint": "{{An absolute http or https address}}"
+      }
+
+unique_keys:
+  - code: name
+    attributes: [name]
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: stack
+        component:
+          id: attricat.record_heading
+          version: 1
+        children:
+          - type: field
+            field: name
+          - type: field
+            field: headquarters
+      - type: field
+        field: website
+        component:
+          id: attricat.url_display
+          version: 1
+      - type: incoming_relationship_list
+        label: "{{Brands in this group}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/brand
+            field: group
+        component:
+          id: attricat.incoming_relationship_list_display
+          version: 1
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: headquarters
+      - field: website
+        renderer:
+          id: attricat.url_display
+          version: 1

@@ -1,0 +1,14 @@
+format_version: 1
+code: vehicle-polish-description
+name: Polish listings have a translated description
+blueprint: blueprints/vehicle
+context: contexts/pl
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+predicate:
+  type: required
+  attribute_code: meta_description

@@ -1,0 +1,53 @@
+format_version: 1
+code: collection
+name: "{{Collection|dam}}"
+kind: record
+record_schema: '{"type": "object", "required": ["name", "purpose"], "properties": {}}'
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: description
+    name: "{{Description}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: purpose
+    name: "{{Purpose}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: name
+      - type: field
+        field: description
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: purpose
+      - type: incoming_relationship_list
+        label: "{{Assets}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/digital_asset
+            field: collections
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: description
+      - field: purpose

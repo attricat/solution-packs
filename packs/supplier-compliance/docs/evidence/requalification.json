@@ -1,0 +1,92 @@
+{
+  "kind": "requalification after file-policy fix",
+  "pack": "attricat.supplier-compliance",
+  "archive_sha256": "548b490c8fd21495493b1ad7dc9fca3fdb1c5e91d2dd95f1146a55edcc7cab8f",
+  "previous_archive_sha256": "40cd0bc6956a655ebb92d26a584e2297e210821058e5e44a19de24a9c376eb3e",
+  "change": "allowed_mime_groups \"document\" → \"application/pdf\"; Core matches only exact MIME types or top-level families, so PDFs were previously refused with 415.",
+  "instance": {
+    "kind": "fresh disposable instance with its own database, object-store bucket, ports and Redis index; nothing else installed beforehand",
+    "runtime": {
+      "api": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+      "web": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+      "cli": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+      "branch": "main"
+    }
+  },
+  "prerequisites": [
+    {
+      "pack": "attricat.plm",
+      "archive_sha256": "d320c746bce859bcbcfd4fdc093ecf3aa30b69509bac43a3c7cba6c19877260c",
+      "prefix": "plm",
+      "samples": false,
+      "application_id": "0f159ad3-92ea-4168-81a1-4ede4d93499c",
+      "state": "completed"
+    },
+    {
+      "pack": "attricat.parts-compatibility",
+      "archive_sha256": "48c9a236f5776d43dad8a154621560c180e97134be037a5c02180f09dd22bcb1",
+      "prefix": "parts",
+      "samples": false,
+      "application_id": "1ed9fe46-f4ea-4170-b7b6-c6b75ba0122a",
+      "state": "completed"
+    }
+  ],
+  "plan_id": "3e357b55-c633-487e-8718-f0e932e7ac98",
+  "application_id": "a456bea7-8538-4396-840f-edb1acd9417d",
+  "prefix": "compliance",
+  "steps": {
+    "completed": 40,
+    "total": 40
+  },
+  "sample_records": 13,
+  "suites": {
+    "acceptance": [
+      "composition maps eight exact prerequisite blueprints and creates five local models",
+      "evidence has ordinary safe files; expiry and missing files are distinct activation failures",
+      "business identities reject normalized duplicates and concurrent facility duplicates",
+      "scope, supplier, evidence kind, requirement revision and subject types are enforced",
+      "membership, conditional transition, precondition and publication permission gates hold",
+      "active evidence locks files and content, creates approvals and retains supporting bytes",
+      "independent reviewer finalizes current, missing, expired and typed-subject assessments",
+      "explicit evidence correction voids directly dependent assessment approval",
+      "requirement edits and scalar history restore drive bounded direct re-review",
+      "stale decisions and wrong as-of evidence findings cannot finalize",
+      "expiry rules produce actual findings without silently changing decisions"
+    ],
+    "permissions-acceptance": [
+      "write-only actor cannot read records, related labels, search or evidence files",
+      "ordinary reader sees permitted records but cannot mutate or administer packs"
+    ],
+    "write-path-acceptance": [
+      "scalar append cannot bypass ordered evidence dates",
+      "history restore revalidates against current evidence dates",
+      "status cannot be cleared, initialized active, or traverse two edges in one save"
+    ],
+    "file-policy-acceptance": [
+      "certificate file attributes accept every advertised type and refuse unsupported bytes",
+      "declaration file attributes accept every advertised type and refuse unsupported bytes"
+    ],
+    "install-acceptance": [
+      "no-sample install, original-plan retry and unrelated navigation preservation",
+      "existing-code collisions block without overwrite",
+      "explicit overrides of prerequisite reuse are rejected",
+      "exact reuse and preservation of workspace-authored lexicon entries",
+      "incompatible explicit map blocks",
+      "interrupted-request original-plan recovery",
+      "concurrent application converges without duplicate resources",
+      "stale plan refuses an unreviewed existing target",
+      "all publication/navigation post-apply checks"
+    ]
+  },
+  "setup_checks": {
+    "passed": 26,
+    "total": 26
+  },
+  "composed_english_lexicon": {
+    "references": 227,
+    "translated": 227,
+    "untranslated": 0,
+    "missing_plural_categories": 0
+  },
+  "scheduled_runs_note": "Not repeated for this archive: disposable hosts were stopped at the maintainer's request before the next hourly run; rule definitions are unchanged from the original qualification."
+}

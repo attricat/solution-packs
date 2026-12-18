@@ -1,0 +1,25 @@
+format_version: 1
+code: customer_order_line
+name: Pozycja zamówienia
+kind: record
+record_schema: '{"type": "object", "required": ["customer_order", "item", "quantity"]}'
+views:
+  dropdown_option: {type: dropdown_option, fields: [quantity]}
+  table:
+    type: table
+    columns: [{field: customer_order.number}, {field: item}, {field: quantity}]
+attributes:
+  - code: customer_order
+    name: Zamówienie
+    value_type: relationship
+    target_blueprint: blueprints/customer_order
+    cardinality: one
+  - code: item
+    name: Wyrób
+    value_type: relationship
+    target_blueprints: [blueprints/product, blueprints/cut_element]
+    cardinality: one
+  - code: quantity
+    name: Ilość [szt.]
+    value_type: number
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'

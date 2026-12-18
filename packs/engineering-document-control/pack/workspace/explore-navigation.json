@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "kind": "explore_navigation",
+  "entries": [
+    {
+      "blueprint": "blueprints/document",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/document-revision",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/change-request",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/approval",
+      "visible_to_role_codes": []
+    },
+    {
+      "blueprint": "blueprints/transmittal",
+      "visible_to_role_codes": []
+    }
+  ]
+}

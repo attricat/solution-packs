@@ -1,0 +1,27 @@
+{
+  "decimal_places": 2,
+  "stock_item": {"blueprint": {"$ref": "blueprints/stock_item"}},
+  "receipts": [
+    {"blueprint": {"$ref": "blueprints/goods_receipt_line"}, "reverses": null,
+     "document": {"blueprint": {"$ref": "blueprints/goods_receipt"}}},
+    {"blueprint": {"$ref": "blueprints/internal_receipt_line"}, "reverses": null,
+     "document": {"blueprint": {"$ref": "blueprints/internal_receipt"}}},
+    {"blueprint": {"$ref": "blueprints/goods_receipt_correction_line"}, "reverses": null,
+     "quantity": "quantity_change", "corrects": "corrected_line",
+     "document": {"blueprint": {"$ref": "blueprints/goods_receipt_correction"}, "posted": "posted"}}
+  ],
+  "issues": [
+    {"blueprint": {"$ref": "blueprints/goods_issue_line"}, "reverses": null,
+     "document": {"blueprint": {"$ref": "blueprints/goods_issue"}}},
+    {"blueprint": {"$ref": "blueprints/internal_issue_line"}, "reverses": null,
+     "document": {"blueprint": {"$ref": "blueprints/internal_issue"}}},
+    {"blueprint": {"$ref": "blueprints/goods_issue_correction_line"}, "reverses": null,
+     "corrects": "corrected_line",
+     "document": {"blueprint": {"$ref": "blueprints/goods_issue_correction"}, "posted": "posted"}}
+  ],
+  "production": {
+    "order": {"blueprint": {"$ref": "blueprints/production_order"}},
+    "material": {"blueprint": {"$ref": "blueprints/production_material"}},
+    "output": {"blueprint": {"$ref": "blueprints/production_output"}}
+  }
+}

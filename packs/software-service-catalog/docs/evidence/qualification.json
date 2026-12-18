@@ -1,0 +1,357 @@
+{
+  "pack": "attricat.software-service-catalog",
+  "version": "0.1.0",
+  "archive_sha256": "e840ddf60f227c799804c9c839d4b8c7c7d4d13e9001d55087b956f98a6493dc",
+  "plan_id": "b62eb1dc-c712-46c7-b51f-e0e861b5c6c0",
+  "application_id": "2b96a0bc-4678-4915-995c-51d3bcac74b9",
+  "prefix": "sscqualified",
+  "steps": {
+    "completed": 30,
+    "total": 30
+  },
+  "runtime": {
+    "api": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+    "web": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+    "cli": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+    "branch": "main"
+  },
+  "contracts": "45cb18a306756bcbc666f3b2f6917e6201e67907",
+  "offline_tests": 21,
+  "business": {
+    "pack": "attricat.software-service-catalog",
+    "archive_sha256": "e840ddf60f227c799804c9c839d4b8c7c7d4d13e9001d55087b956f98a6493dc",
+    "passed": 11,
+    "tests": [
+      "six standalone models install with ten safe samples and no addresses",
+      "catalog identifiers, license identifiers and dependency edges are normalized and race-safe",
+      "ownership status and owning team agree in one ordinary save",
+      "license review states need licenses or a reason",
+      "addresses must be HTTP or HTTPS on every write path",
+      "dependencies link exactly one allowed source and target and never point at themselves",
+      "verified dependencies record evidence and a non-future date",
+      "lifecycle is descriptive: any correction is allowed but needs an optimistic precondition",
+      "impact follows incoming dependencies one step at a time across applications, services and APIs",
+      "owning teams record accountability only and grant no permissions",
+      "queues and warning findings cover ownership gaps, unknown licenses, stale evidence and retired targets"
+    ]
+  },
+  "additional": {
+    "pack": "attricat.software-service-catalog",
+    "archive_sha256": "e840ddf60f227c799804c9c839d4b8c7c7d4d13e9001d55087b956f98a6493dc",
+    "passed": 5,
+    "tests": [
+      "identities and dependency edges are revalidated on history restoration",
+      "the batch endpoint cannot bypass ownership consistency and rolls back earlier operations",
+      "catalog facts are default-context only",
+      "a manually created migration fixture must satisfy the self-dependency check",
+      "read-only and no-read tokens cannot mutate or disclose catalog records or administration"
+    ]
+  },
+  "installation": [
+    "PASS no-sample install creates six models, retries the original plan and preserves navigation",
+    "PASS existing-code collisions block without overwrite",
+    "PASS exact local reuse and preservation of workspace-authored lexicon entries",
+    "PASS incompatible explicit local map blocks",
+    "PASS interrupted-request original-plan recovery",
+    "PASS concurrent application converges without duplicate resources",
+    "PASS stale plan refuses an unreviewed existing target",
+    "PASS all publication/navigation post-apply checks",
+    "PASS the same release and exact mappings cannot reserve duplicate samples in a new plan",
+    "PASS original sample plan retries preserve identities and subsequent business edits",
+    "PASS another seed refreshes a shared pack-origin term but preserves a workspace override"
+  ],
+  "setup_checks": {
+    "passed": 12,
+    "total": 12
+  },
+  "english_lexicon": {
+    "composed_references": 505,
+    "translated": 505,
+    "untranslated": 0,
+    "missing_plural_categories": 0,
+    "orphaned": 0
+  },
+  "sample_walkthrough": {
+    "plan": "b62eb1dc-c712-46c7-b51f-e0e861b5c6c0",
+    "archive_sha256": "e840ddf60f227c799804c9c839d4b8c7c7d4d13e9001d55087b956f98a6493dc",
+    "steps": [
+      {
+        "name": "mark checkout active",
+        "key": "checkout",
+        "result": {
+          "lifecycle": "active",
+          "ownership_status": "assigned",
+          "license_review": "recorded"
+        }
+      },
+      {
+        "name": "mark pricing active",
+        "key": "pricing",
+        "result": {
+          "lifecycle": "active",
+          "ownership_status": "assigned",
+          "license_review": "recorded"
+        }
+      },
+      {
+        "name": "mark identity active",
+        "key": "identity",
+        "result": {
+          "lifecycle": "active",
+          "ownership_status": "assigned",
+          "license_review": "not_applicable"
+        }
+      },
+      {
+        "name": "mark identity-api active",
+        "key": "identity-api",
+        "result": {
+          "lifecycle": "active",
+          "ownership_status": "assigned"
+        }
+      },
+      {
+        "name": "mark legacy reporting deprecated",
+        "key": "reporting",
+        "result": {
+          "lifecycle": "deprecated",
+          "ownership_status": "unassigned",
+          "license_review": "unknown"
+        }
+      },
+      {
+        "name": "find ownerless application in queue",
+        "key": "reporting",
+        "result": {
+          "listed": true
+        }
+      },
+      {
+        "name": "assign owner to legacy reporting",
+        "key": "reporting",
+        "result": {
+          "lifecycle": "deprecated",
+          "ownership_status": "assigned",
+          "license_review": "unknown"
+        }
+      },
+      {
+        "name": "record not-applicable license review",
+        "key": "reporting",
+        "result": {
+          "lifecycle": "deprecated",
+          "ownership_status": "assigned",
+          "license_review": "not_applicable"
+        }
+      },
+      {
+        "name": "verify pricing → identity dependency",
+        "key": "pricing-identity",
+        "result": {
+          "verification": "verified"
+        }
+      },
+      {
+        "name": "follow impact from Identity API to Pricing to Checkout, one step at a time",
+        "key": "identity-api",
+        "result": {
+          "direct": "pricing-identity",
+          "next": "checkout-pricing"
+        }
+      }
+    ]
+  },
+  "saved_queues": [
+    {
+      "key": "unowned-applications",
+      "count": 19,
+      "filter": {
+        "field": "ownership_status",
+        "operator": "eq",
+        "value": "unassigned"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "unowned-services",
+      "count": 11,
+      "filter": {
+        "field": "ownership_status",
+        "operator": "eq",
+        "value": "unassigned"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "unknown-licenses",
+      "count": 19,
+      "filter": {
+        "field": "license_review",
+        "operator": "eq",
+        "value": "unknown"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "deprecated-applications",
+      "count": 1,
+      "filter": {
+        "field": "lifecycle",
+        "operator": "eq",
+        "value": "deprecated"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "deprecated-services",
+      "count": 1,
+      "filter": {
+        "field": "lifecycle",
+        "operator": "eq",
+        "value": "deprecated"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "unverified-dependencies",
+      "count": 11,
+      "filter": {
+        "field": "verification",
+        "operator": "eq",
+        "value": "unverified"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    },
+    {
+      "key": "production-dependencies",
+      "count": 14,
+      "filter": {
+        "field": "environment",
+        "operator": "eq",
+        "value": "production"
+      },
+      "expected_record_present": true,
+      "page_errors": []
+    }
+  ],
+  "native_ui": [
+    {
+      "view": "deprecated-queue",
+      "mode": "light",
+      "page_errors": []
+    },
+    {
+      "view": "service-dependents",
+      "mode": "light",
+      "page_errors": []
+    },
+    {
+      "view": "api-dependents",
+      "mode": "light",
+      "page_errors": []
+    },
+    {
+      "view": "dependency",
+      "mode": "light",
+      "page_errors": []
+    },
+    {
+      "view": "editor",
+      "mode": "light",
+      "page_errors": []
+    },
+    {
+      "view": "polish-fallback",
+      "mode": "light",
+      "page_errors": []
+    },
+    {
+      "view": "deprecated-queue",
+      "mode": "dark",
+      "page_errors": []
+    },
+    {
+      "view": "service-dependents",
+      "mode": "dark",
+      "page_errors": []
+    },
+    {
+      "view": "api-dependents",
+      "mode": "dark",
+      "page_errors": []
+    },
+    {
+      "view": "dependency",
+      "mode": "dark",
+      "page_errors": []
+    },
+    {
+      "view": "editor",
+      "mode": "dark",
+      "page_errors": []
+    },
+    {
+      "view": "polish-fallback",
+      "mode": "dark",
+      "page_errors": []
+    }
+  ],
+  "scheduled_runs": [
+    {
+      "rule": "rules/unknown-licenses",
+      "status": "completed",
+      "created_at": "2026-10-06T08:00:00.243788Z",
+      "completed_at": "2026-10-06T08:00:01.679638Z",
+      "candidates_evaluated": 23,
+      "findings_created": 18,
+      "findings_resolved": 0,
+      "truncated": false
+    },
+    {
+      "rule": "rules/retired-targets",
+      "status": "completed",
+      "created_at": "2026-10-06T08:00:00.243788Z",
+      "completed_at": "2026-10-06T08:00:01.558909Z",
+      "candidates_evaluated": 15,
+      "findings_created": 0,
+      "findings_resolved": 0,
+      "truncated": false
+    },
+    {
+      "rule": "rules/stale-dependencies",
+      "status": "completed",
+      "created_at": "2026-10-06T08:00:00.243788Z",
+      "completed_at": "2026-10-06T08:00:01.552296Z",
+      "candidates_evaluated": 15,
+      "findings_created": 11,
+      "findings_resolved": 0,
+      "truncated": false
+    },
+    {
+      "rule": "rules/unowned-applications",
+      "status": "completed",
+      "created_at": "2026-10-06T08:00:00.243788Z",
+      "completed_at": "2026-10-06T08:00:01.538679Z",
+      "candidates_evaluated": 23,
+      "findings_created": 18,
+      "findings_resolved": 0,
+      "truncated": false
+    },
+    {
+      "rule": "rules/unowned-services",
+      "status": "completed",
+      "created_at": "2026-10-06T08:00:00.243788Z",
+      "completed_at": "2026-10-06T08:00:01.700714Z",
+      "candidates_evaluated": 13,
+      "findings_created": 10,
+      "findings_resolved": 0,
+      "truncated": false
+    }
+  ]
+}

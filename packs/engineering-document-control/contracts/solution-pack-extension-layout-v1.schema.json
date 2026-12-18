@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://attricat.com/contracts/solution-pack-extension-layout-v1.schema.json",
+  "title": "Attricat solution-pack extension layout v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format_version", "kind", "entries"],
+  "properties": {
+    "format_version": {"const": 1},
+    "kind": {"const": "extension_layout"},
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["contribution", "outlet", "required"],
+        "properties": {
+          "contribution": {
+            "type": "string",
+            "maxLength": 256,
+            "pattern": "^[A-Za-z0-9._-]+:[A-Za-z0-9._-]+$"
+          },
+          "outlet": {
+            "enum": [
+              "navigation",
+              "blueprint_attribute_configuration",
+              "explorer_table_cell",
+              "blueprint_detail_panel",
+              "blueprint_panel",
+              "blueprint_publish_check",
+              "audit_event_panel",
+              "data_health_card"
+            ]
+          },
+          "hidden": {"type": "boolean", "default": false},
+          "promoted": {"type": "boolean", "default": false},
+          "required": {"type": "boolean"}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"promoted": {"const": true}}, "required": ["promoted"]},
+            "then": {
+              "properties": {
+                "outlet": {"const": "navigation"},
+                "hidden": {"const": false}
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

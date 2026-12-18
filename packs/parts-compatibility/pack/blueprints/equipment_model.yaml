@@ -1,0 +1,71 @@
+format_version: 1
+code: equipment_model
+name: "{{Equipment Model}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["model_code", "name", "manufacturer"],
+    "properties": {"manufacturer": {"type": "array", "minItems": 1}}
+  }
+
+attributes:
+  - code: model_code
+    name: "{{Model Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: description
+    name: "{{Description}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: manufacturer
+    name: "{{Manufacturer}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/manufacturer
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: model_code
+      - type: field
+        field: name
+      - type: field
+        field: description
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: relationship_list
+        field: manufacturer
+      - type: incoming_relationship_list
+        label: "{{Equipment applications}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/application
+            field: equipment_model
+  table:
+    type: table
+    columns:
+      - field: model_code
+      - field: name
+      - field: description
+
+unique_keys:
+  - code: manufacturer-model
+    attributes: [manufacturer, model_code]

@@ -1,0 +1,24 @@
+format_version: 1
+code: vehicle-price-reviewed
+name: Prices are reviewed every 90 days
+blueprint: blueprints/vehicle
+enabled: true
+severity: info
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 30 5 * * *
+    timezone: UTC
+
+# Sold and archived vehicles are locked, so a finding on them could never be resolved.
+predicate:
+  type: any_of
+  predicates:
+    - type: one_of
+      attribute_code: sale_status
+      values: [sold, archived]
+    - type: stale
+      attribute_code: price
+      max_age_seconds: 7776000

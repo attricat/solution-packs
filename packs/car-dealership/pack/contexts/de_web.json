@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_context",
+  "data": {"name": "Germany web listings", "market": "DE", "channel": "web"},
+  "parent": "contexts/de",
+  "publication_channel": {
+    "enabled": true,
+    "require_valid_record": true,
+    "required_rules": ["rules/vehicle-has-photo", "rules/vehicle-listing-approved"]
+  }
+}

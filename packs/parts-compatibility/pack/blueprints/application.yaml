@@ -1,0 +1,86 @@
+format_version: 1
+code: application
+name: "{{Equipment Application}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["application_code", "name", "equipment_model", "position", "qualifiers"],
+    "properties": {"equipment_model": {"type": "array", "minItems": 1}}
+  }
+
+attributes:
+  - code: application_code
+    name: "{{Application Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: equipment_model
+    name: "{{Equipment Model}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/equipment_model
+
+  - code: position
+    name: "{{Position}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: variant
+    name: "{{Variant}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: qualifiers
+    name: "{{Qualifiers}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: application_code
+      - type: field
+        field: name
+      - type: relationship_list
+        field: equipment_model
+      - type: field
+        field: position
+      - type: field
+        field: variant
+      - type: field
+        field: qualifiers
+      - type: incoming_relationship_list
+        label: "{{All fitment assertions}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/fitment
+            field: compatibility_application
+  table:
+    type: table
+    columns:
+      - field: application_code
+      - field: name
+      - field: position
+      - field: variant
+      - field: qualifiers
+
+unique_keys:
+  - code: application-code
+    attributes: [application_code]

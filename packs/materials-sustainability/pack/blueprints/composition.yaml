@@ -1,0 +1,188 @@
+format_version: 1
+code: composition
+name: "{{Composition}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": [
+      "name", "specification", "substance", "amount", "amount_mode", "unit", "measurement_basis",
+      "source_reference"
+    ],
+    "properties": {
+      "specification": {"type": "array", "minItems": 1},
+      "substance": {"type": "array", "minItems": 1}
+    },
+    "allOf": [
+      {
+        "if": {"properties": {"amount_mode": {"const": "fraction"}}},
+        "then": {"properties": {"amount": {"maximum": 1}, "unit": {"const": "1"}}}
+      },
+      {
+        "if": {"properties": {"amount_mode": {"const": "percentage"}}},
+        "then": {"properties": {"amount": {"maximum": 100}, "unit": {"const": "%"}}}
+      },
+      {
+        "if": {"properties": {"amount_mode": {"const": "quantity"}}},
+        "then": {"properties": {"unit": {"enum": ["g", "kg", "ml", "l", "pcs"]}}}
+      }
+    ],
+    "x-attricat-checks": [
+      {
+        "code": "specification-mode",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "specification",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "composition_mode",
+            "op": "eq",
+            "subject_attribute_code": "amount_mode"
+          }
+        }
+      },
+      {
+        "code": "specification-basis",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "specification",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "composition_basis",
+            "op": "eq",
+            "subject_attribute_code": "measurement_basis"
+          }
+        }
+      },
+      {
+        "code": "quantity-unit",
+        "predicate": {
+          "type": "any_of",
+          "predicates": [
+            {"type": "compare", "attribute_code": "amount_mode", "op": "ne", "value": "quantity"},
+            {
+              "type": "linked",
+              "relationship_code": "specification",
+              "predicate": {
+                "type": "compare",
+                "attribute_code": "reference_unit",
+                "op": "eq",
+                "subject_attribute_code": "unit"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "code": "declaration-specification",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "declaration",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "specification",
+            "op": "eq",
+            "subject_attribute_code": "specification"
+          }
+        }
+      }
+    ]
+  }
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: specification
+    name: "{{Specification}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/material-specification
+
+  - code: substance
+    name: "{{Substance}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/substance
+
+  - code: amount
+    name: "{{Amount}}"
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'
+
+  - code: amount_mode
+    name: "{{Amount Mode}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["fraction", "percentage", "quantity"]}'
+
+  - code: unit
+    name: "{{Unit}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["1", "%", "g", "kg", "ml", "l", "pcs"]}'
+
+  - code: measurement_basis
+    name: "{{Measurement Basis}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["mass", "volume", "count"]}'
+
+  - code: source_reference
+    name: "{{Source Reference}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: declaration
+    name: "{{Declaration}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/environmental-declaration
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: name
+      - type: relationship_list
+        field: specification
+      - type: relationship_list
+        field: substance
+      - type: field
+        field: amount
+      - type: field
+        field: amount_mode
+      - type: field
+        field: unit
+      - type: field
+        field: measurement_basis
+      - type: field
+        field: source_reference
+      - type: relationship_list
+        field: declaration
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: specification.name
+      - field: substance.name
+      - field: amount
+      - field: unit
+      - field: measurement_basis
+      - field: source_reference
+
+unique_keys:
+  - code: specification-constituent
+    attributes: [specification, substance]

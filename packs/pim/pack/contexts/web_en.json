@@ -1,0 +1,29 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_context",
+  "data": {
+    "name": "Web US",
+    "locale": "en-US",
+    "channel_code": "WEB",
+    "market_code": "US"
+  },
+  "publication_channel": {
+    "enabled": true,
+    "required_rules": [
+      "rules/web_en-product-title",
+      "rules/web_en-product-description",
+      "rules/web_en-product-reviewed",
+      "rules/web_en-product-category",
+      "rules/web_en-product-variants",
+      "rules/web_en-product-variant-profiles",
+      "rules/web_en-product-apparel-variants",
+      "rules/web_en-product-drinkware-variants",
+      "rules/web_en-variant-color",
+      "rules/web_en-variant-apparel",
+      "rules/web_en-variant-drinkware",
+      "rules/web_en-variant-parent-reviewed",
+      "rules/web_en-variant-parent-content"
+    ],
+    "require_valid_record": true
+  }
+}

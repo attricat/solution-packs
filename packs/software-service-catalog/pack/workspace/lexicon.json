@@ -1,0 +1,235 @@
+{
+  "format_version": 1,
+  "kind": "lexicon",
+  "languages": [
+    {
+      "language": "en",
+      "entries": [
+        {
+          "key": "Name",
+          "text": "Name"
+        },
+        {
+          "key": "Description",
+          "text": "Description"
+        },
+        {
+          "key": "Team Status",
+          "text": "Team Status"
+        },
+        {
+          "key": "Owned applications",
+          "text": "Owned applications"
+        },
+        {
+          "key": "Owned services",
+          "text": "Owned services"
+        },
+        {
+          "key": "Owned APIs",
+          "text": "Owned APIs"
+        },
+        {
+          "key": "Identifier",
+          "text": "Identifier"
+        },
+        {
+          "key": "Category",
+          "text": "Category"
+        },
+        {
+          "key": "Reference Url",
+          "text": "Reference Url"
+        },
+        {
+          "key": "Notes",
+          "text": "Notes"
+        },
+        {
+          "key": "Applications",
+          "text": "Applications"
+        },
+        {
+          "key": "Services",
+          "text": "Services"
+        },
+        {
+          "key": "Catalog Id",
+          "text": "Catalog Id"
+        },
+        {
+          "key": "Lifecycle",
+          "text": "Lifecycle"
+        },
+        {
+          "key": "Proposed",
+          "context": "status",
+          "text": "Proposed"
+        },
+        {
+          "key": "Active",
+          "context": "status",
+          "text": "Active"
+        },
+        {
+          "key": "Deprecated",
+          "context": "status",
+          "text": "Deprecated"
+        },
+        {
+          "key": "Retired",
+          "context": "status",
+          "text": "Retired"
+        },
+        {
+          "key": "Ownership Status",
+          "text": "Ownership Status"
+        },
+        {
+          "key": "Owner",
+          "text": "Owner"
+        },
+        {
+          "key": "Repository Url",
+          "text": "Repository Url"
+        },
+        {
+          "key": "Documentation Url",
+          "text": "Documentation Url"
+        },
+        {
+          "key": "License Review",
+          "text": "License Review"
+        },
+        {
+          "key": "Licenses",
+          "text": "Licenses"
+        },
+        {
+          "key": "Not Applicable Reason",
+          "text": "Not Applicable Reason"
+        },
+        {
+          "key": "Dependents (incoming dependencies)",
+          "text": "Dependents (incoming dependencies)"
+        },
+        {
+          "key": "Dependencies (outgoing)",
+          "text": "Dependencies (outgoing)"
+        },
+        {
+          "key": "Application",
+          "text": "Application"
+        },
+        {
+          "key": "Provided APIs",
+          "text": "Provided APIs"
+        },
+        {
+          "key": "Protocol",
+          "text": "Protocol"
+        },
+        {
+          "key": "Definition Url",
+          "text": "Definition Url"
+        },
+        {
+          "key": "Provider",
+          "text": "Provider"
+        },
+        {
+          "key": "Dependency Type",
+          "text": "Dependency Type"
+        },
+        {
+          "key": "Environment",
+          "text": "Environment"
+        },
+        {
+          "key": "Source",
+          "text": "Source"
+        },
+        {
+          "key": "Target",
+          "text": "Target"
+        },
+        {
+          "key": "Evidence Source",
+          "text": "Evidence Source"
+        },
+        {
+          "key": "Evidence",
+          "text": "Evidence"
+        },
+        {
+          "key": "Verification",
+          "text": "Verification"
+        },
+        {
+          "key": "Verified On",
+          "text": "Verified On"
+        },
+        {
+          "key": "Owning team",
+          "plural_category": "one",
+          "text": "Owning team"
+        },
+        {
+          "key": "Owning team",
+          "plural_category": "other",
+          "text": "Owning teams"
+        },
+        {
+          "key": "License",
+          "plural_category": "one",
+          "text": "License"
+        },
+        {
+          "key": "License",
+          "plural_category": "other",
+          "text": "Licenses"
+        },
+        {
+          "key": "Software application",
+          "plural_category": "one",
+          "text": "Software application"
+        },
+        {
+          "key": "Software application",
+          "plural_category": "other",
+          "text": "Software applications"
+        },
+        {
+          "key": "Software service",
+          "plural_category": "one",
+          "text": "Software service"
+        },
+        {
+          "key": "Software service",
+          "plural_category": "other",
+          "text": "Software services"
+        },
+        {
+          "key": "API",
+          "plural_category": "one",
+          "text": "API"
+        },
+        {
+          "key": "API",
+          "plural_category": "other",
+          "text": "APIs"
+        },
+        {
+          "key": "Dependency",
+          "plural_category": "one",
+          "text": "Dependency"
+        },
+        {
+          "key": "Dependency",
+          "plural_category": "other",
+          "text": "Dependencies"
+        }
+      ]
+    }
+  ]
+}

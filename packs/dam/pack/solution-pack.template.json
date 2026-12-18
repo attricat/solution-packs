@@ -1,0 +1,145 @@
+{
+  "manifest_version": 1,
+  "id": "attricat.dam",
+  "name": "Digital Asset Management",
+  "version": "0.1.0",
+  "description": "Native media registration, controlled asset and license review, recorded rights and bounded re-review.",
+  "attricat": {
+    "host_api": ">=1.0.0, <2.0.0"
+  },
+  "documentation": {
+    "readme": {
+      "path": "README.md"
+    },
+    "release_notes": {
+      "path": "RELEASE_NOTES.md"
+    },
+    "setup_checklist": {
+      "path": "setup/checklist.json"
+    }
+  },
+  "checks": {
+    "path": "checks/checks.json"
+  },
+  "resources": {
+    "blueprints": [
+      {
+        "key": "blueprints/digital_asset",
+        "path": "blueprints/digital_asset.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/collection",
+        "path": "blueprints/collection.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/license",
+        "path": "blueprints/license.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/rights_holder",
+        "path": "blueprints/rights_holder.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/rendition",
+        "path": "blueprints/rendition.yaml",
+        "required": true
+      }
+    ],
+    "workspace_settings": [
+      {
+        "key": "workspace/explore-navigation",
+        "path": "workspace/explore-navigation.json",
+        "required": true
+      },
+      {
+        "key": "workspace/lexicon",
+        "path": "workspace/lexicon.json",
+        "required": true
+      }
+    ],
+    "rules": [
+      {
+        "key": "rules/license-not-expired",
+        "path": "rules/license-not-expired.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/license-started",
+        "path": "rules/license-started.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/license-evidence",
+        "path": "rules/license-evidence.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/asset-license-review",
+        "path": "rules/asset-license-review.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/asset-review-flag",
+        "path": "rules/asset-review-flag.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/rendition-source",
+        "path": "rules/rendition-source.yaml",
+        "required": true
+      }
+    ],
+    "saved_searches": [
+      {
+        "key": "saved-searches/pending",
+        "path": "saved-searches/pending.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/re-review",
+        "path": "saved-searches/re-review.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/approved",
+        "path": "saved-searches/approved.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/dated-licenses",
+        "path": "saved-searches/dated-licenses.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/revoked",
+        "path": "saved-searches/revoked.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/draft-renditions",
+        "path": "saved-searches/draft-renditions.json",
+        "required": true
+      }
+    ],
+    "workflows": [
+      {
+        "key": "workflows/review-license-changes",
+        "path": "workflows/review-license-changes.yaml",
+        "required": true
+      }
+    ],
+    "sample_data": {
+      "key": "sample-data/default",
+      "path": "sample-data/sample-data.json",
+      "files": [
+        {
+          "path": "sample-data/files/sample-media.txt"
+        }
+      ]
+    }
+  }
+}

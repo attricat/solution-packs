@@ -1,0 +1,73 @@
+format_version: 1
+code: paint_colour
+name: "{{Paint colour}}"
+description: "{{Manufacturer paint colour of a brand, such as BMW Portimao Blue.}}"
+kind: record
+record_schema: '{"type": "object", "required": ["name", "brand", "hex", "finish"]}'
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 80}'
+
+  - code: brand
+    name: "{{Brand}}"
+    value_type: relationship
+    target_blueprint: blueprints/brand
+    cardinality: one
+    context_editable: default
+
+  - code: hex
+    name: "{{Swatch}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "x-attricat-pattern-hint": "{{A hex colour such as #1A2B3C}}"
+      }
+
+  - code: finish
+    name: "{{Finish}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {"type":"string","enum":["solid","metallic","pearl","matte"],
+        "x-attricat-enum-labels":{"solid":"{{Solid}}","metallic":"{{Metallic}}","pearl":"{{Pearl effect}}","matte":"{{Matte}}"}}
+
+unique_keys:
+  - code: brand-name
+    attributes: [brand, name]
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: name
+      - type: field
+        field: hex
+        component:
+          id: attricat.color_display
+          version: 1
+      - type: field
+        field: finish
+      - type: relationship_list
+        field: brand
+  table:
+    type: table
+    columns:
+      - field: hex
+        renderer:
+          id: attricat.color_display
+          version: 1
+      - field: name
+      - field: finish
+      - field: brand.name
+        label: "{{Brand}}"

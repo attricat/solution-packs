@@ -1,0 +1,29 @@
+format_version: 1
+code: accepted-changes
+name: An accepted change request has no released implementing revision yet.
+blueprint: blueprints/change-request
+enabled: true
+severity: warning
+
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: cr_state
+      op: ne
+      value: accepted
+    - type: referenced_by
+      blueprint_code: document-revision
+      relationship_code: change_request
+      min: 1
+      predicate:
+        type: one_of
+        attribute_code: revision_state
+        values: [released, superseded]
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

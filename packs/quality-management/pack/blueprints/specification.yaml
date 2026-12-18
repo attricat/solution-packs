@@ -1,0 +1,154 @@
+format_version: 1
+code: specification
+name: "{{Quality specification}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": [
+      "specification_code", "revision_label", "title", "method", "unit", "lower_limit", "upper_limit",
+      "product_revision", "specification_state"
+    ],
+    "properties": {"product_revision": {"type": "array", "minItems": 1}},
+    "x-attricat-checks": [
+      {
+        "code": "ordered-limits",
+        "predicate": {
+          "type": "compare",
+          "attribute_code": "lower_limit",
+          "op": "lte",
+          "other_attribute_code": "upper_limit"
+        },
+        "message": "Lower limit must not exceed the inclusive upper limit."
+      }
+    ]
+  }
+
+attributes:
+  - code: specification_code
+    name: "{{Specification Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: revision_label
+    name: "{{Revision Label}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: title
+    name: "{{Title}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: method
+    name: "{{Method}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: unit
+    name: "{{Unit}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: lower_limit
+    name: "{{Lower Limit}}"
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "minimum": -1000000000000, "maximum": 1000000000000}'
+
+  - code: upper_limit
+    name: "{{Upper Limit}}"
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "minimum": -1000000000000, "maximum": 1000000000000}'
+
+  - code: product_revision
+    name: "{{Product Revision}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/product_revision
+
+  - code: specification_state
+    name: "{{Specification State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["draft", "active", "superseded"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "draft", "label": "{{Draft|status}}", "tone": "default"},
+            {"code": "active", "label": "{{Active|status}}", "tone": "success", "lock": "all"},
+            {"code": "superseded", "label": "{{Superseded|status}}", "tone": "default", "lock": "all"}
+          ],
+          "transitions": [
+            {"from": null, "to": "draft"},
+            {"from": "draft", "to": "active", "code": "activate", "permission": "records.publish"},
+            {"from": "active", "to": "superseded", "code": "supersede", "permission": "records.publish"}
+          ]
+        }
+      }
+    default_value: draft
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [specification_code, revision_label, title]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: specification_code
+      - type: field
+        field: revision_label
+      - type: field
+        field: title
+      - type: field
+        field: method
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: unit
+      - type: field
+        field: lower_limit
+      - type: field
+        field: upper_limit
+      - type: relationship_list
+        field: product_revision
+      - type: field
+        field: specification_state
+      - type: incoming_relationship_list
+        label: "{{Quality inspections}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/inspection
+            field: specification
+      - type: incoming_relationship_list
+        label: "{{Test results}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/test-result
+            field: specification
+  table:
+    type: table
+    columns:
+      - field: specification_code
+      - field: revision_label
+      - field: title
+      - field: unit
+      - field: lower_limit
+      - field: upper_limit
+      - field: specification_state
+
+unique_keys:
+  - code: specification-revision
+    attributes: [specification_code, revision_label]

@@ -1,0 +1,21 @@
+format_version: 1
+code: license-evidence
+name: License evidence is recorded
+blueprint: blueprints/license
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC
+
+predicate:
+  type: all_of
+  predicates:
+    - type: required
+      attribute_code: evidence_summary
+    - type: required
+      attribute_code: evidence_files

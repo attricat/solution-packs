@@ -1,0 +1,45 @@
+format_version: 1
+code: production_material
+name: Materiał zlecenia
+kind: record
+record_schema: '{"type": "object", "required": ["production_order", "item", "quantity"]}'
+views:
+  dropdown_option: {type: dropdown_option, fields: [quantity]}
+  table:
+    type: table
+    columns: [{field: production_order.number}, {field: item}, {field: quantity}]
+attributes:
+  - code: production_order
+    name: Zlecenie produkcyjne
+    value_type: relationship
+    context_editable: default
+    target_blueprint: blueprints/production_order
+    cardinality: one
+  - code: item
+    name: Pozycja
+    value_type: relationship
+    context_editable: default
+    target_blueprints: [blueprints/profile, blueprints/sheet, blueprints/product, blueprints/cut_element, blueprints/remnant, blueprints/scrap]
+    cardinality: one
+  - code: quantity
+    name: Ilość [szt.]
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'
+  - code: stock_item
+    name: Stan magazynowy
+    value_type: relationship
+    context_editable: default
+    target_blueprint: blueprints/stock_item
+    cardinality: one
+movements:
+  - code: consume
+    direction: out
+    quantity: quantity
+    target:
+      relationship: stock_item
+      blueprint: blueprints/stock_item
+      balance: quantity
+      key: item
+      values: {item: item}
+    apply_on: [{relationship: production_order, attribute: status, to: completed}]

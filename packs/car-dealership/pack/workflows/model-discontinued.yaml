@@ -1,0 +1,29 @@
+format_version: 2
+code: model-discontinued
+name: Tag stock of discontinued models
+enabled: true
+
+triggers:
+  
+  # Only a change to discontinued = true tags the stock; reinstating a model does not.
+  - event_type: attribute_value.changed.v1
+    attributes: [discontinued]
+    facts:
+      facts.0.attribute_code: discontinued
+      facts.0.after_value: true
+
+  - event_type: record.updated.v1
+    attributes: [discontinued]
+    facts:
+      facts.0.attribute_code: discontinued
+      facts.0.after_value: true
+
+actions:
+  
+  # Targets include sold and archived vehicles; above the limit the run fails before writing.
+  - type: referencing_records_update
+    relationship_attribute: model
+    max_targets: 500
+    actions:
+      - type: system_tags_add
+        tags: [model-discontinued]

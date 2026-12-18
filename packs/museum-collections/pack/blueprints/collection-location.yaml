@@ -1,0 +1,74 @@
+format_version: 1
+code: collection-location
+name: "{{Collection location}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["location_code", "name", "location_kind"],
+    "properties": {}
+  }
+
+attributes:
+  - code: location_code
+    name: "{{Location Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: location_kind
+    name: "{{Location Kind}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["storage", "gallery", "conservation", "external", "in_transit"]
+      }
+
+  - code: notes
+    name: "{{Notes}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [location_code, name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: location_code
+      - type: field
+        field: name
+      - type: field
+        field: location_kind
+      - type: field
+        field: notes
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: incoming_relationship_list
+        label: "{{Objects here}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/collection-object
+            field: current_location
+  table:
+    type: table
+    columns:
+      - field: location_code
+      - field: name
+      - field: location_kind
+
+unique_keys:
+  - code: location-code
+    attributes: [location_code]

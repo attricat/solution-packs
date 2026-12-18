@@ -1,0 +1,85 @@
+{
+  "format_version": 1,
+  "checks": [
+    {
+      "key": "checks/document-published",
+      "title": "document is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/document"
+      }
+    },
+    {
+      "key": "checks/document-navigation",
+      "title": "document appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/document"
+      }
+    },
+    {
+      "key": "checks/document-revision-published",
+      "title": "document-revision is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/document-revision"
+      }
+    },
+    {
+      "key": "checks/document-revision-navigation",
+      "title": "document-revision appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/document-revision"
+      }
+    },
+    {
+      "key": "checks/change-request-published",
+      "title": "change-request is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/change-request"
+      }
+    },
+    {
+      "key": "checks/change-request-navigation",
+      "title": "change-request appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/change-request"
+      }
+    },
+    {
+      "key": "checks/approval-published",
+      "title": "approval is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/approval"
+      }
+    },
+    {
+      "key": "checks/approval-navigation",
+      "title": "approval appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/approval"
+      }
+    },
+    {
+      "key": "checks/transmittal-published",
+      "title": "transmittal is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/transmittal"
+      }
+    },
+    {
+      "key": "checks/transmittal-navigation",
+      "title": "transmittal appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/transmittal"
+      }
+    }
+  ]
+}

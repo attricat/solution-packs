@@ -1,0 +1,22 @@
+format_version: 1
+code: vehicle-has-description
+name: Vehicles have a listing description
+blueprint: blueprints/vehicle
+enabled: true
+severity: info
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+# Sold and archived vehicles are locked, so a finding on them could never be resolved.
+predicate:
+  type: any_of
+  predicates:
+    - type: one_of
+      attribute_code: sale_status
+      values: [sold, archived]
+    - type: required
+      attribute_code: description

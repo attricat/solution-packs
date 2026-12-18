@@ -1,0 +1,199 @@
+format_version: 1
+code: bom
+name: "{{BOM}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["name", "bom_code", "product_revision", "currency", "bom_state"],
+    "properties": {"product_revision": {"type": "array", "minItems": 1}},
+    "x-attricat-checks": [
+      {
+        "code": "currency-matches-revision",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "product_revision",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "currency",
+            "op": "eq",
+            "subject_attribute_code": "currency"
+          }
+        }
+      },
+      {
+        "code": "revision-open-or-bom-released",
+        "predicate": {
+          "type": "any_of",
+          "predicates": [
+            {
+              "type": "linked",
+              "relationship_code": "product_revision",
+              "predicate": {
+                "type": "one_of",
+                "attribute_code": "revision_state",
+                "values": ["DRAFT", "REVIEW"]
+              }
+            },
+            {"type": "compare", "attribute_code": "bom_state", "op": "eq", "value": "RELEASED"}
+          ]
+        }
+      }
+    ]
+  }
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: bom_code
+    name: "{{Bom Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: product_revision
+    name: "{{Product Revision}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/product_revision
+    target_cardinality: one
+
+  - code: currency
+    name: "{{Currency}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["USD", "EUR", "GBP"]}'
+
+  - code: description
+    name: "{{Description}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: bom_state
+    name: "{{Bom State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["DRAFT", "RELEASED"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "DRAFT", "label": "{{Draft|status}}", "tone": "default"},
+            {
+              "code": "RELEASED",
+              "label": "{{Released|status}}",
+              "tone": "success",
+              "lock": "all",
+              "approval": {"covers": "all", "void_to": "DRAFT"}
+            }
+          ],
+          "transitions": [
+            {"from": null, "to": "DRAFT"},
+            {
+              "from": "DRAFT",
+              "to": "RELEASED",
+              "code": "release",
+              "permission": "records.publish",
+              "conditions": [
+                {
+                  "code": "nonempty",
+                  "predicate": {
+                    "type": "referenced_by",
+                    "blueprint_code": "bom_item",
+                    "relationship_code": "bom",
+                    "min": 1,
+                    "max": 1000
+                  }
+                },
+                {
+                  "code": "lines-released",
+                  "predicate": {
+                    "type": "referenced_by",
+                    "blueprint_code": "bom_item",
+                    "relationship_code": "bom",
+                    "max": 0,
+                    "predicate": {
+                      "type": "compare",
+                      "attribute_code": "line_state",
+                      "op": "ne",
+                      "value": "RELEASED"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "from": "RELEASED",
+              "to": "DRAFT",
+              "code": "correct",
+              "permission": "records.publish",
+              "conditions": [
+                {
+                  "code": "revision-draft",
+                  "predicate": {
+                    "type": "linked",
+                    "relationship_code": "product_revision",
+                    "predicate": {
+                      "type": "compare",
+                      "attribute_code": "revision_state",
+                      "op": "eq",
+                      "value": "DRAFT"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    default_value: DRAFT
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: name
+      - type: field
+        field: bom_code
+      - type: relationship_list
+        field: product_revision
+      - type: field
+        field: currency
+      - type: field
+        field: description
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: bom_state
+      - type: incoming_relationship_list
+        label: "{{BOM lines}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/bom_item
+            field: bom
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: bom_code
+      - field: currency
+      - field: description
+      - field: bom_state
+      - field: product_revision.name
+
+unique_keys:
+  - code: bom-code
+    attributes: [bom_code]

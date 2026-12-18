@@ -1,0 +1,65 @@
+format_version: 1
+code: classification
+name: "{{Classification}}"
+kind: record
+record_schema: '{"type": "object", "required": ["term_code", "term"], "properties": {}}'
+
+attributes:
+  - code: term_code
+    name: "{{Term Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: term
+    name: "{{Term}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: scheme
+    name: "{{Scheme}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: notes
+    name: "{{Notes}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [term_code, term]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: term_code
+      - type: field
+        field: term
+      - type: field
+        field: scheme
+      - type: field
+        field: notes
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: incoming_relationship_list
+        label: "{{Objects}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/collection-object
+            field: classifications
+  table:
+    type: table
+    columns:
+      - field: term_code
+      - field: term
+      - field: scheme
+
+unique_keys:
+  - code: term-code
+    attributes: [term_code]

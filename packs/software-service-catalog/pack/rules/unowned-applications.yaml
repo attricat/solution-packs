@@ -1,0 +1,25 @@
+format_version: 1
+code: unowned-applications
+name: An application in use has no owning team.
+blueprint: blueprints/software-application
+enabled: true
+severity: warning
+
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: lifecycle
+      op: eq
+      value: retired
+    - type: compare
+      attribute_code: ownership_status
+      op: eq
+      value: assigned
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

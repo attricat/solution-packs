@@ -1,0 +1,140 @@
+format_version: 1
+code: rendition
+name: "{{Rendition}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["name", "source_asset", "purpose", "registration_state"],
+    "properties": {"source_asset": {"type": "array", "minItems": 1}}
+  }
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: source_asset
+    name: "{{Source Asset}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/digital_asset
+
+  - code: purpose
+    name: "{{Purpose}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: rendition_file
+    name: "{{Rendition file}}"
+    value_type: file
+    context_editable: default
+    cardinality: one
+    max_bytes: 67108864
+
+  - code: technical_notes
+    name: "{{Technical Notes}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: registration_state
+    name: "{{Registration State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["draft", "ready", "retired"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "draft", "label": "{{Draft|status}}", "tone": "default"},
+            {
+              "code": "ready",
+              "label": "{{Ready|status}}",
+              "tone": "success",
+              "lock": "all",
+              "approval": {"covers": "all", "void_to": "draft"}
+            },
+            {"code": "retired", "label": "{{Retired|status}}", "tone": "default", "lock": "all"}
+          ],
+          "transitions": [
+            {"from": null, "to": "draft"},
+            {
+              "from": "draft",
+              "to": "ready",
+              "code": "register",
+              "permission": "records.publish",
+              "conditions": [
+                {
+                  "code": "registered-file",
+                  "predicate": {"type": "required", "attribute_code": "rendition_file"}
+                },
+                {
+                  "code": "technical-notes",
+                  "predicate": {"type": "required", "attribute_code": "technical_notes"}
+                },
+                {
+                  "code": "approved-source",
+                  "predicate": {
+                    "type": "linked",
+                    "relationship_code": "source_asset",
+                    "predicate": {
+                      "type": "all_of",
+                      "predicates": [
+                        {
+                          "type": "compare",
+                          "attribute_code": "approval_state",
+                          "op": "eq",
+                          "value": "approved"
+                        },
+                        {
+                          "type": "compare",
+                          "attribute_code": "dam_review_required",
+                          "op": "eq",
+                          "value": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {"from": "ready", "to": "draft", "code": "correct", "permission": "records.publish"},
+            {"from": "ready", "to": "retired", "code": "retire", "permission": "records.publish"}
+          ]
+        }
+      }
+    default_value: draft
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: name
+      - type: relationship_list
+        field: source_asset
+      - type: field
+        field: purpose
+      - type: field
+        field: rendition_file
+      - type: field
+        field: technical_notes
+      - type: field
+        field: registration_state
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: purpose
+      - field: technical_notes
+      - field: registration_state

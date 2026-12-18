@@ -1,0 +1,104 @@
+format_version: 2
+code: review-evidence-changes
+name: Re-review assessments after evidence changes
+enabled: true
+
+triggers:
+  - event_type: record.updated.v1
+    attributes:
+      - name
+      - record_state
+      - valid_from
+      - valid_until
+      - supplier
+      - scope_kind
+      - facility
+      - subject
+      - requirements
+      - statement
+      - issuer
+      - evidence_type
+      - requirement_state
+      - revision_label
+      - expected_evidence_kind
+
+  - event_type: attribute_value.changed.v1
+    attributes:
+      - name
+      - record_state
+      - valid_from
+      - valid_until
+      - supplier
+      - scope_kind
+      - facility
+      - subject
+      - requirements
+      - statement
+      - issuer
+      - evidence_type
+      - requirement_state
+      - revision_label
+      - expected_evidence_kind
+
+  - event_type: attribute_value.restored.v1
+    attributes:
+      - name
+      - record_state
+      - valid_from
+      - valid_until
+      - supplier
+      - scope_kind
+      - facility
+      - subject
+      - requirements
+      - statement
+      - issuer
+      - evidence_type
+      - requirement_state
+      - revision_label
+      - expected_evidence_kind
+
+  - event_type: relationship.changed.v1
+    attributes:
+      - name
+      - record_state
+      - valid_from
+      - valid_until
+      - supplier
+      - scope_kind
+      - facility
+      - subject
+      - requirements
+      - statement
+      - issuer
+      - evidence_type
+      - requirement_state
+      - revision_label
+      - expected_evidence_kind
+
+  - event_type: record.migrated.v1
+
+actions:
+  - type: referencing_records_update
+    relationship_attribute: compliance_certificates
+    max_targets: 100
+    actions:
+      - type: attribute_write
+        attribute_code: compliance_review_required
+        fixed: true
+
+  - type: referencing_records_update
+    relationship_attribute: compliance_declarations
+    max_targets: 100
+    actions:
+      - type: attribute_write
+        attribute_code: compliance_review_required
+        fixed: true
+
+  - type: referencing_records_update
+    relationship_attribute: compliance_requirement
+    max_targets: 100
+    actions:
+      - type: attribute_write
+        attribute_code: compliance_review_required
+        fixed: true

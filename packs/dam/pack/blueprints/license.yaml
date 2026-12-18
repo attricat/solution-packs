@@ -1,0 +1,270 @@
+format_version: 1
+code: license
+name: "{{License}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["name", "license_state", "perpetual", "allow_web", "allow_print", "allow_social"],
+    "properties": {},
+    "allOf": [
+      {
+        "if": {"properties": {"perpetual": {"const": false}}, "required": ["perpetual"]},
+        "then": {"required": ["valid_from", "valid_until"]}
+      },
+      {
+        "if": {"properties": {"perpetual": {"const": true}}, "required": ["perpetual"]},
+        "then": {"properties": {"valid_until": false}}
+      }
+    ],
+    "x-attricat-checks": [
+      {
+        "code": "ordered-license-dates",
+        "predicate": {
+          "type": "compare",
+          "attribute_code": "valid_from",
+          "op": "lte",
+          "other_attribute_code": "valid_until"
+        },
+        "message": "The inclusive license start must not follow its end."
+      }
+    ]
+  }
+
+attributes:
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: rights_holder
+    name: "{{Rights Holder}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/rights_holder
+
+  - code: evidence_summary
+    name: "{{Evidence Summary}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: evidence_files
+    name: "{{Evidence files}}"
+    value_type: file
+    context_editable: default
+    cardinality: many
+    max_bytes: 67108864
+
+  - code: valid_from
+    name: "{{Valid From}}"
+    value_type: date
+    context_editable: default
+
+  - code: valid_until
+    name: "{{Valid Until}}"
+    value_type: date
+    context_editable: default
+
+  - code: perpetual
+    name: "{{Perpetual}}"
+    value_type: boolean
+    context_editable: default
+    default_value: false
+
+  - code: allow_web
+    name: "{{Allow web}}"
+    value_type: boolean
+    context_editable: default
+    default_value: false
+
+  - code: allow_print
+    name: "{{Allow print}}"
+    value_type: boolean
+    context_editable: default
+    default_value: false
+
+  - code: allow_social
+    name: "{{Allow social}}"
+    value_type: boolean
+    context_editable: default
+    default_value: false
+
+  - code: attribution
+    name: "{{Attribution}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: territory
+    name: "{{Territory}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: restrictions
+    name: "{{Restrictions}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: review_notes
+    name: "{{Review Notes}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: review_date
+    name: "{{Review Date}}"
+    value_type: date
+    context_editable: default
+
+  - code: license_state
+    name: "{{License State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["draft", "reviewed", "revoked"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "draft", "label": "{{Draft|status}}", "tone": "default"},
+            {
+              "code": "reviewed",
+              "label": "{{Reviewed|status}}",
+              "tone": "success",
+              "lock": "all",
+              "approval": {"covers": "all", "void_to": "draft"}
+            },
+            {"code": "revoked", "label": "{{Revoked|status}}", "tone": "error", "lock": "all"}
+          ],
+          "transitions": [
+            {"from": null, "to": "draft"},
+            {
+              "from": "draft",
+              "to": "reviewed",
+              "code": "review",
+              "permission": "records.publish",
+              "conditions": [
+                {
+                  "code": "required-rights_holder",
+                  "predicate": {"type": "required", "attribute_code": "rights_holder"}
+                },
+                {
+                  "code": "required-evidence_summary",
+                  "predicate": {"type": "required", "attribute_code": "evidence_summary"}
+                },
+                {
+                  "code": "required-evidence_files",
+                  "predicate": {"type": "required", "attribute_code": "evidence_files"}
+                },
+                {
+                  "code": "required-valid_from",
+                  "predicate": {"type": "required", "attribute_code": "valid_from"}
+                },
+                {
+                  "code": "required-attribution",
+                  "predicate": {"type": "required", "attribute_code": "attribution"}
+                },
+                {
+                  "code": "required-territory",
+                  "predicate": {"type": "required", "attribute_code": "territory"}
+                },
+                {
+                  "code": "required-restrictions",
+                  "predicate": {"type": "required", "attribute_code": "restrictions"}
+                },
+                {
+                  "code": "required-review_notes",
+                  "predicate": {"type": "required", "attribute_code": "review_notes"}
+                },
+                {
+                  "code": "required-review_date",
+                  "predicate": {"type": "required", "attribute_code": "review_date"}
+                },
+                {
+                  "code": "review-not-in-future",
+                  "predicate": {
+                    "type": "relative_date",
+                    "attribute_code": "review_date",
+                    "op": "lte",
+                    "offset_days": 0
+                  }
+                },
+                {
+                  "code": "reviewed-holder",
+                  "predicate": {
+                    "type": "linked",
+                    "relationship_code": "rights_holder",
+                    "predicate": {"type": "required", "attribute_code": "name"}
+                  }
+                }
+              ]
+            },
+            {"from": "reviewed", "to": "draft", "code": "correct", "permission": "records.publish"},
+            {"from": "reviewed", "to": "revoked", "code": "revoke", "permission": "records.publish"}
+          ]
+        }
+      }
+    default_value: draft
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: name
+      - type: relationship_list
+        field: rights_holder
+      - type: field
+        field: evidence_summary
+      - type: field
+        field: evidence_files
+      - type: field
+        field: valid_from
+      - type: field
+        field: valid_until
+      - type: field
+        field: perpetual
+      - type: field
+        field: allow_web
+      - type: field
+        field: allow_print
+      - type: field
+        field: allow_social
+      - type: field
+        field: attribution
+      - type: field
+        field: territory
+      - type: field
+        field: restrictions
+      - type: field
+        field: review_notes
+      - type: field
+        field: review_date
+      - type: field
+        field: license_state
+      - type: incoming_relationship_list
+        label: "{{Assets}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/digital_asset
+            field: dam_licenses
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: evidence_summary
+      - field: valid_from
+      - field: valid_until
+      - field: perpetual
+      - field: allow_web
+      - field: allow_print
+      - field: allow_social

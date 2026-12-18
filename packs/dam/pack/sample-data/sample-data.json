@@ -1,0 +1,497 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_sample_data",
+  "classification": "synthetic",
+  "records": [
+    {
+      "key": "sample-records/studio",
+      "blueprint": "blueprints/rights_holder",
+      "facts": [
+        {
+          "attribute": "blueprints/rights_holder/attributes/name",
+          "value": "Sample Lantern Studio"
+        },
+        {
+          "attribute": "blueprints/rights_holder/attributes/holder_kind",
+          "value": "organization"
+        },
+        {
+          "attribute": "blueprints/rights_holder/attributes/notes",
+          "value": "Fictional rights holder for a training exercise"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/launch",
+      "blueprint": "blueprints/collection",
+      "facts": [
+        {
+          "attribute": "blueprints/collection/attributes/name",
+          "value": "Sample Autumn Launch"
+        },
+        {
+          "attribute": "blueprints/collection/attributes/description",
+          "value": "Fictional media collection for a training exercise"
+        },
+        {
+          "attribute": "blueprints/collection/attributes/purpose",
+          "value": "Sample campaign review"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/license-current",
+      "blueprint": "blueprints/license",
+      "facts": [
+        {
+          "attribute": "blueprints/license/attributes/name",
+          "value": "Sample current web license"
+        },
+        {
+          "attribute": "blueprints/license/attributes/evidence_summary",
+          "value": "Fictional recorded terms for a training exercise"
+        },
+        {
+          "attribute": "blueprints/license/attributes/valid_from",
+          "value": "2020-01-01"
+        },
+        {
+          "attribute": "blueprints/license/attributes/valid_until",
+          "value": "2099-12-31"
+        },
+        {
+          "attribute": "blueprints/license/attributes/allow_web",
+          "value": true
+        },
+        {
+          "attribute": "blueprints/license/attributes/attribution",
+          "value": "Credit Sample Lantern Studio"
+        },
+        {
+          "attribute": "blueprints/license/attributes/territory",
+          "value": "Sample North region"
+        },
+        {
+          "attribute": "blueprints/license/attributes/restrictions",
+          "value": "Fictional training use only"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/license/attributes/rights_holder",
+          "targets": [
+            "sample-records/studio"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "attribute": "blueprints/license/attributes/evidence_files",
+          "files": [
+            {
+              "path": "sample-data/files/sample-media.txt",
+              "filename": "Sample media.txt",
+              "media_type": "text/plain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/license-future",
+      "blueprint": "blueprints/license",
+      "facts": [
+        {
+          "attribute": "blueprints/license/attributes/name",
+          "value": "Sample future web license"
+        },
+        {
+          "attribute": "blueprints/license/attributes/evidence_summary",
+          "value": "Fictional recorded terms for a training exercise"
+        },
+        {
+          "attribute": "blueprints/license/attributes/valid_from",
+          "value": "2090-01-01"
+        },
+        {
+          "attribute": "blueprints/license/attributes/valid_until",
+          "value": "2099-12-31"
+        },
+        {
+          "attribute": "blueprints/license/attributes/allow_web",
+          "value": true
+        },
+        {
+          "attribute": "blueprints/license/attributes/attribution",
+          "value": "Credit Sample Lantern Studio"
+        },
+        {
+          "attribute": "blueprints/license/attributes/territory",
+          "value": "Sample North region"
+        },
+        {
+          "attribute": "blueprints/license/attributes/restrictions",
+          "value": "Fictional training use only"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/license/attributes/rights_holder",
+          "targets": [
+            "sample-records/studio"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "attribute": "blueprints/license/attributes/evidence_files",
+          "files": [
+            {
+              "path": "sample-data/files/sample-media.txt",
+              "filename": "Sample media.txt",
+              "media_type": "text/plain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/license-expired",
+      "blueprint": "blueprints/license",
+      "facts": [
+        {
+          "attribute": "blueprints/license/attributes/name",
+          "value": "Sample expired web license"
+        },
+        {
+          "attribute": "blueprints/license/attributes/evidence_summary",
+          "value": "Fictional recorded terms for a training exercise"
+        },
+        {
+          "attribute": "blueprints/license/attributes/valid_from",
+          "value": "2000-01-01"
+        },
+        {
+          "attribute": "blueprints/license/attributes/valid_until",
+          "value": "2001-12-31"
+        },
+        {
+          "attribute": "blueprints/license/attributes/allow_web",
+          "value": true
+        },
+        {
+          "attribute": "blueprints/license/attributes/attribution",
+          "value": "Credit Sample Lantern Studio"
+        },
+        {
+          "attribute": "blueprints/license/attributes/territory",
+          "value": "Sample North region"
+        },
+        {
+          "attribute": "blueprints/license/attributes/restrictions",
+          "value": "Fictional training use only"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/license/attributes/rights_holder",
+          "targets": [
+            "sample-records/studio"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "attribute": "blueprints/license/attributes/evidence_files",
+          "files": [
+            {
+              "path": "sample-data/files/sample-media.txt",
+              "filename": "Sample media.txt",
+              "media_type": "text/plain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/license-missing",
+      "blueprint": "blueprints/license",
+      "facts": [
+        {
+          "attribute": "blueprints/license/attributes/name",
+          "value": "Sample missing evidence license"
+        },
+        {
+          "attribute": "blueprints/license/attributes/valid_from",
+          "value": "2020-01-01"
+        },
+        {
+          "attribute": "blueprints/license/attributes/valid_until",
+          "value": "2099-12-31"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/license/attributes/rights_holder",
+          "targets": [
+            "sample-records/studio"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/asset-current",
+      "blueprint": "blueprints/digital_asset",
+      "facts": [
+        {
+          "attribute": "blueprints/digital_asset/attributes/title",
+          "value": "Sample current launch note"
+        },
+        {
+          "attribute": "blueprints/digital_asset/attributes/description",
+          "value": "Fictional launch note for training"
+        },
+        {
+          "attribute": "blueprints/digital_asset/attributes/keywords",
+          "value": "sample lantern launch current"
+        },
+        {
+          "attribute": "blueprints/digital_asset/attributes/media_kind",
+          "value": "document"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/digital_asset/attributes/collections",
+          "targets": [
+            "sample-records/launch"
+          ]
+        },
+        {
+          "attribute": "blueprints/digital_asset/attributes/dam_licenses",
+          "targets": [
+            "sample-records/license-current"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "attribute": "blueprints/digital_asset/attributes/original_file",
+          "files": [
+            {
+              "path": "sample-data/files/sample-media.txt",
+              "filename": "Sample media.txt",
+              "media_type": "text/plain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/asset-future",
+      "blueprint": "blueprints/digital_asset",
+      "facts": [
+        {
+          "attribute": "blueprints/digital_asset/attributes/title",
+          "value": "Sample future launch note"
+        },
+        {
+          "attribute": "blueprints/digital_asset/attributes/description",
+          "value": "Fictional launch note for training"
+        },
+        {
+          "attribute": "blueprints/digital_asset/attributes/keywords",
+          "value": "sample lantern launch future"
+        },
+        {
+          "attribute": "blueprints/digital_asset/attributes/media_kind",
+          "value": "document"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/digital_asset/attributes/collections",
+          "targets": [
+            "sample-records/launch"
+          ]
+        },
+        {
+          "attribute": "blueprints/digital_asset/attributes/dam_licenses",
+          "targets": [
+            "sample-records/license-future"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "attribute": "blueprints/digital_asset/attributes/original_file",
+          "files": [
+            {
+              "path": "sample-data/files/sample-media.txt",
+              "filename": "Sample media.txt",
+              "media_type": "text/plain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/asset-expired",
+      "blueprint": "blueprints/digital_asset",
+      "facts": [
+        {
+          "attribute": "blueprints/digital_asset/attributes/title",
+          "value": "Sample expired launch note"
+        },
+        {
+          "attribute": "blueprints/digital_asset/attributes/description",
+          "value": "Fictional launch note for training"
+        },
+        {
+          "attribute": "blueprints/digital_asset/attributes/keywords",
+          "value": "sample lantern launch expired"
+        },
+        {
+          "attribute": "blueprints/digital_asset/attributes/media_kind",
+          "value": "document"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/digital_asset/attributes/collections",
+          "targets": [
+            "sample-records/launch"
+          ]
+        },
+        {
+          "attribute": "blueprints/digital_asset/attributes/dam_licenses",
+          "targets": [
+            "sample-records/license-expired"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "attribute": "blueprints/digital_asset/attributes/original_file",
+          "files": [
+            {
+              "path": "sample-data/files/sample-media.txt",
+              "filename": "Sample media.txt",
+              "media_type": "text/plain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/asset-missing",
+      "blueprint": "blueprints/digital_asset",
+      "facts": [
+        {
+          "attribute": "blueprints/digital_asset/attributes/title",
+          "value": "Sample missing launch note"
+        },
+        {
+          "attribute": "blueprints/digital_asset/attributes/description",
+          "value": "Fictional launch note for training"
+        },
+        {
+          "attribute": "blueprints/digital_asset/attributes/keywords",
+          "value": "sample lantern launch missing"
+        },
+        {
+          "attribute": "blueprints/digital_asset/attributes/media_kind",
+          "value": "document"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/digital_asset/attributes/collections",
+          "targets": [
+            "sample-records/launch"
+          ]
+        },
+        {
+          "attribute": "blueprints/digital_asset/attributes/dam_licenses",
+          "targets": [
+            "sample-records/license-missing"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "attribute": "blueprints/digital_asset/attributes/original_file",
+          "files": [
+            {
+              "path": "sample-data/files/sample-media.txt",
+              "filename": "Sample media.txt",
+              "media_type": "text/plain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/asset-incomplete",
+      "blueprint": "blueprints/digital_asset",
+      "facts": [
+        {
+          "attribute": "blueprints/digital_asset/attributes/title",
+          "value": "Sample incomplete launch note"
+        },
+        {
+          "attribute": "blueprints/digital_asset/attributes/media_kind",
+          "value": "document"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/digital_asset/attributes/collections",
+          "targets": [
+            "sample-records/launch"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sample-records/rendition",
+      "blueprint": "blueprints/rendition",
+      "facts": [
+        {
+          "attribute": "blueprints/rendition/attributes/name",
+          "value": "Sample plain text rendition"
+        },
+        {
+          "attribute": "blueprints/rendition/attributes/purpose",
+          "value": "Fictional accessible copy"
+        },
+        {
+          "attribute": "blueprints/rendition/attributes/technical_notes",
+          "value": "Manually registered plain text training file"
+        }
+      ],
+      "relationships": [
+        {
+          "attribute": "blueprints/rendition/attributes/source_asset",
+          "targets": [
+            "sample-records/asset-current"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "attribute": "blueprints/rendition/attributes/rendition_file",
+          "files": [
+            {
+              "path": "sample-data/files/sample-media.txt",
+              "filename": "Sample media.txt",
+              "media_type": "text/plain"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

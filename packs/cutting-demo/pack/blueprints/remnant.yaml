@@ -1,0 +1,49 @@
+format_version: 1
+code: remnant
+name: Pozostałość
+description: Użytkowy kawałek sztangi lub arkusza, który wraca do magazynu. Tworzy go planer cięcia.
+kind: record
+record_schema: '{"type": "object", "required": ["name", "length_mm"]}'
+views:
+  dropdown_option: {type: dropdown_option, fields: [name, code]}
+  table:
+    type: table
+    columns: [{field: code}, {field: name}, {field: material}, {field: length_mm}, {field: width_mm}, {field: unit_weight_kg}]
+unique_keys:
+  - {code: code, attributes: [code]}
+attributes:
+  - code: code
+    name: Kod
+    value_type: string
+    generated:
+      format: 'POZ-{n:05}'
+  - code: name
+    name: Nazwa
+    value_type: string
+  - code: material
+    name: Materiał
+    description: Sztanga lub arkusz, z którego pochodzi.
+    value_type: relationship
+    target_blueprints: [blueprints/profile, blueprints/sheet]
+    cardinality: one
+  - code: section
+    name: Przekrój
+    value_type: string
+  - code: grade
+    name: Gatunek
+    value_type: relationship
+    target_blueprint: blueprints/material_grade
+    cardinality: one
+  - code: thickness_mm
+    name: Grubość [mm]
+    value_type: number
+  - code: length_mm
+    name: Długość [mm]
+    value_type: number
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'
+  - code: width_mm
+    name: Szerokość [mm]
+    value_type: number
+  - code: unit_weight_kg
+    name: Masa [kg]
+    value_type: number

@@ -1,0 +1,47 @@
+format_version: 1
+code: customer_order
+name: Zamówienie klienta
+kind: record
+record_schema: '{"type": "object", "required": ["number", "customer", "status"]}'
+views:
+  dropdown_option: {type: dropdown_option, fields: [number]}
+  table:
+    type: table
+    columns: [{field: number}, {field: customer.name}, {field: status}, {field: due_date}]
+  detail:
+    type: stack
+    # Shown when the cutting planner extension is installed.
+    extensions: [attricat-extension-cutting-planner/plan-tab]
+    children:
+      - {type: field, field: number}
+      - {type: relationship_list, field: customer}
+      - {type: field, field: status}
+      - {type: field, field: due_date}
+      - type: incoming_relationship_list
+        label: Pozycje
+        display: table
+        editable: true
+        columns: [item, quantity]
+        relationships:
+          - {source_blueprint: blueprints/customer_order_line, field: customer_order}
+        page_size: 50
+unique_keys:
+  - {code: number, attributes: [number]}
+attributes:
+  - code: number
+    name: Numer
+    value_type: string
+  - code: customer
+    name: Klient
+    value_type: relationship
+    target_blueprint: blueprints/customer
+    cardinality: one
+  - code: status
+    name: Status
+    value_type: string
+    value_schema: |-
+      {"type": "string", "enum": ["new", "accepted", "in_production", "done", "cancelled"],
+       "x-attricat-enum-labels": {"new": "Nowe", "accepted": "Przyjęte", "in_production": "W produkcji", "done": "Zrealizowane", "cancelled": "Anulowane"}}
+  - code: due_date
+    name: Termin
+    value_type: date

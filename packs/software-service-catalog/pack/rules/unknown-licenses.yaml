@@ -1,0 +1,25 @@
+format_version: 1
+code: unknown-licenses
+name: An application in use has no license review.
+blueprint: blueprints/software-application
+enabled: true
+severity: warning
+
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: lifecycle
+      op: eq
+      value: retired
+    - type: compare
+      attribute_code: license_review
+      op: ne
+      value: unknown
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

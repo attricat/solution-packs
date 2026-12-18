@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://attricat.com/contracts/solution-pack-saved-search-v1.schema.json",
+  "title": "Attricat solution-pack saved search v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_version",
+    "kind",
+    "name",
+    "state"
+  ],
+  "properties": {
+    "format_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "solution_pack_saved_search"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^\\S(?:.*\\S)?$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blueprint"
+      ],
+      "$comment": "Runtime also resolves blueprint, context, field, and targetBlueprint references against the pack. Fields follow at most three single-target relationship hops, a facet targetBlueprint must be a target of its relationship, and a facet hierarchyField must be a self-targeting relationship of its target (of the searched blueprint with ownTree). Every browseBy hop must have a single target blueprint and, on a path of several hops, cardinality one.",
+      "properties": {
+        "blueprint": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^blueprints/[a-z][a-z0-9_-]*$"
+        },
+        "context": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^contexts/[a-z][a-z0-9_-]*$"
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "allVersions": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "sort": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "direction"
+          ],
+          "properties": {
+            "field": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+){0,3}$"
+            },
+            "direction": {
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        },
+        "attributeFilters": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field",
+              "operator",
+              "value"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "operator": {
+                      "const": "is_set"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            ],
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+){0,3}$"
+              },
+              "operator": {
+                "enum": [
+                  "eq",
+                  "contains",
+                  "starts_with",
+                  "gt",
+                  "gte",
+                  "lt",
+                  "lte",
+                  "is_set"
+                ]
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            }
+          }
+        },
+        "relationshipFacets": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field"
+            ],
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+){0,2}$"
+              },
+              "targetBlueprint": {
+                "type": "string",
+                "maxLength": 128,
+                "pattern": "^blueprints/[a-z][a-z0-9_-]*$"
+              },
+              "hierarchyField": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "ownTree": {
+                "const": true
+              }
+            }
+          }
+        },
+        "browseBy": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+){0,2}$"
+            },
+            {
+              "const": false
+            }
+          ]
+        }
+      }
+    }
+  }
+}

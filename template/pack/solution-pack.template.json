@@ -1,0 +1,24 @@
+{
+  "manifest_version": 1,
+  "id": "attricat.solution-pack-example",
+  "name": "Solution Pack Example",
+  "version": "0.1.0",
+  "description": "A small Item and Category foundation for authoring new solution packs.",
+  "attricat": { "host_api": ">=1.0.0, <2.0.0" },
+  "resources": {
+    "blueprints": [
+      { "key": "blueprints/category", "path": "blueprints/category.yaml", "required": true },
+      { "key": "blueprints/item", "path": "blueprints/item.yaml", "required": true }
+    ],
+    "workspace_settings": [
+      { "key": "workspace/explore-navigation", "path": "workspace/explore-navigation.json", "required": true }
+    ],
+    "sample_data": { "key": "sample-data/default", "path": "sample-data/sample-data.json" }
+  },
+  "documentation": {
+    "readme": { "path": "README.md" },
+    "release_notes": { "path": "RELEASE_NOTES.md" },
+    "setup_checklist": { "path": "setup/checklist.json" }
+  },
+  "checks": { "path": "checks/checks.json" }
+}

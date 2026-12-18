@@ -1,0 +1,205 @@
+format_version: 1
+code: accession
+name: "{{Accession}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["accession_number", "acquisition_method", "accession_state"],
+    "properties": {}
+  }
+
+attributes:
+  - code: accession_number
+    name: "{{Accession Number}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: acquisition_date
+    name: "{{Acquisition Date}}"
+    value_type: date
+    context_editable: default
+
+  - code: acquisition_method
+    name: "{{Acquisition Method}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["gift", "purchase", "bequest", "transfer", "field_collection", "exchange"]
+      }
+
+  - code: legal_basis
+    name: "{{Legal Basis}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+  - code: evidence
+    name: "{{Evidence}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+  - code: evidence_files
+    name: "{{Evidence Files}}"
+    value_type: file
+    context_editable: default
+    cardinality: many
+    allowed_mime_groups: [application/pdf, text/plain, image]
+    allowed_extensions: [pdf, txt, jpg, jpeg, png, webp]
+    max_bytes: 16777216
+
+  - code: source
+    name: "{{Source}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/party
+
+  - code: responsible
+    name: "{{Responsible}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/party
+
+  - code: correction_note
+    name: "{{Correction Note}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 20000, "pattern": "\\S"}'
+
+  - code: accession_state
+    name: "{{Accession State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["draft", "recorded", "cancelled"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "draft", "label": "{{Draft|status}}", "tone": "default"},
+            {"code": "recorded", "label": "{{Recorded|status}}", "tone": "success", "lock": "all"},
+            {"code": "cancelled", "label": "{{Cancelled|status}}", "tone": "default", "lock": "all"}
+          ],
+          "transitions": [
+            {"from": null, "to": "draft"},
+            {
+              "from": "draft",
+              "to": "recorded",
+              "code": "record",
+              "conditions": [
+                {
+                  "code": "required-acquisition_date",
+                  "predicate": {"type": "required", "attribute_code": "acquisition_date"},
+                  "message": "Record acquisition date before this transition."
+                },
+                {
+                  "code": "required-legal_basis",
+                  "predicate": {"type": "required", "attribute_code": "legal_basis"},
+                  "message": "Record legal basis before this transition."
+                },
+                {
+                  "code": "required-evidence",
+                  "predicate": {"type": "required", "attribute_code": "evidence"},
+                  "message": "Record evidence before this transition."
+                },
+                {
+                  "code": "required-source",
+                  "predicate": {"type": "required", "attribute_code": "source"},
+                  "message": "Record source before this transition."
+                },
+                {
+                  "code": "required-responsible",
+                  "predicate": {"type": "required", "attribute_code": "responsible"},
+                  "message": "Record responsible before this transition."
+                },
+                {
+                  "code": "acquired-not-future",
+                  "predicate": {
+                    "type": "relative_date",
+                    "attribute_code": "acquisition_date",
+                    "op": "lte",
+                    "offset_days": 0
+                  },
+                  "message": "The acquisition date cannot be in the future."
+                }
+              ],
+              "permission": "records.publish"
+            },
+            {
+              "from": "draft",
+              "to": "cancelled",
+              "code": "cancel",
+              "conditions": [
+                {
+                  "code": "required-correction_note",
+                  "predicate": {"type": "required", "attribute_code": "correction_note"},
+                  "message": "Record correction note before this transition."
+                }
+              ]
+            },
+            {"from": "recorded", "to": "draft", "code": "correct", "permission": "records.publish"}
+          ]
+        }
+      }
+    default_value: draft
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [accession_number, acquisition_method]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: accession_number
+      - type: field
+        field: acquisition_date
+      - type: field
+        field: acquisition_method
+      - type: field
+        field: legal_basis
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: evidence
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: evidence_files
+      - type: relationship_list
+        field: source
+      - type: relationship_list
+        field: responsible
+      - type: field
+        field: correction_note
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: accession_state
+      - type: incoming_relationship_list
+        label: "{{Accessioned objects}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/collection-object
+            field: accession
+  table:
+    type: table
+    columns:
+      - field: accession_number
+      - field: acquisition_date
+      - field: acquisition_method
+      - field: accession_state
+
+unique_keys:
+  - code: accession-number
+    attributes: [accession_number]

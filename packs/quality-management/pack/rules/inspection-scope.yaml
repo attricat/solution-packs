@@ -1,0 +1,22 @@
+format_version: 1
+code: inspection-scope
+name: Review inspection and specification product scope.
+blueprint: blueprints/inspection
+enabled: true
+severity: warning
+
+predicate:
+  type: linked
+  relationship_code: specification
+  predicate:
+    type: compare
+    attribute_code: product_revision
+    op: eq
+    subject_attribute_code: product_revision
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

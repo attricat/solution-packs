@@ -1,0 +1,310 @@
+format_version: 1
+code: environmental-declaration
+name: "{{Environmental Declaration}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": [
+      "declaration_code", "version_label", "name", "specification", "issuer", "methodology",
+      "methodology_version", "system_boundary", "geography", "period_from", "period_until",
+      "declared_quantity", "declared_unit", "valid_from", "valid_until", "review_state"
+    ],
+    "properties": {"specification": {"type": "array", "minItems": 1}},
+    "x-attricat-checks": [
+      {
+        "code": "ordered-validity",
+        "predicate": {
+          "type": "compare",
+          "attribute_code": "valid_until",
+          "op": "gte",
+          "other_attribute_code": "valid_from"
+        }
+      },
+      {
+        "code": "ordered-reporting-period",
+        "predicate": {
+          "type": "compare",
+          "attribute_code": "period_until",
+          "op": "gte",
+          "other_attribute_code": "period_from"
+        }
+      }
+    ]
+  }
+
+attributes:
+  - code: declaration_code
+    name: "{{Declaration Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: version_label
+    name: "{{Version Label}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: name
+    name: "{{Name}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: specification
+    name: "{{Specification}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/material-specification
+
+  - code: issuer
+    name: "{{Issuer}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: methodology
+    name: "{{Methodology}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: methodology_version
+    name: "{{Methodology Version}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: system_boundary
+    name: "{{System Boundary}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["cradle_to_gate", "cradle_to_grave", "gate_to_gate", "other"]
+      }
+
+  - code: boundary_description
+    name: "{{Boundary Description}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: geography
+    name: "{{Geography}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: period_from
+    name: "{{Period From}}"
+    value_type: date
+    context_editable: default
+
+  - code: period_until
+    name: "{{Period Until}}"
+    value_type: date
+    context_editable: default
+
+  - code: declared_quantity
+    name: "{{Declared Quantity}}"
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'
+
+  - code: declared_unit
+    name: "{{Declared Unit}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["g", "kg", "ml", "l", "pcs"]}'
+
+  - code: valid_from
+    name: "{{Valid From}}"
+    value_type: date
+    context_editable: default
+
+  - code: valid_until
+    name: "{{Valid Until}}"
+    value_type: date
+    context_editable: default
+
+  - code: source_reference
+    name: "{{Source Reference}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: provenance
+    name: "{{Provenance}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: source_url
+    name: "{{Source Url}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "pattern": "^https?://[^\\s]+$"}'
+
+  - code: source_files
+    name: "{{Source files}}"
+    value_type: file
+    context_editable: default
+    cardinality: many
+    allowed_extensions: [pdf, txt]
+    allowed_mime_groups: [application/pdf, text]
+    max_bytes: 8388608
+
+  - code: assumptions
+    name: "{{Assumptions}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: uncertainty
+    name: "{{Uncertainty}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: review_date
+    name: "{{Review Date}}"
+    value_type: date
+    context_editable: default
+
+  - code: reviewer_reference
+    name: "{{Reviewer Reference}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: review_state
+    name: "{{Review State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["draft", "reviewed", "superseded"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "draft", "label": "{{Draft|status}}", "tone": "default"},
+            {
+              "code": "reviewed",
+              "label": "{{Reviewed|status}}",
+              "tone": "info",
+              "approval": {"covers": "all", "void_to": "draft"}
+            },
+            {"code": "superseded", "label": "{{Superseded|status}}", "tone": "default"}
+          ],
+          "transitions": [
+            {"from": null, "to": "draft"},
+            {
+              "from": "draft",
+              "to": "reviewed",
+              "code": "record_review",
+              "conditions": [
+                {
+                  "code": "review-metadata",
+                  "predicate": {
+                    "type": "all_of",
+                    "predicates": [
+                      {"type": "required", "attribute_code": "source_reference"},
+                      {"type": "required", "attribute_code": "provenance"},
+                      {"type": "required", "attribute_code": "assumptions"},
+                      {"type": "required", "attribute_code": "uncertainty"},
+                      {"type": "required", "attribute_code": "boundary_description"},
+                      {"type": "required", "attribute_code": "review_date"},
+                      {"type": "required", "attribute_code": "reviewer_reference"}
+                    ]
+                  }
+                }
+              ]
+            },
+            {"from": "reviewed", "to": "draft"},
+            {"from": "draft", "to": "superseded"},
+            {"from": "reviewed", "to": "superseded"}
+          ]
+        }
+      }
+    default_value: draft
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [name]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: declaration_code
+      - type: field
+        field: version_label
+      - type: field
+        field: name
+      - type: relationship_list
+        field: specification
+      - type: field
+        field: issuer
+      - type: field
+        field: methodology
+      - type: field
+        field: methodology_version
+      - type: field
+        field: system_boundary
+      - type: field
+        field: boundary_description
+      - type: field
+        field: geography
+      - type: field
+        field: period_from
+      - type: field
+        field: period_until
+      - type: field
+        field: declared_quantity
+      - type: field
+        field: declared_unit
+      - type: field
+        field: valid_from
+      - type: field
+        field: valid_until
+      - type: field
+        field: source_reference
+      - type: field
+        field: provenance
+      - type: field
+        field: source_url
+        component:
+          id: attricat.url_display
+          version: 1
+      - type: field
+        field: source_files
+      - type: field
+        field: assumptions
+      - type: field
+        field: uncertainty
+      - type: field
+        field: review_date
+      - type: field
+        field: reviewer_reference
+      - type: field
+        field: review_state
+  table:
+    type: table
+    columns:
+      - field: name
+      - field: specification.name
+      - field: methodology
+      - field: system_boundary
+      - field: declared_quantity
+      - field: declared_unit
+      - field: valid_until
+      - field: review_state
+
+unique_keys:
+  - code: declaration-version
+    attributes: [specification, declaration_code, version_label]

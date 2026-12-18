@@ -1,0 +1,11 @@
+# Solution-pack index and authoring docs
+
+- This repository is public and MIT licensed. It holds Attricat's public solution packs: the starter in `template/`, domain and demonstration packs in `packs/<name>/`, and the authoring guides in `docs/`. Each pack folder is a self-contained pnpm project with its own lockfile and `AGENTS.md`; run its commands from that folder. New packs start as a copy of `template/`.
+- Pack-authoring documentation, examples and design proposals live here. The Core repository and the Attricat docs site cover installing and operating packs only; do not copy these guides there.
+- Never store anything specific to a customer here: names, domains, data, requirements, business rules, configuration or deployment notes. Customer-specific packs belong in the private `solution-packs-custom` repository.
+- Keep the docs consistent with the contract snapshot pinned in `template/contracts/README.md`. When the snapshot changes, update both.
+- Do not promise changes to existing contexts or channels, updates to created resources, or managed ownership: these are not shipped capabilities. Keep proposals in `docs/solution-packs-future.md`, clearly marked as not implemented.
+- Keep one page per pack under `packs/`, linked from README.md. Base each page on the pack's implementation-plan issue, keep its sources, plan, and domain-issue links, and make it answer basic questions without following them. Write Core issues as `attricat#NNN` links; a bare `#NNN` links to this repository.
+- Packs may keep a fixture generator in `generator/` that loads data through the API after installation. Follow `docs/solution-pack-fixture-generators.md`: the shared run contract (`pnpm fixtures --worktree <path>`, sample-owner sign-in, `--install`), determinism, real transitions, and offline tests. Generators are never packaged.
+- CI is `.github/workflows/ci.yml`, which finds every `template` and `packs/*/` folder a change touches and runs `pnpm verify` there, and `.github/workflows/release.yml`, which releases one pack from a `<folder>-v<version>` tag. Pack folders keep no `.github/`.
+- Third-party material keeps its own licence and must be listed in the root `LICENSE`; add an attribution file next to any image or other asset you did not create.

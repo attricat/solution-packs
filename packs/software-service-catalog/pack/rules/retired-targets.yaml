@@ -1,0 +1,22 @@
+format_version: 1
+code: retired-targets
+name: Something still depends on a retired application, service or API.
+blueprint: blueprints/dependency
+enabled: true
+severity: warning
+
+predicate:
+  type: linked
+  relationship_code: target
+  predicate:
+    type: compare
+    attribute_code: lifecycle
+    op: ne
+    value: retired
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

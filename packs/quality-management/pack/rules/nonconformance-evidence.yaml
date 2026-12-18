@@ -1,0 +1,64 @@
+format_version: 1
+code: nonconformance-evidence
+name: Review nonconformance scope and recorded failed evidence.
+blueprint: blueprints/nonconformance
+enabled: true
+severity: warning
+
+predicate:
+  type: all_of
+  predicates:
+    - type: linked
+      relationship_code: inspection
+      predicate:
+        type: compare
+        attribute_code: product_revision
+        op: eq
+        subject_attribute_code: product_revision
+    - type: linked
+      relationship_code: inspection
+      predicate:
+        type: compare
+        attribute_code: supplier
+        op: eq
+        subject_attribute_code: supplier
+    - type: linked
+      relationship_code: failed_results
+      predicate:
+        type: compare
+        attribute_code: inspection
+        op: eq
+        subject_attribute_code: inspection
+    - type: any_of
+      predicates:
+        - type: compare
+          attribute_code: nc_state
+          op: eq
+          value: open
+        - type: linked
+          relationship_code: failed_results
+          predicate:
+            type: compare
+            attribute_code: outcome
+            op: eq
+            value: fail
+    - type: any_of
+      predicates:
+        - type: compare
+          attribute_code: nc_state
+          op: eq
+          value: open
+        - type: linked
+          relationship_code: failed_results
+          predicate:
+            type: compare
+            attribute_code: result_state
+            op: eq
+            value: recorded
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

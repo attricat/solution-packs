@@ -1,0 +1,25 @@
+format_version: 1
+code: vehicle-sold-handover
+name: Queue sold vehicles for handover
+enabled: true
+
+triggers:
+  - event_type: attribute_value.changed.v1
+    attributes: [sale_status]
+    facts:
+      facts.0.attribute_code: sale_status
+      facts.0.after_value: sold
+
+  - event_type: record.updated.v1
+    attributes: [sale_status]
+    facts:
+      facts.0.attribute_code: sale_status
+      facts.0.after_value: sold
+
+actions:
+  - type: system_tags_add
+    tags: [handover-pending]
+
+  - type: system_metadata_merge
+    values:
+      handover_state: pending

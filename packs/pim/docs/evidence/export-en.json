@@ -1,0 +1,70 @@
+{
+  "schema_version": "attricat.pim.export.v1",
+  "policy_version": "0.1.0",
+  "channel": {
+    "code": "WEB",
+    "name": "Sample Web Channel"
+  },
+  "market": {
+    "code": "US",
+    "name": "Sample US Market",
+    "locale": "en-US"
+  },
+  "products": [
+    {
+      "code": "PIM-MUG-200",
+      "name": "Sample mug",
+      "title": "Sample ceramic mug",
+      "description_markdown": "Fictional **ceramic mug** description.",
+      "brand": {
+        "code": "PIM-BRAND",
+        "name": "Sample North Studio"
+      },
+      "category": {
+        "code": "PIM-DRINKWARE",
+        "name": "Sample drinkware category"
+      },
+      "profile": "drinkware",
+      "variants": [
+        {
+          "sku": "SKU-2001",
+          "color_name": "White",
+          "color_hex": "#FFFFFF",
+          "capacity": {
+            "value": 350,
+            "unit": "mL"
+          }
+        }
+      ]
+    },
+    {
+      "code": "PIM-TEE-200",
+      "name": "Sample tee",
+      "title": "Sample cotton tee",
+      "description_markdown": "Fictional **cotton tee** description.",
+      "brand": {
+        "code": "PIM-BRAND",
+        "name": "Sample North Studio"
+      },
+      "category": {
+        "code": "PIM-APPAREL",
+        "name": "Sample apparel category"
+      },
+      "profile": "apparel",
+      "variants": [
+        {
+          "sku": "SKU-1001",
+          "color_name": "Blue",
+          "color_hex": "#1565C0",
+          "size": "S"
+        },
+        {
+          "sku": "SKU-1002",
+          "color_name": "Red",
+          "color_hex": "#C62828",
+          "size": "M"
+        }
+      ]
+    }
+  ]
+}

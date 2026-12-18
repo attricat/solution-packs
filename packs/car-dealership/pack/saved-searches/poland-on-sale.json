@@ -1,0 +1,12 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Poland: discounted vehicles",
+  "description": "Vehicles on sale, with Polish prices in PLN",
+  "state": {
+    "blueprint": "blueprints/vehicle",
+    "context": "contexts/pl",
+    "attributeFilters": [{"field": "on_sale", "operator": "eq", "value": true}],
+    "sort": {"field": "sale_price", "direction": "asc"}
+  }
+}

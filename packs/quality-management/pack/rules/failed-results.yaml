@@ -1,0 +1,25 @@
+format_version: 1
+code: failed-results
+name: Recorded failed result requires operational nonconformance review; none is created automatically.
+blueprint: blueprints/test-result
+enabled: true
+severity: warning
+
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: result_state
+      op: ne
+      value: recorded
+    - type: compare
+      attribute_code: outcome
+      op: ne
+      value: fail
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

@@ -1,0 +1,129 @@
+format_version: 1
+code: stock_item
+name: "{{Stock item}}"
+description: "{{The stock level of one product or material. Receipts raise it and issues lower it; nobody edits it directly.}}"
+kind: record
+
+views:
+  explorer:
+    type: explorer
+    browse_by: item
+  dropdown_option:
+    type: dropdown_option
+    fields: [number]
+  table:
+    type: table
+    columns:
+      - {field: number}
+      - {field: item}
+      - {field: quantity, suffix: [item.base_unit.code]}
+      - {field: reserved, suffix: [item.base_unit.code]}
+      - {field: average_cost}
+      - {field: value}
+  detail:
+    type: stack
+    extensions: [attricat-stock-valuation/recalculate-valuation]
+    children:
+      - type: field
+        field: number
+      - type: relationship_list
+        field: item
+      - {type: field, field: quantity, suffix: [item.base_unit.code]}
+      - {type: field, field: reserved, suffix: [item.base_unit.code]}
+      - type: field
+        field: average_cost
+      - type: field
+        field: value
+      - type: incoming_relationship_list
+        label: "{{Goods receipts}}"
+        relationships:
+          - source_blueprint: blueprints/goods_receipt_line
+            field: stock_item
+        page_size: 20
+      - type: incoming_relationship_list
+        label: "{{Goods issues}}"
+        relationships:
+          - source_blueprint: blueprints/goods_issue_line
+            field: stock_item
+        page_size: 20
+      - type: incoming_relationship_list
+        label: "{{Internal receipts}}"
+        relationships:
+          - source_blueprint: blueprints/internal_receipt_line
+            field: stock_item
+        page_size: 20
+      - type: incoming_relationship_list
+        label: "{{Internal issues}}"
+        relationships:
+          - source_blueprint: blueprints/internal_issue_line
+            field: stock_item
+        page_size: 20
+      - type: incoming_relationship_list
+        label: "{{Corrections}}"
+        relationships:
+          - source_blueprint: blueprints/goods_receipt_correction_line
+            field: stock_item
+          - source_blueprint: blueprints/goods_issue_correction_line
+            field: stock_item
+        page_size: 20
+      - type: incoming_relationship_list
+        label: "{{Used in production}}"
+        relationships:
+          - source_blueprint: blueprints/production_material
+            field: stock_item
+        page_size: 20
+      - type: incoming_relationship_list
+        label: "{{Produced}}"
+        relationships:
+          - source_blueprint: blueprints/production_output
+            field: stock_item
+        page_size: 20
+
+unique_keys:
+  - code: item
+    attributes: [item]
+
+attributes:
+  - code: number
+    name: "{{Number}}"
+    value_type: string
+    generated:
+      format: 'STK-{n:05}'
+
+  - code: item
+    name: "{{Item}}"
+    value_type: relationship
+    target_blueprints: [blueprints/product, blueprints/material]
+    cardinality: one
+    target_cardinality: one
+    context_editable: default
+    readonly: true
+
+  - code: quantity
+    name: "{{Quantity in stock}}"
+    description: "{{In the item's base unit.}}"
+    value_type: number
+    balance:
+      min: 0
+      reserved: reserved
+
+  - code: value
+    name: "{{Value}}"
+    description: "{{The stock's value at cost, set by stock valuation.}}"
+    value_type: number
+    context_editable: default
+    readonly: true
+
+  - code: average_cost
+    name: "{{Average cost}}"
+    description: "{{Value per base unit, set by stock valuation.}}"
+    value_type: number
+    context_editable: default
+    readonly: true
+
+  - code: reserved
+    name: "{{Reserved}}"
+    description: "{{Held for approved production orders. Issues can take only the quantity in stock minus this.}}"
+    value_type: number
+    balance:
+      min: 0

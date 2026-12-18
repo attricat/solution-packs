@@ -1,0 +1,25 @@
+format_version: 1
+code: overdue-loans
+name: An active loan is past its expected end date.
+blueprint: blueprints/loan
+enabled: true
+severity: warning
+
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: loan_state
+      op: ne
+      value: active
+    - type: relative_date
+      attribute_code: expected_end
+      op: gte
+      offset_days: 0
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

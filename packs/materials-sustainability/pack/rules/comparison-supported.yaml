@@ -1,0 +1,18 @@
+format_version: 1
+code: comparison-supported
+name: Assessment records a supported comparison
+blueprint: blueprints/material-assessment
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: compare
+  attribute_code: comparison_finding
+  op: eq
+  value: compatible

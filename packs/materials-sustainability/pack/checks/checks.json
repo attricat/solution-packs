@@ -1,0 +1,117 @@
+{
+  "format_version": 1,
+  "checks": [
+    {
+      "key": "checks/material-published",
+      "title": "material is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/material"
+      }
+    },
+    {
+      "key": "checks/material-navigation",
+      "title": "material appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/material"
+      }
+    },
+    {
+      "key": "checks/supplier-published",
+      "title": "supplier is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/supplier"
+      }
+    },
+    {
+      "key": "checks/supplier-navigation",
+      "title": "supplier appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/supplier"
+      }
+    },
+    {
+      "key": "checks/substance-published",
+      "title": "substance is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/substance"
+      }
+    },
+    {
+      "key": "checks/substance-navigation",
+      "title": "substance appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/substance"
+      }
+    },
+    {
+      "key": "checks/material-specification-published",
+      "title": "material-specification is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/material-specification"
+      }
+    },
+    {
+      "key": "checks/material-specification-navigation",
+      "title": "material-specification appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/material-specification"
+      }
+    },
+    {
+      "key": "checks/composition-published",
+      "title": "composition is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/composition"
+      }
+    },
+    {
+      "key": "checks/composition-navigation",
+      "title": "composition appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/composition"
+      }
+    },
+    {
+      "key": "checks/environmental-declaration-published",
+      "title": "environmental-declaration is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/environmental-declaration"
+      }
+    },
+    {
+      "key": "checks/environmental-declaration-navigation",
+      "title": "environmental-declaration appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/environmental-declaration"
+      }
+    },
+    {
+      "key": "checks/material-assessment-published",
+      "title": "material-assessment is published",
+      "predicate": {
+        "type": "blueprint_published",
+        "blueprint": "blueprints/material-assessment"
+      }
+    },
+    {
+      "key": "checks/material-assessment-navigation",
+      "title": "material-assessment appears in Explore",
+      "predicate": {
+        "type": "explore_navigation_entry_present",
+        "blueprint": "blueprints/material-assessment"
+      }
+    }
+  ]
+}

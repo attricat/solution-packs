@@ -1,0 +1,22 @@
+format_version: 1
+code: inspection-order-asset
+name: Inspection and work order still refer to the same asset
+blueprint: blueprints/inspection
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC
+
+predicate:
+  type: linked
+  relationship_code: work_order
+  predicate:
+    type: compare
+    attribute_code: asset
+    op: eq
+    subject_attribute_code: asset

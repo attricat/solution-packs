@@ -1,0 +1,25 @@
+format_version: 1
+code: license-not-expired
+name: Dated license has not expired
+blueprint: blueprints/license
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC
+
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: perpetual
+      op: eq
+      value: true
+    - type: relative_date
+      attribute_code: valid_until
+      op: gte
+      offset_days: 0

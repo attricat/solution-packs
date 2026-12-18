@@ -1,0 +1,36 @@
+{
+  "format_version": 1,
+  "items": [
+    {
+      "key": "checklist/published",
+      "title": "Confirm published blueprints",
+      "markdown": "Review the installed blueprints and Explore navigation.",
+      "check": "checks/product-published"
+    },
+    {
+      "key": "checklist/shared",
+      "title": "Review exact PLM mappings",
+      "markdown": "Confirm the installed prerequisite and all six shared definitions. Product Revision needs the BOM and Material definition closure; these masters are not modified by Quality."
+    },
+    {
+      "key": "checklist/people",
+      "title": "Assign real workspace members",
+      "markdown": "Initial planned inspections and open actions may be unassigned. Choose an actual inspector, responsible user or team, and reviewer before execution or review. Assignment does not confer authority or send notifications."
+    },
+    {
+      "key": "checklist/measurements",
+      "title": "Review the characteristic and copied snapshot",
+      "markdown": "Use one finite numeric characteristic per specification business revision. Copy identity, revision, method, unit and limits exactly. Pass includes both boundaries; Fail is outside. Inconclusive needs a reason and is not a pass."
+    },
+    {
+      "key": "checklist/corrections",
+      "title": "Follow explicit correction order",
+      "markdown": "Return nonconformances to Open, reopen a completed inspection, and correct affected results before replanning scope. Reopen a resolved nonconformance before reopening its action. Specification revisions are superseded, not rewritten."
+    },
+    {
+      "key": "checklist/limits",
+      "title": "Review evidence and system boundaries",
+      "markdown": "Close all existing actions before resolving a nonconformance. Native rules report live inconsistencies without repairing records. Local locks do not certify linked history, scientific validity, compliance or retention."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Documents: superseded revisions",
+  "state": {
+    "blueprint": "blueprints/document-revision",
+    "attributeFilters": [
+      {
+        "field": "revision_state",
+        "operator": "eq",
+        "value": "superseded"
+      }
+    ]
+  }
+}

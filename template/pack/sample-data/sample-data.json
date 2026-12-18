@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_sample_data",
+  "classification": "synthetic",
+  "records": [
+    {
+      "key": "sample-records/example-category",
+      "blueprint": "blueprints/category",
+      "facts": [
+        { "attribute": "blueprints/category/attributes/name", "value": "Sample Category" },
+        { "attribute": "blueprints/category/attributes/description", "value": "A fictional category for learning pack authoring" }
+      ],
+      "relationships": []
+    },
+    {
+      "key": "sample-records/example-item",
+      "blueprint": "blueprints/item",
+      "facts": [
+        { "attribute": "blueprints/item/attributes/name", "value": "Sample Item" },
+        { "attribute": "blueprints/item/attributes/description", "value": "A fictional item for learning pack authoring" }
+      ],
+      "relationships": [
+        { "attribute": "blueprints/item/attributes/category", "targets": ["sample-records/example-category"] }
+      ]
+    }
+  ]
+}

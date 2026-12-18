@@ -1,0 +1,209 @@
+{
+  "manifest_version": 1,
+  "id": "attricat.quality-management",
+  "name": "Quality Management",
+  "version": "0.1.0",
+  "description": "Bounded numeric specifications, recorded inspections, nonconformances and permissioned corrective-action closure.",
+  "attricat": {
+    "host_api": ">=1.0.0, <2.0.0"
+  },
+  "documentation": {
+    "readme": {
+      "path": "README.md"
+    },
+    "release_notes": {
+      "path": "RELEASE_NOTES.md"
+    },
+    "setup_checklist": {
+      "path": "setup/checklist.json"
+    }
+  },
+  "checks": {
+    "path": "checks/checks.json"
+  },
+  "resources": {
+    "blueprints": [
+      {
+        "key": "blueprints/product",
+        "path": "blueprints/product.yaml",
+        "required": true,
+        "reuse": {
+          "prerequisite": "prerequisites/plm",
+          "blueprint": "blueprints/product"
+        }
+      },
+      {
+        "key": "blueprints/product_revision",
+        "path": "blueprints/product_revision.yaml",
+        "required": true,
+        "reuse": {
+          "prerequisite": "prerequisites/plm",
+          "blueprint": "blueprints/product_revision"
+        }
+      },
+      {
+        "key": "blueprints/bom",
+        "path": "blueprints/bom.yaml",
+        "required": true,
+        "reuse": {
+          "prerequisite": "prerequisites/plm",
+          "blueprint": "blueprints/bom"
+        }
+      },
+      {
+        "key": "blueprints/bom_item",
+        "path": "blueprints/bom_item.yaml",
+        "required": true,
+        "reuse": {
+          "prerequisite": "prerequisites/plm",
+          "blueprint": "blueprints/bom_item"
+        }
+      },
+      {
+        "key": "blueprints/material",
+        "path": "blueprints/material.yaml",
+        "required": true,
+        "reuse": {
+          "prerequisite": "prerequisites/plm",
+          "blueprint": "blueprints/material"
+        }
+      },
+      {
+        "key": "blueprints/supplier",
+        "path": "blueprints/supplier.yaml",
+        "required": true,
+        "reuse": {
+          "prerequisite": "prerequisites/plm",
+          "blueprint": "blueprints/supplier"
+        }
+      },
+      {
+        "key": "blueprints/specification",
+        "path": "blueprints/specification.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/inspection",
+        "path": "blueprints/inspection.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/test-result",
+        "path": "blueprints/test-result.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/nonconformance",
+        "path": "blueprints/nonconformance.yaml",
+        "required": true
+      },
+      {
+        "key": "blueprints/corrective-action",
+        "path": "blueprints/corrective-action.yaml",
+        "required": true
+      }
+    ],
+    "workspace_settings": [
+      {
+        "key": "workspace/explore-navigation",
+        "path": "workspace/explore-navigation.json",
+        "required": true
+      },
+      {
+        "key": "workspace/lexicon",
+        "path": "workspace/lexicon.json",
+        "required": true
+      }
+    ],
+    "rules": [
+      {
+        "key": "rules/overdue-actions",
+        "path": "rules/overdue-actions.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/inspection-scope",
+        "path": "rules/inspection-scope.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/inspection-results",
+        "path": "rules/inspection-results.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/result-traceability",
+        "path": "rules/result-traceability.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/nonconformance-evidence",
+        "path": "rules/nonconformance-evidence.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/resolved-actions",
+        "path": "rules/resolved-actions.yaml",
+        "required": true
+      },
+      {
+        "key": "rules/failed-results",
+        "path": "rules/failed-results.yaml",
+        "required": true
+      }
+    ],
+    "saved_searches": [
+      {
+        "key": "saved-searches/open-nonconformances",
+        "path": "saved-searches/open-nonconformances.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/nonconformances-review",
+        "path": "saved-searches/nonconformances-review.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/actions-review",
+        "path": "saved-searches/actions-review.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/unassigned-actions",
+        "path": "saved-searches/unassigned-actions.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/my-actions",
+        "path": "saved-searches/my-actions.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/my-reviews",
+        "path": "saved-searches/my-reviews.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/failed-results",
+        "path": "saved-searches/failed-results.json",
+        "required": true
+      },
+      {
+        "key": "saved-searches/inspections-progress",
+        "path": "saved-searches/inspections-progress.json",
+        "required": true
+      }
+    ],
+    "sample_data": {
+      "key": "sample-data/default",
+      "path": "sample-data/sample-data.json"
+    }
+  },
+  "prerequisites": [
+    {
+      "key": "prerequisites/plm",
+      "id": "attricat.plm",
+      "version": ">=0.1.0, <0.2.0"
+    }
+  ]
+}

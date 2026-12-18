@@ -1,0 +1,24 @@
+{
+  "name": "@attricat/solution-pack-inventory",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "description": "Attricat inventory solution pack, its packaging tools, and a fixture generator",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "check": "node scripts/pack.mjs check",
+    "build": "node scripts/pack.mjs build",
+    "test": "node --test",
+    "verify": "pnpm check && pnpm test && pnpm build",
+    "fixtures": "node generator/generate.mjs --install"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "yaml": "2.9.1",
+    "tar-stream": "3.2.1"
+  }
+}

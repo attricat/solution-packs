@@ -1,0 +1,31 @@
+{
+  "format_version": 1,
+  "items": [
+    {
+      "key": "checklist/published",
+      "title": "Confirm published blueprints",
+      "markdown": "Review the installed blueprints and Explore navigation.",
+      "check": "checks/document-published"
+    },
+    {
+      "key": "checklist/people",
+      "title": "Plan reviewers and separation of duties",
+      "markdown": "Approval, release, change decisions and sending require record publication permission. The approver must not be the person who submitted the revision, so at least two qualified members are needed. Assign reviewers to pending review records."
+    },
+    {
+      "key": "checklist/files",
+      "title": "Use one principal PDF per revision",
+      "markdown": "Attach one PDF up to 16 MiB before submitting a revision. Released content and its file are locked; retention holds prevent reclamation of the released bytes for ten years."
+    },
+    {
+      "key": "checklist/release",
+      "title": "Release and supersede deliberately",
+      "markdown": "Only one revision per document can be current. Supersede the current revision before releasing its successor, either in two saves or in one atomic batch with the supersession first."
+    },
+    {
+      "key": "checklist/limits",
+      "title": "Review system boundaries",
+      "markdown": "Warning findings report stalled reviews, orphaned reviews, superseded or unreleased transmittals and unimplemented changes; they never change records. Native approval is not an electronic signature or certification."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+format_version: 1
+code: owned-without-accession
+name: An owned object has no recorded accession yet.
+blueprint: blueprints/collection-object
+enabled: true
+severity: warning
+
+predicate:
+  type: any_of
+  predicates:
+    - type: compare
+      attribute_code: custody
+      op: eq
+      value: borrowed
+    - type: compare
+      attribute_code: object_state
+      op: eq
+      value: deaccessioned
+    - type: all_of
+      predicates:
+        - type: required
+          attribute_code: accession
+        - type: linked
+          relationship_code: accession
+          predicate:
+            type: compare
+            attribute_code: accession_state
+            op: eq
+            value: recorded
+
+triggers:
+  - type: manual
+
+  - type: schedule
+    cron: 0 0 * * * *
+    timezone: UTC

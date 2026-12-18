@@ -1,0 +1,24 @@
+format_version: 1
+code: catalog_fr-variant-parent-content
+name: "Catalogue France: Variant parent has localized channel content"
+blueprint: blueprints/variant
+context: contexts/catalog_fr
+enabled: true
+severity: warning
+
+triggers:
+  - type: manual
+
+  - type: event
+    event_type: record.updated.v1
+
+predicate:
+  type: linked
+  relationship_code: product
+  predicate:
+    type: all_of
+    predicates:
+      - type: required
+        attribute_code: title
+      - type: required
+        attribute_code: description

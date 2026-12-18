@@ -1,0 +1,39 @@
+format_version: 1
+code: stock_receipt
+name: Przyjęcie do magazynu
+kind: record
+record_schema: '{"type": "object", "required": ["item", "quantity"]}'
+views:
+  dropdown_option: {type: dropdown_option, fields: [quantity]}
+  table:
+    type: table
+    columns: [{field: item}, {field: quantity}]
+attributes:
+  - code: item
+    name: Pozycja
+    value_type: relationship
+    context_editable: default
+    target_blueprints: [blueprints/profile, blueprints/sheet, blueprints/product, blueprints/cut_element, blueprints/remnant, blueprints/scrap]
+    cardinality: one
+  - code: quantity
+    name: Ilość
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "exclusiveMinimum": 0}'
+  - code: stock_item
+    name: Stan magazynowy
+    value_type: relationship
+    context_editable: default
+    target_blueprint: blueprints/stock_item
+    cardinality: one
+movements:
+  - code: receive
+    direction: in
+    quantity: quantity
+    target:
+      relationship: stock_item
+      blueprint: blueprints/stock_item
+      balance: quantity
+      key: item
+      values: {item: item}
+      create_missing: true

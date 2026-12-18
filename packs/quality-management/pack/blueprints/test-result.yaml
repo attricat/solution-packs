@@ -1,0 +1,481 @@
+format_version: 1
+code: test-result
+name: "{{Test result}}"
+kind: record
+record_schema: |-
+  {
+    "type": "object",
+    "required": ["result_code", "inspection", "specification", "outcome", "result_state"],
+    "properties": {
+      "inspection": {"type": "array", "minItems": 1},
+      "specification": {"type": "array", "minItems": 1}
+    },
+    "allOf": [
+      {
+        "if": {"properties": {"result_state": {"enum": ["recorded"]}}, "required": ["result_state"]},
+        "then": {
+          "required": [
+            "snapshot_code", "snapshot_revision", "snapshot_method", "snapshot_unit",
+            "snapshot_lower", "snapshot_upper", "evidence"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "result_state": {"const": "recorded"},
+            "outcome": {"enum": ["pass", "fail"]}
+          },
+          "required": ["result_state", "outcome"]
+        },
+        "then": {"required": ["measurement"]}
+      },
+      {
+        "if": {
+          "properties": {"result_state": {"const": "recorded"}, "outcome": {"const": "inconclusive"}},
+          "required": ["result_state", "outcome"]
+        },
+        "then": {"required": ["inconclusive_reason"]}
+      }
+    ],
+    "x-attricat-checks": [
+      {
+        "code": "inspection-specification",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "inspection",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "specification",
+            "op": "eq",
+            "subject_attribute_code": "specification"
+          }
+        },
+        "message": "Result and inspection must refer to the same specification."
+      },
+      {
+        "code": "draft-inspection-open",
+        "predicate": {
+          "type": "any_of",
+          "predicates": [
+            {"type": "compare", "attribute_code": "result_state", "op": "ne", "value": "draft"},
+            {
+              "type": "linked",
+              "relationship_code": "inspection",
+              "predicate": {
+                "type": "one_of",
+                "attribute_code": "inspection_state",
+                "values": ["planned", "in_progress"]
+              }
+            }
+          ]
+        },
+        "message": "Reopen the completed inspection before adding or correcting a draft result."
+      },
+      {
+        "code": "ordered-snapshot",
+        "predicate": {
+          "type": "compare",
+          "attribute_code": "snapshot_lower",
+          "op": "lte",
+          "other_attribute_code": "snapshot_upper"
+        },
+        "message": "Copied lower limit must not exceed copied upper limit."
+      },
+      {
+        "code": "matches-snapshot_code",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "specification",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "specification_code",
+            "op": "eq",
+            "subject_attribute_code": "snapshot_code"
+          }
+        },
+        "message": "Copy specification code exactly from the selected specification."
+      },
+      {
+        "code": "matches-snapshot_revision",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "specification",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "revision_label",
+            "op": "eq",
+            "subject_attribute_code": "snapshot_revision"
+          }
+        },
+        "message": "Copy revision label exactly from the selected specification."
+      },
+      {
+        "code": "matches-snapshot_method",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "specification",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "method",
+            "op": "eq",
+            "subject_attribute_code": "snapshot_method"
+          }
+        },
+        "message": "Copy method exactly from the selected specification."
+      },
+      {
+        "code": "matches-snapshot_unit",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "specification",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "unit",
+            "op": "eq",
+            "subject_attribute_code": "snapshot_unit"
+          }
+        },
+        "message": "Copy unit exactly from the selected specification."
+      },
+      {
+        "code": "matches-snapshot_lower",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "specification",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "lower_limit",
+            "op": "eq",
+            "subject_attribute_code": "snapshot_lower"
+          }
+        },
+        "message": "Copy lower limit exactly from the selected specification."
+      },
+      {
+        "code": "matches-snapshot_upper",
+        "predicate": {
+          "type": "linked",
+          "relationship_code": "specification",
+          "predicate": {
+            "type": "compare",
+            "attribute_code": "upper_limit",
+            "op": "eq",
+            "subject_attribute_code": "snapshot_upper"
+          }
+        },
+        "message": "Copy upper limit exactly from the selected specification."
+      },
+      {
+        "code": "consistent-pass",
+        "predicate": {
+          "type": "any_of",
+          "predicates": [
+            {"type": "compare", "attribute_code": "outcome", "op": "ne", "value": "pass"},
+            {
+              "type": "all_of",
+              "predicates": [
+                {
+                  "type": "compare",
+                  "attribute_code": "measurement",
+                  "op": "gte",
+                  "other_attribute_code": "snapshot_lower"
+                },
+                {
+                  "type": "compare",
+                  "attribute_code": "measurement",
+                  "op": "lte",
+                  "other_attribute_code": "snapshot_upper"
+                }
+              ]
+            }
+          ]
+        },
+        "message": "Pass must be within both inclusive copied limits."
+      },
+      {
+        "code": "consistent-fail",
+        "predicate": {
+          "type": "any_of",
+          "predicates": [
+            {"type": "compare", "attribute_code": "outcome", "op": "ne", "value": "fail"},
+            {
+              "type": "any_of",
+              "predicates": [
+                {
+                  "type": "compare",
+                  "attribute_code": "measurement",
+                  "op": "lt",
+                  "other_attribute_code": "snapshot_lower"
+                },
+                {
+                  "type": "compare",
+                  "attribute_code": "measurement",
+                  "op": "gt",
+                  "other_attribute_code": "snapshot_upper"
+                }
+              ]
+            }
+          ]
+        },
+        "message": "Fail must be strictly outside the copied limits."
+      }
+    ]
+  }
+
+attributes:
+  - code: result_code
+    name: "{{Result Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: inspection
+    name: "{{Inspection}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/inspection
+
+  - code: specification
+    name: "{{Specification}}"
+    value_type: relationship
+    context_editable: default
+    cardinality: one
+    target_blueprint: blueprints/specification
+
+  - code: measurement
+    name: "{{Measurement}}"
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "minimum": -1000000000000, "maximum": 1000000000000}'
+
+  - code: outcome
+    name: "{{Outcome}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "enum": ["inconclusive", "pass", "fail"]}'
+    default_value: inconclusive
+
+  - code: inconclusive_reason
+    name: "{{Inconclusive Reason}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: evidence
+    name: "{{Evidence}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: snapshot_code
+    name: "{{Snapshot Code}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: snapshot_revision
+    name: "{{Snapshot Revision}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: snapshot_method
+    name: "{{Snapshot Method}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: snapshot_unit
+    name: "{{Snapshot Unit}}"
+    value_type: string
+    context_editable: default
+    value_schema: '{"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}'
+
+  - code: snapshot_lower
+    name: "{{Snapshot Lower}}"
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "minimum": -1000000000000, "maximum": 1000000000000}'
+
+  - code: snapshot_upper
+    name: "{{Snapshot Upper}}"
+    value_type: number
+    context_editable: default
+    value_schema: '{"type": "number", "minimum": -1000000000000, "maximum": 1000000000000}'
+
+  - code: result_state
+    name: "{{Result State}}"
+    value_type: string
+    context_editable: default
+    value_schema: |-
+      {
+        "type": "string",
+        "enum": ["draft", "recorded"],
+        "x-attricat-status": {
+          "version": 1,
+          "options": [
+            {"code": "draft", "label": "{{Draft|status}}", "tone": "default"},
+            {"code": "recorded", "label": "{{Recorded|status}}", "tone": "success", "lock": "all"}
+          ],
+          "transitions": [
+            {"from": null, "to": "draft"},
+            {
+              "from": "draft",
+              "to": "recorded",
+              "code": "record",
+              "conditions": [
+                {
+                  "code": "required-snapshot_code",
+                  "predicate": {"type": "required", "attribute_code": "snapshot_code"},
+                  "message": "Record snapshot code before this transition."
+                },
+                {
+                  "code": "required-snapshot_revision",
+                  "predicate": {"type": "required", "attribute_code": "snapshot_revision"},
+                  "message": "Record snapshot revision before this transition."
+                },
+                {
+                  "code": "required-snapshot_method",
+                  "predicate": {"type": "required", "attribute_code": "snapshot_method"},
+                  "message": "Record snapshot method before this transition."
+                },
+                {
+                  "code": "required-snapshot_unit",
+                  "predicate": {"type": "required", "attribute_code": "snapshot_unit"},
+                  "message": "Record snapshot unit before this transition."
+                },
+                {
+                  "code": "required-snapshot_lower",
+                  "predicate": {"type": "required", "attribute_code": "snapshot_lower"},
+                  "message": "Record snapshot lower before this transition."
+                },
+                {
+                  "code": "required-snapshot_upper",
+                  "predicate": {"type": "required", "attribute_code": "snapshot_upper"},
+                  "message": "Record snapshot upper before this transition."
+                },
+                {
+                  "code": "required-evidence",
+                  "predicate": {"type": "required", "attribute_code": "evidence"},
+                  "message": "Record evidence before this transition."
+                },
+                {
+                  "code": "inspection-started",
+                  "predicate": {
+                    "type": "linked",
+                    "relationship_code": "inspection",
+                    "predicate": {
+                      "type": "compare",
+                      "attribute_code": "inspection_state",
+                      "op": "eq",
+                      "value": "in_progress"
+                    }
+                  },
+                  "message": "Record only during an In Progress inspection."
+                },
+                {
+                  "code": "fixed-specification",
+                  "predicate": {
+                    "type": "linked",
+                    "relationship_code": "specification",
+                    "predicate": {
+                      "type": "one_of",
+                      "attribute_code": "specification_state",
+                      "values": ["active", "superseded"]
+                    }
+                  },
+                  "message": "Use the fixed revision selected when the inspection started."
+                }
+              ]
+            },
+            {
+              "from": "recorded",
+              "to": "draft",
+              "code": "correct",
+              "conditions": [
+                {
+                  "code": "return-nonconformances",
+                  "predicate": {
+                    "type": "referenced_by",
+                    "blueprint_code": "nonconformance",
+                    "relationship_code": "failed_results",
+                    "max": 0,
+                    "predicate": {
+                      "type": "one_of",
+                      "attribute_code": "nc_state",
+                      "values": ["under_review", "resolved"]
+                    }
+                  },
+                  "message": "Return linked nonconformances to Open before correcting this result."
+                }
+              ],
+              "permission": "records.publish"
+            }
+          ]
+        }
+      }
+    default_value: draft
+
+views:
+  dropdown_option:
+    type: dropdown_option
+    fields: [result_code]
+  detail:
+    type: stack
+    children:
+      - type: field
+        field: result_code
+      - type: relationship_list
+        field: inspection
+      - type: relationship_list
+        field: specification
+      - type: field
+        field: measurement
+      - type: field
+        field: outcome
+      - type: field
+        field: inconclusive_reason
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: evidence
+        component:
+          id: attricat.markdown_display
+          version: 1
+      - type: field
+        field: snapshot_code
+      - type: field
+        field: snapshot_revision
+      - type: field
+        field: snapshot_method
+      - type: field
+        field: snapshot_unit
+      - type: field
+        field: snapshot_lower
+      - type: field
+        field: snapshot_upper
+      - type: field
+        field: result_state
+      - type: incoming_relationship_list
+        label: "{{Nonconformances}}"
+        page_size: 10
+        relationships:
+          - source_blueprint: blueprints/nonconformance
+            field: failed_results
+  table:
+    type: table
+    columns:
+      - field: result_code
+      - field: measurement
+      - field: snapshot_unit
+      - field: snapshot_lower
+      - field: snapshot_upper
+      - field: outcome
+      - field: result_state
+
+unique_keys:
+  - code: result-code
+    attributes: [result_code]

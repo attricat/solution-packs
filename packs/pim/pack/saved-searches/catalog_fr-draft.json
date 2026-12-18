@@ -1,0 +1,16 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Catalogue France: Draft products",
+  "state": {
+    "blueprint": "blueprints/product_information",
+    "context": "contexts/catalog_fr",
+    "attributeFilters": [
+      {
+        "field": "editorial_state",
+        "operator": "eq",
+        "value": "draft"
+      }
+    ]
+  }
+}

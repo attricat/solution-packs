@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "kind": "solution_pack_saved_search",
+  "name": "Assets pending review",
+  "state": {
+    "blueprint": "blueprints/digital_asset",
+    "attributeFilters": [
+      {
+        "field": "approval_state",
+        "operator": "eq",
+        "value": "pending_review"
+      }
+    ]
+  }
+}
