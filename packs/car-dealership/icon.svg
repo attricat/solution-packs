@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Car dealership">
+  <rect width="48" height="48" rx="11" fill="#1A7F4B"/>
+  <g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 31h-.5a.5.5 0 0 1-.5-.5V26a2 2 0 0 1 1.6-2L15 23l3.6-5.1A2 2 0 0 1 20.2 17H29a2 2 0 0 1 1.5.7L35 23l2.4.6A2 2 0 0 1 39 25.5V30.5a.5.5 0 0 1-.5.5H38M13 31h22" stroke="#fff"/>
+  <path d="M18.5 23h14" stroke="#8FDDB4"/>
+  <circle cx="16" cy="31" r="3.2" stroke="#fff"/><circle cx="32" cy="31" r="3.2" stroke="#fff"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Museum &amp; collections">
+  <rect width="48" height="48" rx="11" fill="#2A3752"/>
+  <g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 19l14-8 14 8z" stroke="#fff"/>
+  <path d="M14 23v9M21 23v9M27 23v9M34 23v9" stroke="#fff"/><path d="M10 36h28" stroke="#C1CCD9"/>
+  </g>
+</svg>

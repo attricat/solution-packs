@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Inventory">
+  <rect width="48" height="48" rx="11" fill="#1A7F4B"/>
+  <g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M24 11l12 6v14l-12 6-12-6V17z" stroke="#fff"/>
+  <path d="M12 17l12 6 12-6M24 23v14" stroke="#fff"/><path d="M18 14l12 6" stroke="#8FDDB4"/>
+  </g>
+</svg>

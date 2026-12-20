@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Quality management">
+  <rect width="48" height="48" rx="11" fill="#B4501F"/>
+  <g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="21" cy="21" r="9.5" stroke="#fff"/><path d="M28 28l8 8" stroke="#fff"/>
+  <path d="M16.8 21.2l3 3 5.4-5.4" stroke="#FFB38A"/>
+  </g>
+</svg>

@@ -105,6 +105,10 @@ repository, then add a page under `packs/` following the existing pages and
 link it above. Update the page when the plan changes, and record the version
 when the pack ships a release.
 
+Give the pack a 48×48 `icon.svg` in its folder, in the style of the others:
+a rounded square in its category's colour with a white line glyph. The
+registry entry names it as `packs/<name>/icon.svg`. It is not packaged.
+
 ## Authoring documentation
 
 Pack-authoring documentation lives in this repository. The Attricat docs site
